@@ -150,6 +150,21 @@ footer{text-align:center;color:#ffe7ea;font-size:14px;padding:0 20px 10px;positi
 .welcome .big{font:800 clamp(46px,12vw,80px)/1 "Baloo 2";margin-top:12px;animation:pop .7s .12s cubic-bezier(.2,1.5,.4,1) both}
 .welcome p{margin:12px 0 0;color:var(--gold);font:700 21px "Baloo 2";animation:pop .7s .28s both}
 @keyframes pop{0%{transform:scale(.3);opacity:0}100%{transform:none;opacity:1}}
+
+/* nasıl kullanılır */
+.intro{position:fixed;inset:0;z-index:49;display:grid;place-items:center;padding:18px;background:radial-gradient(circle at 50% 20%,#c41a37,#5c0a19);transition:opacity .4s,visibility .4s}
+.intro.out{opacity:0;visibility:hidden}
+.intro .box{width:min(420px,100%);background:var(--card);border-radius:26px;padding:26px 22px 18px;box-shadow:0 20px 50px #0006;text-align:center;display:grid;gap:12px}
+.intro .kick{font-size:14px;font-weight:800;color:var(--soft);letter-spacing:.04em}
+.intro .ic{font-size:66px;line-height:1.1;animation:pop .45s cubic-bezier(.2,1.5,.4,1) both}
+.intro h2{font-size:28px}
+.intro p{margin:0;color:var(--soft);font-size:17px;min-height:5.2em}
+.intro .dots{display:flex;justify-content:center;gap:8px}
+.intro .dots i{width:9px;height:9px;border-radius:50%;background:var(--line);transition:width .25s,background .25s}
+.intro .dots i.on{width:26px;border-radius:9px;background:var(--gold)}
+.intro .nav{display:flex;justify-content:space-between;gap:10px}
+.intro .nav button{flex:1}
+.intro .skip{background:none;color:var(--soft);text-decoration:underline;min-height:40px;font-size:15px;padding:4px}
 /* grup kuruldu */
 .made{width:100%;max-width:400px;display:grid;gap:14px;text-align:center}
 .bigcode{font:800 44px/1 "Baloo 2";letter-spacing:.14em;color:var(--pine);background:light-dark(#f6efe3,#1d3226);border:3px dashed var(--gold);border-radius:18px;padding:16px 10px}
@@ -218,6 +233,7 @@ body.night.closed #side{display:none}
 </head>
 <body>
 <div class="snow" id="snow"></div>
+<div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="Nasıl kullanılır"></div>
 <div class="welcome" id="welcome" role="status"><div><div class="em">🎄🎁</div><div class="big">Hoş geldin!</div><p>Yılbaşı Çekilişi by Doğa</p></div></div>
 
 <header>
@@ -249,6 +265,29 @@ const GIFT=`<svg viewBox="0 0 200 190" aria-hidden="true"><rect x="22" y="80" wi
 
 // hoş geldin ekranı 2 saniye kalır
 {const w=$("welcome");setTimeout(()=>{w.classList.add("out");setTimeout(()=>w.remove(),700)},2000)}
+// nasıl kullanılır: aşama aşama kısa tanıtım (atlanabilir)
+{const box=$("intro");
+ const ST=[
+  ["👥","Grubunu kur","Gruba bir ad ver ve adını yaz. Sana bir grup kodu ve davet linki verilir. Grubu kuran kişi organizatör olur."],
+  ["🔗","Arkadaşlarını davet et","Davet linkini WhatsApp'tan gönder ya da kodu söyle. Herkes linke girip sadece adını yazarak katılır."],
+  ["📝","Hediye anketini doldur","İlgi alanların, sevdiğin renkler, mesleğin, istediğin hediyeler ve bütçen sorulur. İstemediğin soruyu atlayabilirsin."],
+  ["🎲","Çekilişi başlat","Herkes anketi doldurunca organizatör çekilişi başlatır. Ortak bütçe, herkesin yazdığı bütçenin ortalamasıdır."],
+  ["🎁","Paketini aç","Hediye paketine dokun, sana çıkan kişiyi gör. Kimin kime çıktığını yalnızca sen bilirsin; ona uygun hediye fikirleri de kartın altında."]];
+ let i=0;
+ const close=()=>{box.classList.add("out");setTimeout(()=>box.remove(),450)};
+ const draw=()=>{const [ic,t,d]=ST[i],last=i===ST.length-1;
+  box.innerHTML="";const c=el("div",{className:"box"});
+  const dots=el("div",{className:"dots"});ST.forEach((_,k)=>dots.append(el("i",{className:k===i?"on":""})));
+  const back=el("button",{className:"ghost",textContent:"Geri",disabled:i===0});back.onclick=()=>{i--;draw()};
+  const next=el("button",{textContent:last?"Başlayalım! 🎄":"İleri"});next.onclick=()=>{if(last)close();else{i++;draw()}};
+  const skip=el("button",{className:"skip",textContent:"Atla"});skip.onclick=close;
+  c.append(el("div",{className:"kick",textContent:`NASIL KULLANILIR · ${i+1} / ${ST.length}`}),el("div",{className:"ic",textContent:ic}),el("h2",{textContent:t}),el("p",{textContent:d}),dots,el("div",{className:"nav"},back,next));
+  if(!last)c.append(skip);
+  box.append(c)};
+ let x0=null;box.addEventListener("touchstart",e=>{x0=e.touches[0].clientX},{passive:true});
+ box.addEventListener("touchend",e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)<50)return;if(dx<0&&i<ST.length-1){i++;draw()}else if(dx>0&&i>0){i--;draw()}});
+ addEventListener("keydown",e=>{if(!box.isConnected||$("welcome"))return;if(e.key==="Escape")close();else if(e.key==="ArrowRight"&&i<ST.length-1){i++;draw()}else if(e.key==="ArrowLeft"&&i>0){i--;draw()}});
+ draw()}
 // kardan adam: dokununca yıkılır, öyle kalır
 {const sm=$("snowman");let gone=false;try{gone=localStorage.getItem("kardanadam")==="yikildi"}catch(_){}
   if(gone)sm.classList.add("melt","done");
