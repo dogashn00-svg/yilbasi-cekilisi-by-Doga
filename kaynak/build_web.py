@@ -53,4 +53,6 @@ function boot(fs){
 assert 'window.claude.use("room")' not in out
 dst = pathlib.Path(__file__).resolve().parent.parent
 (dst / "index.html").write_text(out)
+out = out.replace("<title>Yılbaşı çekilişi</title>", "<title>Yılbaşı Çekilişi by Doğa</title>")
+(dst / "index.html").write_text(out)
 print("wrote", dst / "index.html")
