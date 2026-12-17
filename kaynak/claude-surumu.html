@@ -308,14 +308,13 @@ const GIFT=pxs("gift");
  addEventListener("keydown",e=>{if(!box.isConnected||$("welcome"))return;if(e.key==="Escape")close();else if(e.key==="ArrowRight"&&i<ST.length-1){i++;draw()}else if(e.key==="ArrowLeft"&&i>0){i--;draw()}});
  let seen=false;try{seen=localStorage.getItem("tanitim")==="goruldu"}catch(_){}
  if(seen)box.remove();else draw()}
-// kardan adam: dokununca yıkılır, öyle kalır
+// kardan adam: dokununca yıkılır, sayfa yenilenince yeniden kurulur
 {const sm=$("snowman");sm.innerHTML=pxs("snowman");
   {const t=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 16" shape-rendering="crispEdges">${snowEdge(48,16,8,2.2,48,false)}</svg>`;document.querySelector(".ground .floor").style.backgroundImage=`url("data:image/svg+xml,${encodeURIComponent(t)}")`;
    let m="";const H=[2,4,5,7,8,9,10,11,11];for(let x=0;x<44;x++){const h=x<9?H[x]:x>34?H[43-x]:12;m+=`<rect x="${x}" y="${12-h}" width="1" height="${h}" fill="#fff"/>`;if(x%6===2)m+=`<rect x="${x}" y="${12-h}" width="1" height="1" fill="#c9d6e6"/>`}
    $("mound").style.backgroundImage=`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 12" preserveAspectRatio="none" shape-rendering="crispEdges">${m}</svg>`)}")`}
- let gone=false;try{gone=localStorage.getItem("kardanadam")==="yikildi"}catch(_){}
-  if(gone)sm.classList.add("melt","done");
-  sm.onclick=()=>{if(sm.classList.contains("melt"))return;sm.classList.add("melt");sm.setAttribute("aria-label","Yıkılmış kardan adam");try{localStorage.setItem("kardanadam","yikildi")}catch(_){}}}
+ 
+  sm.onclick=()=>{if(sm.classList.contains("melt"))return;sm.classList.add("melt");sm.setAttribute("aria-label","Yıkılmış kardan adam");}}
 function el(tag,props={},...kids){const e=document.createElement(tag);Object.assign(e,props);for(const k of kids)e.append(k);return e}
 const TREE=pxs("tree",'role="img" aria-label="Altında hediyeler olan süslü bir noel ağacı"');
 const tree=()=>{const d=el("div",{className:"tree"});d.innerHTML=TREE;return d};
