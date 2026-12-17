@@ -155,12 +155,14 @@ body.final .snowman .xmas{display:inline}
 .guidebtn:hover{background:#fff}
 body.closed .guidebtn{display:none}
 .intro .ic:has(.dic){height:118px}
-.intro .dic{width:110px;height:160px;margin-top:-40px;background-repeat:no-repeat;background-size:6270px 160px;background-position:-880px 0;image-rendering:pixelated;animation:dicw .66s steps(1) infinite}
-@keyframes dicw{0%{background-position:-880px 0}33%{background-position:-990px 0}66%{background-position:-1100px 0}}
-.intro .dlist{list-style:none;margin:0;padding:0;display:grid;gap:6px;text-align:left}
-.intro .dlist li{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:12px;background:light-dark(#f6efe3,#1d3226);font-size:15px;line-height:1.35;color:var(--soft)}
-.intro .dlist li b{color:var(--ink)}
-.intro .dlist .e{flex:none;width:22px;text-align:center}
+.intro .dic{width:110px;height:160px;margin-top:-40px;background-repeat:no-repeat;background-size:6270px 160px;background-position:-880px 0;image-rendering:pixelated}
+.intro .ic .fbi{width:84px;height:84px;border-radius:18px;background:#1d2b53;display:grid;place-items:center}.intro .ic .fbi svg{width:50px;height:auto}
+.intro .gopt{display:flex;align-items:center;gap:14px;text-align:left;width:100%;min-height:84px;padding:10px 14px;border-radius:18px;background:light-dark(#f6efe3,#1d3226);color:var(--ink);box-shadow:0 3px 0 #0002;overflow:hidden}
+.intro .gopt:hover,.intro .gopt:focus-visible{background:light-dark(#fff1d6,#24402f)}
+.intro .goi{flex:none;position:relative;width:64px;height:72px;display:grid;place-items:center;overflow:hidden}
+.intro .goi svg{width:52px;height:auto}
+.intro .goi .dic{position:absolute;left:50%;top:50%;width:110px;height:160px;margin:0;transform:translate(-50%,-50%) scale(.5)}
+.intro .got{display:grid;gap:2px}.intro .got b{font-size:18px}.intro .got small{font-size:14px;color:var(--soft);font-weight:500}
 @media(prefers-reduced-motion:reduce){.snow{display:none}.lid{transition:none}.gift.wait svg,.gift.shake svg,.pcard.rise{animation:none}}
 .inv{display:flex;gap:8px}
 .inv input{flex:1;width:auto;font-size:14px;padding:8px 10px}
@@ -371,31 +373,54 @@ const GIFT=pxs("gift");
   ["i_note","Hediye anketini doldur","İlgi alanların, sevdiğin renkler, mesleğin, istediğin hediyeler ve bütçen sorulur. İstemediğin soruyu atlayabilirsin."],
   ["i_dice","Çekilişi başlat","Herkes anketi doldurunca organizatör çekilişi başlatır. Ortak bütçe, herkesin yazdığı bütçenin ortalamasıdır."],
   ["gift","Paketini aç","Hediye paketine dokun, sana çıkan kişiyi gör. Kimin kime çıktığını yalnızca sen bilirsin; ona uygun hediye fikirleri de kartın altında."],
-  ["doga","Doğa ile tanış!",[["👋","Dokun","el sallar, adını gösterir"],["💗","İki kez dokun","kafasında kalp çıkar"],["🪂","Tutup yukarı çek, bırak","kara düşer, başı döner, kalkar"],["⛄","Kardan adama dokun","yıkılır; Doğa üzülür ve 10 saniyede yeniden yapar"],["✨","Bekle","arada bir ifade yapar"]]]];
- let i=0;
- const close=()=>{try{localStorage.setItem("tanitim","goruldu")}catch(_){}box.classList.add("out");$("guidebtn").focus({preventScroll:true})};
- const draw=()=>{const [ic,t,d]=ST[i],last=i===ST.length-1;
-  box.innerHTML="";const c=el("div",{className:"box"});
-  const dots=el("div",{className:"dots"});ST.forEach((_,k)=>dots.append(el("i",{className:k===i?"on":""})));
-  const back=el("button",{className:"ghost",textContent:"Geri",disabled:i===0});back.onclick=()=>{i--;draw()};
-  const next=el("button",{textContent:last?"Başlayalım!":"İleri"});next.onclick=()=>{if(last)close();else{i++;draw()}};
-  const skip=el("button",{className:"skip",textContent:"Atla"});skip.onclick=close;
-  const icon=(()=>{const n=el("div",{className:"ic"});if(ic==="doga"){const f=el("span",{className:"dic"});const set=()=>{try{f.style.backgroundImage=`url(${DOGA_SPR})`}catch(_){setTimeout(set,60)}};set();n.append(f)}else n.innerHTML=pxs(ic);return n})();
-  const body=Array.isArray(d)?(()=>{const u=el("ul",{className:"dlist"});for(const [e,a,b] of d){const li=el("li");li.append(el("span",{className:"e",textContent:e}),el("span",{},el("b",{textContent:a+": "}),b));u.append(li)}return u})():el("p",{textContent:d});
-  c.append(el("div",{className:"kick",textContent:ic==="doga"?"BONUS · DOĞA":`NASIL KULLANILIR · ${i+1} / ${ST.length-1}`}),icon,el("h2",{textContent:t}),body,dots,el("div",{className:"nav"},back,next));
+  ["#fbbtn","Görüşünü yaz","Sağ kenardaki mesaj simgesine dokun; önerini, deneyimini ya da bir sorunu bize yaz."]];
+ // Doğa ile tanış: her özellik bir sayfa. [kareler, kare süresi ms, başlık, açıklama]. Yeni Doğa özelliği eklenince buraya da ekle.
+ const DG=[
+  [[11,12,13,14,15,16,17,18],150,"Etrafta dolaşır","Doğa karın üstünde kendi kendine yürür, arada durup dinlenir."],
+  [[8,9,10],220,"Dokun","Sana dönüp el sallar, adını ve Instagram hesabını gösterir. Hesaba dokunursan Instagram sayfası açılır."],
+  [[0,30,30,30,30],380,"İki kez dokun","Hızlıca iki kez dokunursan kafasının üstünde kalp çıkar."],
+  [[31,32,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53],140,"Tut, yukarı çek, bırak","Doğa'yı parmağınla yukarı sürükle ve bırak: kara düşer, karlar sıçrar, başı döner, sonra ayağa kalkar."],
+  [[54,55,56,56,56,19,20,21,20,21,20,21,22,22],230,"Kardan adama dokun","Kardan adam yıkılır. Doğa üzülür, sonra çömelip 10 saniyede yeniden yapar."],
+  [[0,27,27,0,28,28,0,29,29],330,"Biraz bekle","Arada bir yüz ifadesi yapar ve normale döner."],
+  [[8,9,10],220,"Son ekranda","Çekiliş bittikten sonraki ekranda Noel şapkası takar ve \u201cMutlu yıllaarrr!!!\u201d der."]];
+ let i=0,deck=ST,mode="",menu=false,ft=0;
+ const close=()=>{clearInterval(ft);try{localStorage.setItem("tanitim","goruldu")}catch(_){}box.classList.add("out");$("guidebtn").focus({preventScroll:true})};
+ const dic=(fr,ms)=>{const f=el("span",{className:"dic"});const set=()=>{try{f.style.backgroundImage=`url(${DOGA_SPR})`}catch(_){setTimeout(set,60)}};set();
+  let k=0;const go=()=>{f.style.backgroundPosition=`${-110*fr[k%fr.length]}px 0`;k++};go();clearInterval(ft);if(fr.length>1)ft=setInterval(go,ms);return f};
+ const showMenu=()=>{menu=true;clearInterval(ft);box.innerHTML="";const c=el("div",{className:"box"});
+  const opt=(cls,title,sub,iconNode,fn)=>{const b=el("button",{className:"gopt "+cls});const ic=el("span",{className:"goi"});ic.append(iconNode);b.append(ic,el("span",{className:"got"},el("b",{textContent:title}),el("small",{textContent:sub})));b.onclick=fn;return b};
+  const book=el("span");book.innerHTML=$("guidebtn").innerHTML;
+  const d=dic([8,9,10],220);
+  const x=el("button",{className:"skip",textContent:"Kapat"});x.onclick=close;
+  c.append(el("div",{className:"kick",textContent:"KILAVUZ"}),el("h2",{textContent:"Ne öğrenmek istersin?"}),
+   opt("g1","Kullanım kılavuzu","Çekiliş adım adım nasıl yapılır",book,()=>open("rehber",true)),
+   opt("g2","Doğa ile tanış","Doğa'ya neler yapabilirsin",d,()=>open("doga",true)),x);
+  box.append(c);setTimeout(()=>c.querySelector(".gopt").focus({preventScroll:true}),30)};
+ const open=(m,fromMenu)=>{mode=m;deck=m==="doga"?DG:ST;i=0;fromM=!!fromMenu;draw()};
+ let fromM=false;
+ const draw=()=>{menu=false;const isD=mode==="doga",last=i===deck.length-1;
+  box.innerHTML="";const c=el("div",{className:"box"+(isD?" dg":"")});
+  const dots=el("div",{className:"dots"});deck.forEach((_,k)=>dots.append(el("i",{className:k===i?"on":""})));
+  const back=el("button",{className:"ghost",textContent:"Geri",disabled:i===0&&!fromM});back.onclick=()=>{if(i===0)showMenu();else{i--;draw()}};
+  const next=el("button",{textContent:last?(isD?"Tamam":"Başlayalım!"):"İleri"});next.onclick=()=>{if(last)close();else{i++;draw()}};
+  const skip=el("button",{className:"skip",textContent:fromM?"Kapat":"Atla"});skip.onclick=close;
+  let icon,t,d;
+  if(isD){const [fr,ms,tt,dd]=deck[i];t=tt;d=dd;icon=el("div",{className:"ic"});icon.append(dic(fr,ms))}
+  else{const [ic,tt,dd]=deck[i];t=tt;d=dd;clearInterval(ft);icon=el("div",{className:"ic"});icon.innerHTML=ic[0]==="#"?`<span class="fbi">${$(ic.slice(1))?.innerHTML||""}</span>`:pxs(ic)}
+  c.append(el("div",{className:"kick",textContent:`${isD?"DOĞA İLE TANIŞ":"NASIL KULLANILIR"} · ${i+1} / ${deck.length}`}),icon,el("h2",{textContent:t}),el("p",{textContent:d}),dots,el("div",{className:"nav"},back,next));
   if(!last)c.append(skip);
   box.append(c)};
  let x0=null;box.addEventListener("touchstart",e=>{x0=e.touches[0].clientX},{passive:true});
- box.addEventListener("touchend",e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)<50)return;if(dx<0&&i<ST.length-1){i++;draw()}else if(dx>0&&i>0){i--;draw()}});
- addEventListener("keydown",e=>{if(box.classList.contains("out")||$("welcome"))return;if(e.key==="Escape")close();else if(e.key==="ArrowRight"&&i<ST.length-1){i++;draw()}else if(e.key==="ArrowLeft"&&i>0){i--;draw()}});
+ box.addEventListener("touchend",e=>{if(x0===null||menu)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)<50)return;if(dx<0&&i<deck.length-1){i++;draw()}else if(dx>0&&i>0){i--;draw()}});
+ addEventListener("keydown",e=>{if(box.classList.contains("out")||$("welcome"))return;if(e.key==="Escape")close();else if(menu)return;else if(e.key==="ArrowRight"&&i<deck.length-1){i++;draw()}else if(e.key==="ArrowLeft"&&i>0){i--;draw()}});
  let seen=false;try{seen=localStorage.getItem("tanitim")==="goruldu"}catch(_){}
- if(seen)box.classList.add("out");else draw();
+ if(seen)box.classList.add("out");else open("rehber",false);
  // sol üstteki kılavuz simgesi: tanıtımı yeniden açar
  {const g=$("guidebtn");const P={B:"#1d2b53",W:"#ffffff",Y:"#f5c443",R:"#e0314f"};
   const rows=["..BBBB..BBBB..",".BWWWWBBWWWWB.",".BWYYWBBWWWWB.",".BWWWWBBWYYWB.",".BWYYWBBWWWWB.",".BWWWWBBWYYWB.",".BWWWWBBWWWWB.",".BBBBBBBBBBBB.","......RR......"];
   let r="";rows.forEach((row,y)=>{for(let x=0;x<row.length;x++)if(P[row[x]])r+=`<rect x="${x}" y="${y}" width="1" height="1" fill="${P[row[x]]}"/>`});
   g.innerHTML=`<svg viewBox="0 0 14 9" shape-rendering="crispEdges" aria-hidden="true">${r}</svg>`;
-  g.onclick=()=>{i=0;draw();box.classList.remove("out")}}}
+  g.onclick=()=>{showMenu();box.classList.remove("out")}}}
 // kardan adam: dokununca yıkılır, sayfa yenilenince yeniden kurulur
 {const sm=$("snowman");
   {const L=SPR.snowman.layers,i=L.findIndex(l=>l[0]==="sm");if(i>=0){const rows=L[i][1],cut=(a,b)=>rows.map((r,y)=>y>=a&&y<=b?r:".".repeat(r.length));L.splice(i,1,["sm b1",cut(20,99)],["sm b2",cut(11,19)],["sm b3",cut(0,10)])}}
