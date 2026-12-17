@@ -1375,7 +1375,7 @@ function renderHome(st){
         S.myGroups[gid]={code,title:t,status:"open"};
         S.justCreated=true;
         location.hash="g-"+code;
-      }catch(err){f.querySelector("button").disabled=false;$("gmsg").textContent="Grup kurulamadı. Bu sayfaya yazma iznin olmayabilir."}
+      }catch(err){f.querySelector("button").disabled=false;$("gmsg").textContent=/permission|insufficient/i.test(String(err?.code||err?.message||""))?"Yeni grup kurulamadı: sitenin Firebase güvenlik kurallarının güncellenmesi gerekiyor.":"Grup kurulamadı. Bağlantını kontrol edip tekrar dene."}
     };
   }
   st.append(el("div",{className:"or",textContent:"ya da"}));
@@ -1541,9 +1541,13 @@ addEventListener("hashchange",route);
    if(old.length>=30){msg.textContent="Çok sayıda mesaj gönderdin, teşekkürler!";return}
    yes.disabled=true;msg.textContent="Gönderiliyor…";
    try{await saveMe({geribildirim:[...old,{tur:kind,metin:t.slice(0,800),zaman:new Date().toISOString()}]});
+     mailFeedback(kind,t);
      ta.value="";ta.oninput();msg.textContent="Teşekkürler! Mesajın iletildi.";setTimeout(close,1600)}
    catch(e){msg.textContent="Gönderilemedi, tekrar dener misin?"}
    yes.disabled=false}}
+// görüş ve öneriyi site sahibine e-postayla da ilet (config.js içinde feedbackUrl varsa; Google Apps Script web uygulaması)
+function mailFeedback(tur,metin){const u=window.FIREBASE_CONFIG&&window.FIREBASE_CONFIG.feedbackUrl;if(!u)return;
+  try{fetch(u,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({tur,metin:metin.slice(0,800),ad:meP()?.name||"",grup:S.group?.title||"",zaman:new Date().toISOString()})}).catch(()=>{})}catch(e){}}
 // ---------- sohbetler (yalnızca site sürümü) ----------
 // grup sohbeti: gchat/<grup>/m · gizli sohbet: gizli/<anahtar>/m (anahtarı yalnızca o hediye çiftindeki iki kişi bilir)
 const CH={threads:[],msgs:{},subs:{},cur:null,sig:"",dec:{},notified:{}};
