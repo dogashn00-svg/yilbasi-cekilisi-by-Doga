@@ -213,6 +213,7 @@ body.closed .bellbtn{display:none}
 .chrow:hover,.chrow:focus-visible{background:light-dark(#f6efe3,#1d3226)}
 .chrow .ci{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:26px;flex:none;background:light-dark(#f6efe3,#1d3226)}
 .chrow .ci.give{background:#e8f6ee}.chrow .ci.get{background:#fde7ea}
+.chrow .ci svg.elf{width:32px;height:auto}.chav svg.elf{width:26px;height:auto}
 .chrow .cm{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}
 .chrow .cm b{font-size:16px}.chrow .cm span{font-size:14px;color:var(--soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .chrow.unread .cm b,.chrow.unread .cm span{color:var(--ink);font-weight:800}
@@ -515,7 +516,7 @@ const GIFT=pxs("gift");
   ["gift","Paketini aç","Hediye paketine dokun, sana çıkan kişiyi gör. Kimin kime çıktığını yalnızca sen bilirsin; ona uygun hediye fikirleri de kartın altında."],
   ["#drawsbtn","Çekilişlerim","Sol üstteki hediye paketi simgesinde, hangi grupta kime hediye alacağın listelenir. Çekiliş ekranından ana sayfaya dönünce kendiliğinden eklenir; silmek için satırı sağa kaydır."],
   ["i_people","Gruplarım","İstediğin kadar grup kurup katılabilirsin. Üstteki “Gruplarım”da bir gruba dokun: grubu aç, gruptan çık ya da (organizatörsen) grubu sil. Biri çekilişten sonra çıkarsa kalanlar arasında çekiliş yenilenir."],
-  ...(CHAT?[["#chatico","Sohbetler","Üstteki “💬 Sohbetler”de her grubun sohbeti var. Çekilişten sonra hediye alacağın kişiye “Gizli Noel Baban” olarak adın görünmeden yazabilirsin; sana hediye alan kişi de sana yazabilir."]]:[]),
+  ...(CHAT?[["#chatico","Sohbetler","Üstteki “💬 Sohbetler”de her grubun sohbeti var. Çekilişten sonra hediye alacağın kişiye tuhaf isimli gizli bir elf olarak adın görünmeden yazabilirsin; sana hediye alan kişi de elf kılığında sana yazabilir."]]:[]),
   ...(CHAT?[["#appico","Ana ekrana ekle","Üstteki “📲 Ana ekrana ekle” ile siteyi telefonuna uygulama gibi ekle. Sonra Sohbetler'deki 🔔'ye dokunursan yeni mesajlar ve çekiliş haberleri uygulama kapalıyken bile bildirim olarak gelir."]]:[]),
   ["#bellbtn","Bildirimler","Sağ üstteki zil simgesinde gruplarındaki değişiklikler görünür: katılan, ayrılan, anketi dolduran, çekiliş. Yeni bildirim varsa kırmızı nokta çıkar."],
   ["#fbbtn","Görüşünü yaz","Sağ kenardaki mesaj simgesine dokun; önerini, deneyimini ya da bir sorunu bize yaz."]];
@@ -1523,6 +1524,16 @@ addEventListener("hashchange",route);
 // ---------- sohbetler (yalnızca site sürümü) ----------
 // grup sohbeti: gchat/<grup>/m · gizli sohbet: gizli/<anahtar>/m (anahtarı yalnızca o hediye çiftindeki iki kişi bilir)
 const CH={threads:[],msgs:{},subs:{},cur:null,sig:"",dec:{},notified:{}};
+// gizli sohbetteki hediye alan kişi: her sohbete özel, rengi ve tuhaf adı olan bir elf (anahtardan türetilir, iki taraf da aynısını görür)
+const ELF_A=["Pırpır","Zıpzıp","Fıstık","Tarçın","Kıpır","Şekerpare","Bıcır","Pofuduk","Fındık","Mırmır","Cicili","Tontiş","Gıdı","Lokum","Zencefil","Pıtırcık","Kurabiye","Tıngır","Fışfış","Badem","Zırzır","Mıncık","Pışpış","Cıvıl"];
+const ELF_B=["Çandırbaş","Kulakoğlu","Şıngırdak","Sivriburun","Zilpaça","Pamukayak","Kozalakgil","Tarçıncan","Kardanbıyık","Fişekoğlu","Zurnazade","Çamsakızı","Şekerkamış","Ladinbacak","Tıngırdak","Hoplazıpla","Ponponcuk","Kestanegöz","Mantarşapka","Buzbacak"];
+const ELF_C=[["#2fb36b","#0f5b3a"],["#e0314f","#8e1027"],["#2f80ed","#1f4fa3"],["#ec6fa3","#a8366a"],["#f07b2c","#a84b12"],["#8a5cd6","#55309a"],["#14b8a6","#0b6f64"],["#f5c443","#b88a12"],["#5bc0eb","#2a7ea6"],["#a3c94a","#5f7f1d"]];
+function elfOf(tid){const h=i=>parseInt(String(tid).slice(i,i+4),16)||0;
+  return{name:`${ELF_A[h(0)%ELF_A.length]} ${ELF_B[h(4)%ELF_B.length]}`,col:ELF_C[h(8)%ELF_C.length],hat:ELF_C[h(12)%ELF_C.length]}}
+function elfSvg(e){const P={H:e.hat[0],h:e.hat[1],W:"#ffffff",S:"#f6c9a6",s:"#e0a37e",K:"#1d2a22",R:"#ec6fa3",C:e.col[0],c:e.col[1],Y:"#f5c443"};
+  const rows=["........WW..","......hHH...",".....hHHH...","....hHHHH...","...hHHHHHh..","..WWWWWWWW..",".sSSSSSSSSs.","s.SKSSSSKS.s","..SSSRRSSS..","...SSSSSS...","..cCCYYCCc..",".cCCCCCCCCc.",".SCCCCCCCCS.","..cc....cc.."];
+  let r="";rows.forEach((row,y)=>{for(let x=0;x<row.length;x++)if(P[row[x]])r+=`<rect x="${x}" y="${y}" width="1" height="1" fill="${P[row[x]]}"/>`});
+  return `<svg class="elf" viewBox="0 0 12 14" shape-rendering="crispEdges" aria-hidden="true">${r}</svg>`}
 async function decJSON(c){if(!c)return null;if(c in CH.dec)return CH.dec[c];try{const k=await myKey(true);return CH.dec[c]=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"RSA-OAEP"},k.priv,unb64(c))))}catch(e){return CH.dec[c]=null}}
 const chReadKey=()=>"sohbet_okundu_"+S.me;
 let CHREAD=null;function chRead(){if(!CHREAD){try{CHREAD=JSON.parse(localStorage.getItem(chReadKey()))||{}}catch(_){CHREAD={}}}return CHREAD}
@@ -1539,8 +1550,8 @@ async function chBuild(){
     out.push({key:"g:"+g,kind:"g",gid:g,title,path:`gchat/${g}/m`,name:`${title} grubu`,icon:"👥",sub:"Gruptaki herkes görür"});
     if(d.status==="drawn"&&d.assign?.[S.me]&&d.tok?.[S.me]){
       const [a,t]=await Promise.all([decJSON(d.assign[S.me]),decJSON(d.tok[S.me])]);
-      if(a&&t?.v)out.push({key:"s:"+t.v,kind:"give",gid:g,title,path:`gizli/${t.v}/m`,me:"s",other:String(a.name),name:String(a.name),icon:"🎁",sub:"Hediye alacağın kişi · sana “Gizli Noel Baban” olarak yazar"});
-      if(t?.a)out.push({key:"s:"+t.a,kind:"get",gid:g,title,path:`gizli/${t.a}/m`,me:"r",other:"Gizli Noel Baban",name:"Gizli Noel Baban 🤫",icon:"🎅",sub:`${title} grubunda sana hediye alan gizemli kişi`});
+      if(a&&t?.v){const e=elfOf(t.v);out.push({key:"s:"+t.v,kind:"give",gid:g,title,path:`gizli/${t.v}/m`,me:"s",other:String(a.name),name:String(a.name),icon:"🎁",elf:e,sub:`Hediye alacağın kişi · ona “${e.name}” adlı elf olarak görünürsün`})}
+      if(t?.a){const e=elfOf(t.a);out.push({key:"s:"+t.a,kind:"get",gid:g,title,path:`gizli/${t.a}/m`,me:"r",other:e.name,name:e.name,icon:"🧝",svg:elfSvg(e),elf:e,sub:`${title} grubunda sana hediye alan gizli elf 🤫`})}
     }}
   CH.threads=out;pushSync();
   const keep=new Set(out.map(t=>t.key));
@@ -1560,7 +1571,7 @@ function sysNotify(t,m){
   if(!("Notification" in window)||Notification.permission!=="granted"||(document.visibilityState==="visible"&&!$("chat").hidden&&CH.cur===t.key))return;
   if(document.visibilityState==="visible")return;
   const who=t.kind==="g"?(m.name||"Biri"):t.other;
-  try{const n=new Notification(t.kind==="g"?`${t.title} · ${who}`:t.kind==="get"?"🎅 Gizli Noel Baban yazdı":`🎁 ${t.other} cevap verdi`,{body:m.text.slice(0,140),tag:t.key,icon:undefined});n.onclick=()=>{focus();chOpen(t.key);n.close()}}catch(_){}
+  try{const n=new Notification(t.kind==="g"?`${t.title} · ${who}`:t.kind==="get"?`🧝 ${t.other} yazdı`:`🎁 ${t.other} cevap verdi`,{body:m.text.slice(0,140),tag:t.key,icon:undefined});n.onclick=()=>{focus();chOpen(t.key);n.close()}}catch(_){}
 }
 function chTotal(){return CH.threads.reduce((a,t)=>a+chUnread(t),0)}
 function chBadge(){const b=document.querySelector(".gchat");if(!b)return;b.querySelector(".bcnt")?.remove();const u=chTotal();if(u)b.append(el("span",{className:"bcnt",textContent:u>9?"9+":String(u)}))}
@@ -1578,13 +1589,13 @@ function chDraw(){
     for(const g of groups){const ts=CH.threads.filter(x=>x.gid===g);list.append(el("div",{className:"chsec",textContent:ts[0].title}));
       for(const x of ts){const ms=CH.msgs[x.key]||[],last=ms[ms.length-1],u=chUnread(x);
         const prev=last?(isMine(x,last)?"Sen: ":x.kind==="g"?(last.name||"")+": ":"")+last.text:x.kind==="g"?"Gruba ilk mesajı sen yaz 👋":x.kind==="give"?"Ona gizlice soru sor 🤫":"Henüz yazmadı";
-        const r=el("button",{className:"chrow"+(u?" unread":"")},el("span",{className:"ci "+x.kind,textContent:x.icon}),el("span",{className:"cm"},el("b",{textContent:x.name}),el("span",{textContent:prev})),el("span",{className:"cr"},el("span",{textContent:last?lastTime(last.at):""}),u?el("i",{className:"cdot"}):el("i")));
+        const r=el("button",{className:"chrow"+(u?" unread":"")},(()=>{const c=el("span",{className:"ci "+x.kind});if(x.svg){c.innerHTML=x.svg;c.style.background=x.elf.col[0]+"33"}else c.textContent=x.icon;return c})(),el("span",{className:"cm"},el("b",{textContent:x.name}),el("span",{textContent:prev})),el("span",{className:"cr"},el("span",{textContent:last?lastTime(last.at):""}),u?el("i",{className:"cdot"}):el("i")));
         r.onclick=()=>chOpen(x.key);list.append(r)}}
     return}
   list.hidden=true;box.hidden=false;form.hidden=false;
-  $("chTitle").textContent=t.name;$("chSub").textContent=t.kind==="g"?`${S.players.filter(p=>p.groups.includes(t.gid)).length} kişi`:t.sub;$("chAv").hidden=false;$("chAv").textContent=t.icon;
+  $("chTitle").textContent=t.name;$("chSub").textContent=t.kind==="g"?`${S.players.filter(p=>p.groups.includes(t.gid)).length} kişi`:t.sub;$("chAv").hidden=false;if(t.svg){$("chAv").innerHTML=t.svg}else $("chAv").textContent=t.icon;
   const stick=box.scrollHeight-box.scrollTop-box.clientHeight<80||box.dataset.k!==t.key;box.dataset.k=t.key;
-  box.replaceChildren(el("div",{className:"chnote",textContent:t.kind==="g"?`${t.title} grubundaki herkes bu sohbeti görür.`:t.kind==="give"?`🤫 ${t.other} seni yalnızca “Gizli Noel Baban” olarak görür. Adın hiç görünmez; beden, renk, istekler gibi şeyleri rahatça sorabilirsin.`:`🎅 Bu kişi ${t.title} grubunda sana hediye alacak. Kim olduğunu bilmiyorsun; sorularına cevap verebilir, sen de ona yazabilirsin.`}));
+  box.replaceChildren(el("div",{className:"chnote",textContent:t.kind==="g"?`${t.title} grubundaki herkes bu sohbeti görür.`:t.kind==="give"?`🤫 ${t.other} seni yalnızca “${t.elf.name}” adlı gizli elf olarak görür. Adın hiç görünmez; beden, renk, istekler gibi şeyleri rahatça sorabilirsin.`:`🧝 ${t.elf?.name} bir gizli elf: ${t.title} grubunda sana hediye alacak. Kim olduğunu bilmiyorsun; sorularına cevap verebilir, sen de ona yazabilirsin.`}));
   let day="";for(const m of CH.msgs[t.key]||[]){const d=dayOf(m.at);if(d!==day){day=d;box.append(el("div",{className:"chday",textContent:d}))}
     const mine=isMine(t,m),b=el("div",{className:"bub "+(mine?"me":"them")});
     if(!mine&&t.kind==="g")b.append(el("span",{className:"who",textContent:m.name||"Biri"}));

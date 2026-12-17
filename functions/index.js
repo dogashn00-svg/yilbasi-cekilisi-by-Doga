@@ -54,7 +54,12 @@ exports.grupMesaji = onDocumentCreated("gchat/{gid}/m/{mid}", async (ev) => {
   await sendTo(await regsOf(to), `${clip(group.title || "Grup", 40)} · ${clip(m.name || "Biri", 30)}`, m.text, "#sohbetler");
 });
 
-// gizli Noel Baba sohbeti: karşı taraftaki tek kişiye; gönderenin adı hiç kullanılmaz
+// gizli elf adı: sitedeki ile aynı şekilde sohbet anahtarından türetilir
+const ELF_A = ["Pırpır","Zıpzıp","Fıstık","Tarçın","Kıpır","Şekerpare","Bıcır","Pofuduk","Fındık","Mırmır","Cicili","Tontiş","Gıdı","Lokum","Zencefil","Pıtırcık","Kurabiye","Tıngır","Fışfış","Badem","Zırzır","Mıncık","Pışpış","Cıvıl"];
+const ELF_B = ["Çandırbaş","Kulakoğlu","Şıngırdak","Sivriburun","Zilpaça","Pamukayak","Kozalakgil","Tarçıncan","Kardanbıyık","Fişekoğlu","Zurnazade","Çamsakızı","Şekerkamış","Ladinbacak","Tıngırdak","Hoplazıpla","Ponponcuk","Kestanegöz","Mantarşapka","Buzbacak"];
+const elfName = (tid) => { const h = (i) => parseInt(String(tid).slice(i, i + 4), 16) || 0; return `${ELF_A[h(0) % ELF_A.length]} ${ELF_B[h(4) % ELF_B.length]}`; };
+
+// gizli elf sohbeti: karşı taraftaki tek kişiye; gönderenin adı hiç kullanılmaz
 exports.gizliMesaj = onDocumentCreated("gizli/{tid}/m/{mid}", async (ev) => {
   const m = ev.data && ev.data.data();
   if (!m || (m.from !== "s" && m.from !== "r")) return;
@@ -62,7 +67,7 @@ exports.gizliMesaj = onDocumentCreated("gizli/{tid}/m/{mid}", async (ev) => {
   const role = m.from === "s" ? "r" : "s";
   const q = await db.collection("pushreg").where(role, "array-contains", ev.params.tid).limit(3).get();
   const regs = q.docs.map((d) => ({ id: d.id, ...d.data() }));
-  const title = m.from === "s" ? "🎅 Gizli Noel Baban yazdı" : "🎁 Hediye alacağın kişi cevap verdi";
+  const title = m.from === "s" ? `🧝 ${elfName(ev.params.tid)} yazdı` : "🎁 Hediye alacağın kişi cevap verdi";
   await sendTo(regs, title, m.text, "#sohbetler");
 });
 
