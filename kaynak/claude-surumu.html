@@ -621,7 +621,7 @@ const DOGA_SPR="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAGH4AAACgCAMAAADp/A
   rows.forEach((row,y)=>{for(let x=0;x<row.length;x++)if(P[row[x]])r+=`<rect x="${x}" y="${y}" width="1" height="1" fill="${P[row[x]]}"/>`});shat.innerHTML=r}
  const show=i=>{spr.style.backgroundPosition=`${-i*110}px 0`;const h=HATP[i];if(h){const w=Math.round((h[2]+6)/16)*16,ps=w/16;shat.style.width=w+"px";shat.style.height=12*ps+"px";shat.style.transform=`translate(${h[0]-w/2}px,${h[1]+Math.round(9*ps/3)-12*ps+ps*3}px)`}};
  // son sahnede ara ara "Mutlu yıllaarrr!!!"
- let sayT=0;const sayNow=()=>{d.classList.add("say");clearTimeout(sayT);sayT=setTimeout(()=>d.classList.remove("say"),4000)};
+ let sayT=0;const sayNow=(t="Mutlu yıllaarrr!!!")=>{$("dsay").textContent=typeof t==="string"?t:"Mutlu yıllaarrr!!!";d.classList.add("say");clearTimeout(sayT);sayT=setTimeout(()=>d.classList.remove("say"),4000)};
  let sayI=0;document.addEventListener("sahne",()=>{const f=document.body.classList.contains("final");if(f&&!sayI){setTimeout(sayNow,900);sayI=setInterval(sayNow,12000)}else if(!f&&sayI){clearInterval(sayI);sayI=0;d.classList.remove("say")}});
  function play(a,loop=true,done){clearTimeout(pt);let k=0;const step=()=>{show(a.f[k]);k++;if(k>=a.f.length){if(!loop){pt=setTimeout(()=>done&&done(),a.ms);return}k=0}pt=setTimeout(step,a.ms)};step()}
  const run=(f,ms,done)=>play({f,ms},false,done);
@@ -693,7 +693,10 @@ const DOGA_SPR="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAGH4AAACgCAMAAADp/A
  d.addEventListener("keydown",e=>{if(e.target===d&&(e.key==="Enter"||e.key===" ")){e.preventDefault();tapped()}});
  function heart(){clearTimeout(wt);waving=true;d.classList.remove("named");face(false);still(30);
    wt=setTimeout(()=>{waving=false;base();if(mode==="wander")tm=setTimeout(wander,1200)},1900)}
- function tapped(){const now=Date.now();if(now-lastTap<450){lastTap=0;heart()}else{lastTap=now;wave()}}
+ // 1 dokunuş el sallar, 2 kalp, 3 üst üste dokunuş: konuşma baloncuğu (kılavuzda yok, gizli sürpriz)
+ let tapN=0;
+ function tapped(){const now=Date.now();tapN=now-lastTap<450?tapN+1:1;lastTap=now;
+   if(tapN===1)wave();else if(tapN===2)heart();else{tapN=0;lastTap=0;d.classList.remove("named");sayNow("derin bi sexsizlik")}}
  function release(tap){const was=drag;start=null;drag=false;pid=null;if(was||mode==="held")drop();else if(tap)tapped()}
  d.addEventListener("pointerup",e=>{if(!start&&mode!=="held")return;release(true)});
  // bırakma sinyali kaçarsa da (parmak dışarıda kalkarsa, sekme değişirse) havada asılı kalmasın
