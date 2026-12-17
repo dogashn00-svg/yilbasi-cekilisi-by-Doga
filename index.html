@@ -405,26 +405,34 @@ const DOGA_SPR="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAFzQAAACgCAMAAADznG
    b.animate([{transform:`translateX(${x}px) scale(.3,.3)`},{transform:`translateX(${x}px) scale(1.15,1.3)`,offset:.3},{transform:`translateX(${x}px) scale(1,1)`}],{duration:500});
    setTimeout(()=>{b.style.opacity="0";b.style.transform=`translateX(${x}px) scale(1.4,.2)`},2500);setTimeout(()=>b.remove(),5600)}
  // tutup sürükleme ve düşme
- let start=null,drag=false,raf=0,grab=[0,0];
+ let start=null,drag=false,raf=0,fallAt=0;
  const canDrag=()=>["wander","emote","joy","dizzy","fall"].includes(mode);
  d.addEventListener("pointerdown",e=>{if(e.button>0)return;start=[e.clientX,e.clientY];drag=false;try{d.setPointerCapture(e.pointerId)}catch(_){}});
  function place(e){const r=gr.getBoundingClientRect(),L=lim()+40;let x=e.clientX-(r.left+r.width/2);x=Math.max(-L,Math.min(L,x));
    let y=(e.clientY-8+160)-(r.bottom-46);y=Math.min(0,y);d.style.setProperty("--x",x+"px");setY(y)}
- d.addEventListener("pointermove",e=>{if(!start)return;
+ addEventListener("pointermove",e=>{if(!start)return;
    if(!drag){if(Math.hypot(e.clientX-start[0],e.clientY-start[1])<7||!canDrag())return;drag=true;cancelAnimationFrame(raf);clearTimeout(tm);clearTimeout(wt);waving=false;d.classList.remove("named","falling");
      mode="held";d.classList.add("held");gr.classList.add("lift");d.style.transition="none";face(false);base=()=>play(A.hang);base()}
    place(e)});
- function drop(){d.classList.remove("held");d.classList.add("falling");mode="fall";const [x,y0]=cur();const L=lim();
+ function drop(){d.classList.remove("held");d.classList.add("falling");mode="fall";fallAt=Date.now();const [x,y0]=cur();const L=lim();
    let y=y0,v=0,last=performance.now();const tx=Math.max(-L,Math.min(L,x));
    if(y>-12){land(tx);return}
    base=()=>play(A.fall);base();
    const step=t=>{const dt=Math.min(.05,(t-last)/1000);last=t;v+=1500*dt;y=Math.min(0,y+v*dt);const nx=x+(tx-x)*(1-y/Math.min(-1,y0));
      d.style.setProperty("--x",nx+"px");setY(y);if(y>=0)land(tx);else raf=requestAnimationFrame(step)};
    raf=requestAnimationFrame(step)}
- function land(x){gr.classList.remove("lift");setY(0);d.style.setProperty("--x",x+"px");d.classList.remove("falling");mode="dizzy";splash(x);
+ function land(x){cancelAnimationFrame(raf);if(mode==="dizzy")return;gr.classList.remove("lift");d.classList.remove("held","falling");setY(0);d.style.setProperty("--x",x+"px");d.classList.remove("falling");mode="dizzy";splash(x);
    run([37,38],230,()=>run([39,40,41,40,41,42,43,44,45],300,()=>run([46,47,48,49,50,51,52,53],150,()=>{if(mode==="dizzy")backToNormal()})))}
- d.addEventListener("pointerup",e=>{if(!start)return;start=null;if(drag){drag=false;drop()}else wave()});
- d.addEventListener("pointercancel",()=>{if(drag){drag=false;drop()}start=null});
+ let pid=null;
+ function release(tap){const was=drag;start=null;drag=false;pid=null;if(was||mode==="held")drop();else if(tap)wave()}
+ d.addEventListener("pointerup",e=>{if(!start&&mode!=="held")return;release(true)});
+ // bırakma sinyali kaçarsa da (parmak dışarıda kalkarsa, sekme değişirse) havada asılı kalmasın
+ for(const ev of ["pointerup","pointercancel"])addEventListener(ev,()=>{if(drag||mode==="held")release(false)},true);
+ d.addEventListener("pointercancel",()=>release(false));
+ d.addEventListener("lostpointercapture",()=>{if(drag||mode==="held")release(false)});
+ addEventListener("blur",()=>{if(drag||mode==="held")release(false)});
+ document.addEventListener("visibilitychange",()=>{if(document.hidden&&(drag||mode==="held"))release(false)});
+ setInterval(()=>{if(mode==="held"&&!drag)release(false);if(mode==="fall"&&Date.now()-fallAt>4000){cancelAnimationFrame(raf);land(Math.max(-lim(),Math.min(lim(),curX())))}},500);
  d.addEventListener("click",e=>{if(e.detail===0)wave()});
  show(0);base();tm=setTimeout(wander,1500)}
 function el(tag,props={},...kids){const e=document.createElement(tag);Object.assign(e,props);for(const k of kids)e.append(k);return e}
