@@ -1,5 +1,5 @@
 window.FIREBASE_CONFIG = {
-  apiKey: "AIzaSyCe•••••••••••••••••••••••••••••••",
+  apiKey: "AIzaSyCeZtZUbxc-y5YPgY-KOF7vpSRoxVl_yaA",
   authDomain: "yilbasi-cekilisi-by-doga.firebaseapp.com",
   projectId: "yilbasi-cekilisi-by-doga",
   storageBucket: "yilbasi-cekilisi-by-doga.firebasestorage.app",
