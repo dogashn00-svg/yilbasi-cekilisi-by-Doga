@@ -12,11 +12,12 @@ const ICON = SITE + "icons/icon-192.png";
 
 const clip = (s, n) => String(s || "").slice(0, n);
 
-// verilen kişilerin telefonlarına gönder; geçersiz anahtarları temizle
+// verilen kişilerin telefonlarına gönder; geçersiz anahtarları temizle.
+// Bildirimi en az bir telefonuna gidebilen kişilerin kimliklerini döndürür (mesajda ✓✓ "ulaştı" için).
 async function sendTo(regs, title, body, hash) {
-  const tokens = [];
+  const tokens = [], ok = new Set();
   for (const r of regs) for (const t of r.tokens || []) tokens.push({ uid: r.id, t });
-  if (!tokens.length) return;
+  if (!tokens.length) return ok;
   for (let i = 0; i < tokens.length; i += 500) {
     const part = tokens.slice(i, i + 500);
     const res = await getMessaging().sendEachForMulticast({
@@ -25,12 +26,23 @@ async function sendTo(regs, title, body, hash) {
       webpush: { notification: { icon: ICON, badge: ICON }, fcmOptions: { link: SITE + (hash || "") } },
     });
     await Promise.all(res.responses.map((r, k) => {
+      if (r.success) ok.add(part[k].uid);
       const code = r.error && r.error.code;
       if (code === "messaging/registration-token-not-registered" || code === "messaging/invalid-registration-token")
         return db.doc("pushreg/" + part[k].uid).update({ tokens: FieldValue.arrayRemove(part[k].t) }).catch(() => {});
       return null;
     }));
   }
+  return ok;
+}
+// okundu kaydı: "ulaştı" (d) bilgisini yalnızca ileri götür
+async function markDelivered(path, at) {
+  if (!Number.isFinite(at)) return;
+  const ref = db.doc(path);
+  await db.runTransaction(async (tx) => {
+    const cur = await tx.get(ref);
+    if (((cur.exists && cur.data().d) || 0) < at) tx.set(ref, { d: at }, { merge: true });
+  }).catch(() => {});
 }
 async function regsOf(uids) {
   if (!uids.length) return [];
@@ -51,7 +63,8 @@ exports.grupMesaji = onDocumentCreated("gchat/{gid}/m/{mid}", async (ev) => {
   const { group, ids } = await membersOf(ev.params.gid);
   if (!group || group.status === "deleted") return;
   const to = ids.filter((id) => id !== m.uid);
-  await sendTo(await regsOf(to), `${clip(group.title || "Grup", 40)} · ${clip(m.name || "Biri", 30)}`, m.text, "#sohbetler");
+  const ok = await sendTo(await regsOf(to), `${clip(group.title || "Grup", 40)} · ${clip(m.name || "Biri", 30)}`, m.text, "#sohbetler");
+  await Promise.all([...ok].map((uid) => markDelivered(`gchat/${ev.params.gid}/r/${uid}`, m.at)));
 });
 
 // gizli elf adı: sitedeki ile aynı şekilde sohbet anahtarından türetilir
@@ -68,7 +81,8 @@ exports.gizliMesaj = onDocumentCreated("gizli/{tid}/m/{mid}", async (ev) => {
   const q = await db.collection("pushreg").where(role, "array-contains", ev.params.tid).limit(3).get();
   const regs = q.docs.map((d) => ({ id: d.id, ...d.data() }));
   const title = m.from === "s" ? `🧝 ${elfName(ev.params.tid)} yazdı` : "🎁 Hediye alacağın kişi cevap verdi";
-  await sendTo(regs, title, m.text, "#sohbetler");
+  const ok = await sendTo(regs, title, m.text, "#sohbetler");
+  if (ok.size) await markDelivered(`gizli/${ev.params.tid}/r/${role}`, m.at);
 });
 
 // çekiliş yapıldı / yeniden yapıldı: gruptaki herkese
