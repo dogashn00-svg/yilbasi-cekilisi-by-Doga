@@ -15,6 +15,13 @@ FB = "10.14.1"
 rep('</head>', f'''<script src="https://www.gstatic.com/firebasejs/{FB}/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/{FB}/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/{FB}/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/{FB}/firebase-messaging-compat.js"></script>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+<meta name="theme-color" content="#b3122e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Çekiliş">
 <script src="config.js"></script>
 </head>''')
 a = out.index('async function start(){')

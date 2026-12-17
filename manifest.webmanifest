@@ -1,0 +1,16 @@
+{
+  "name": "Yılbaşı Çekilişi by Doğa",
+  "short_name": "Çekiliş",
+  "description": "Gizli Noel Baba çekilişi: grubunu kur, çekilişi yap, sana kimin çıktığını yalnızca sen gör.",
+  "lang": "tr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#b3122e",
+  "theme_color": "#b3122e",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

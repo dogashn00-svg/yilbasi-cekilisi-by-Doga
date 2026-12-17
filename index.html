@@ -89,6 +89,7 @@ select option{color:#1d2a22}
 .dialog{position:fixed;inset:0;background:#0008;display:none;place-items:center;padding:20px;z-index:25}
 .dialog.on{display:grid}
 .dialog .card{max-width:420px;text-align:center}
+#dlgP{white-space:pre-line}
 .snow{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
 .snow i{position:absolute;top:-10px;width:6px;height:6px;border-radius:0;background:#fff;opacity:.7;animation:f linear infinite}
 @keyframes f{to{transform:translate(30px,105vh)}}
@@ -447,11 +448,18 @@ svg.px .sp{animation:blink 1.6s steps(1) infinite .8s}
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging-compat.js"></script>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+<meta name="theme-color" content="#b3122e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Çekiliş">
 <script src="config.js"></script>
 </head>
 <body>
 <div class="snow" id="snow"></div>
-<span id="chatico" hidden></span><button class="bellbtn" id="bellbtn" aria-label="Bildirimler" title="Bildirimler"></button><button class="drawsbtn" id="drawsbtn" aria-label="Çekilişlerim" title="Çekilişlerim"></button><button class="guidebtn" id="guidebtn" aria-label="Kullanım kılavuzu" title="Kullanım kılavuzu"></button><div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="Nasıl kullanılır"></div>
+<span id="chatico" hidden></span><span id="appico" hidden><svg viewBox="0 0 8 12" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="0" width="8" height="12" fill="#1d2b53"/><rect x="1" y="1" width="6" height="9" fill="#b3122e"/><rect x="2" y="3" width="4" height="4" fill="#f5c443"/><rect x="3" y="10" width="2" height="1" fill="#fff"/></svg></span><button class="bellbtn" id="bellbtn" aria-label="Bildirimler" title="Bildirimler"></button><button class="drawsbtn" id="drawsbtn" aria-label="Çekilişlerim" title="Çekilişlerim"></button><button class="guidebtn" id="guidebtn" aria-label="Kullanım kılavuzu" title="Kullanım kılavuzu"></button><div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="Nasıl kullanılır"></div>
 <div class="welcome" id="welcome" role="status"><div><div class="em" id="wem"></div><div class="big">Hoş geldin!</div><p>Yılbaşı Çekilişi by Doğa</p></div></div>
 
 <header>
@@ -518,6 +526,7 @@ const GIFT=pxs("gift");
   ["#drawsbtn","Çekilişlerim","Sol üstteki hediye paketi simgesinde, hangi grupta kime hediye alacağın listelenir. Çekiliş ekranından ana sayfaya dönünce kendiliğinden eklenir; silmek için satırı sağa kaydır."],
   ["i_people","Gruplarım","İstediğin kadar grup kurup katılabilirsin. Üstteki “Gruplarım”da bir gruba dokun: grubu aç, gruptan çık ya da (organizatörsen) grubu sil. Biri çekilişten sonra çıkarsa kalanlar arasında çekiliş yenilenir."],
   ...(CHAT?[["#chatico","Sohbetler","Üstteki “💬 Sohbetler”de her grubun sohbeti var. Çekilişten sonra hediye alacağın kişiye “Gizli Noel Baban” olarak adın görünmeden yazabilirsin; sana hediye alan kişi de sana yazabilir."]]:[]),
+  ...(CHAT?[["#appico","Ana ekrana ekle","Üstteki “📲 Ana ekrana ekle” ile siteyi telefonuna uygulama gibi ekle. Sonra Sohbetler'deki 🔔'ye dokunursan yeni mesajlar ve çekiliş haberleri uygulama kapalıyken bile bildirim olarak gelir."]]:[]),
   ["#bellbtn","Bildirimler","Sağ üstteki zil simgesinde gruplarındaki değişiklikler görünür: katılan, ayrılan, anketi dolduran, çekiliş. Yeni bildirim varsa kırmızı nokta çıkar."],
   ["#fbbtn","Görüşünü yaz","Sağ kenardaki mesaj simgesine dokun; önerini, deneyimini ya da bir sorunu bize yaz."]];
  // Doğa ile tanış: her özellik bir sayfa. [kareler, kare süresi ms, başlık, açıklama]. Yeni Doğa özelliği eklenince buraya da ekle.
@@ -1368,6 +1377,7 @@ function renderHeader(){
   const b=el("button",{className:"gmy",textContent:"🎁 Gruplarım"+(n?` (${n})`:"")});b.onclick=openGroups;
   gb.append(b);
   if(CHAT){const c=el("button",{className:"gchat",textContent:"💬 Sohbetler"});c.onclick=()=>chOpen(null);gb.append(c)}
+  if(canInstall()){const a=el("button",{className:"gchat",textContent:"📲 Ana ekrana ekle"});a.onclick=installApp;gb.append(a)}
   renderBadges();if(CHAT)chBadge();if(S.code&&S.group)gb.append(el("b",{textContent:String(S.group.title||"Grup")}));
 }
 function render(){if(CHAT)chBuild();renderHeader();if(!(showSurvey()&&$("wf"))&&!S.animating)renderStage();renderSide();scanNotes();autoRedraw();renderBadges()}
@@ -1482,6 +1492,7 @@ async function decryptMine(){
   render();
 }
 function route(){
+  if(CHAT&&location.hash==="#sohbetler"){history.replaceState(null,"",location.pathname+location.search);setTimeout(()=>chOpen(null),300)}
   const m=location.hash.match(/^#g-([a-z0-9]{4,12})$/);
   const code=m?m[1]:null;
   if(code===S.code&&S.db)return;
@@ -1542,7 +1553,7 @@ async function chBuild(){
       if(a&&t?.v)out.push({key:"s:"+t.v,kind:"give",gid:g,title,path:`gizli/${t.v}/m`,me:"s",other:String(a.name),name:String(a.name),icon:"🎁",sub:"Hediye alacağın kişi · sana “Gizli Noel Baban” olarak yazar"});
       if(t?.a)out.push({key:"s:"+t.a,kind:"get",gid:g,title,path:`gizli/${t.a}/m`,me:"r",other:"Gizli Noel Baban",name:"Gizli Noel Baban 🤫",icon:"🎅",sub:`${title} grubunda sana hediye alan gizemli kişi`});
     }}
-  CH.threads=out;
+  CH.threads=out;pushSync();
   const keep=new Set(out.map(t=>t.key));
   for(const k in CH.subs)if(!keep.has(k)){CH.subs[k]();delete CH.subs[k]}
   for(const t of out)if(!CH.subs[t.key]){
@@ -1596,10 +1607,7 @@ function chClose(){$("chat").hidden=true;document.body.style.overflow="";CH.cur=
 if(CHAT){
   $("chBack").onclick=()=>{if(CH.cur){CH.cur=null;chDraw()}else chClose()};
   addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("chat").hidden){if(CH.cur){CH.cur=null;chDraw()}else chClose()}});
-  $("chNotif").onclick=async()=>{
-    if(!("Notification" in window)){ask("Bildirim desteklenmiyor","Bu tarayıcı bildirim göstermiyor. iPhone'da siteyi Safari'de açıp “Ana Ekrana Ekle” ile ekledikten sonra dene.",null);return}
-    const p=await Notification.requestPermission();
-    ask(p==="granted"?"Bildirimler açık 🔔":"Bildirim izni verilmedi",p==="granted"?"Site açıkken başka bir sekmedeysen ya da ekran kapalıyken yeni mesajlar bildirim olarak gelir.":"İzni tarayıcı ayarlarından açabilirsin.",null)};
+  $("chNotif").onclick=()=>enablePush(true);
   const ta=$("chTxt");ta.addEventListener("input",()=>{ta.style.height="auto";ta.style.height=Math.min(120,ta.scrollHeight)+"px"});
   ta.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey&&!matchMedia("(pointer:coarse)").matches){e.preventDefault();$("chForm").requestSubmit()}});
   $("chForm").onsubmit=async e=>{e.preventDefault();const t=CH.threads.find(x=>x.key===CH.cur);const txt=ta.value.trim().slice(0,800);if(!t||!txt)return;
@@ -1607,6 +1615,43 @@ if(CHAT){
     try{await S.db.collection(t.path).add(m);ta.value="";ta.style.height="";chSetRead(t.key)}catch(err){ask("Gönderilemedi","Bağlantını kontrol edip tekrar dene.",null)}
     $("chSend").disabled=false;ta.focus()};
 }
+// ---------- ana ekrana ekleme ve telefon bildirimleri (yalnızca site sürümü) ----------
+const IOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+const STANDALONE=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+let installEvt=null,swReg=null;
+if(CHAT&&"serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))navigator.serviceWorker.register("sw.js").then(r=>{swReg=r}).catch(()=>{});
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEvt=e;renderHeader()});
+addEventListener("appinstalled",()=>{installEvt=null;renderHeader()});
+function canInstall(){return CHAT&&!STANDALONE&&(!!installEvt||IOS)}
+async function installApp(){
+  if(installEvt){installEvt.prompt();const r=await installEvt.userChoice.catch(()=>null);installEvt=null;renderHeader();if(r?.outcome==="accepted")setTimeout(()=>enablePush(false),800);return}
+  ask("📲 Ana ekrana ekle",IOS?"1) Bu sayfayı Safari'de aç.\n2) Alttaki Paylaş düğmesine (□↑) dokun.\n3) “Ana Ekrana Ekle”yi seç, sonra “Ekle”.\nUygulamayı ana ekrandan açınca sohbetlerdeki 🔔 ile bildirimleri açabilirsin.":"Tarayıcının menüsünden (⋮) “Ana ekrana ekle” ya da “Uygulamayı yükle”yi seç.",null);
+}
+let pushOn=false,pushRegSig="";
+async function pushToken(){
+  const C=window.FIREBASE_CONFIG||{};
+  if(!window.firebase?.messaging||!C.vapidKey)throw new Error("kurulum");
+  const reg=swReg||await navigator.serviceWorker.ready;
+  return firebase.messaging().getToken({vapidKey:C.vapidKey,serviceWorkerRegistration:reg});
+}
+// bildirim anahtarını ve hangi gizli sohbetlerde olduğunu (yalnızca kendi kaydına) yaz
+async function savePushReg(token){
+  const s=CH.threads.filter(t=>t.kind==="give").map(t=>t.path.split("/")[1]),r=CH.threads.filter(t=>t.kind==="get").map(t=>t.path.split("/")[1]);
+  const ref=S.db.doc("pushreg/"+S.me),old=await ref.get().then(x=>x.exists?x.data():{}).catch(()=>({}));
+  const tokens=[...new Set([...(Array.isArray(old.tokens)?old.tokens:[]),...(token?[token]:[])])].slice(-5);
+  await ref.set({tokens,s,r,at:Date.now()});pushRegSig=JSON.stringify([s,r]);
+}
+async function enablePush(explicit){
+  if(!("Notification" in window)||!("serviceWorker" in navigator)){if(explicit)ask("Bildirim açılamadı",IOS&&!STANDALONE?"iPhone'da bildirim için önce siteyi ana ekrana eklemelisin (Paylaş → Ana Ekrana Ekle), sonra uygulamadan açıp 🔔'ye dokun.":"Bu tarayıcı bildirimleri desteklemiyor.",null);return}
+  const p=await Notification.requestPermission();
+  if(p!=="granted"){if(explicit)ask("Bildirim izni verilmedi","İzni tarayıcı ya da telefon ayarlarından açabilirsin.",null);return}
+  try{const t=await pushToken();await savePushReg(t);pushOn=true;localStorage.setItem("push_"+S.me,"1");if(explicit)ask("Bildirimler açık 🔔","Yeni mesajlar ve çekiliş haberleri, uygulama kapalıyken bile telefonuna gelir.",null)}
+  catch(e){pushOn=Notification.permission==="granted";if(explicit)ask(e.message==="kurulum"?"Bildirimler açık (site açıkken)":"Bildirim açılamadı",e.message==="kurulum"?"Uygulama kapalıyken bildirim gelmesi için son kurulum adımı bekleniyor. Şimdilik site açıkken bildirim gelir.":"Biraz sonra tekrar dene.",null)}
+}
+// gizli sohbetler değişince bildirim kaydını güncelle
+function pushSync(){if(!CHAT||!S.me)return;let on=false;try{on=localStorage.getItem("push_"+S.me)==="1"}catch(_){}if(!on)return;
+  const sig=JSON.stringify([CH.threads.filter(t=>t.kind==="give").map(t=>t.path.split("/")[1]),CH.threads.filter(t=>t.kind==="get").map(t=>t.path.split("/")[1])]);
+  if(sig!==pushRegSig){pushRegSig=sig;pushToken().then(savePushReg).catch(()=>savePushReg(null).catch(()=>{}))}}
 async function start(){
   const C=window.FIREBASE_CONFIG;
   if(!window.firebase||!C||!C.apiKey){S.err="Site henüz kurulum aşamasında. Biraz sonra tekrar dene.";render();return}
