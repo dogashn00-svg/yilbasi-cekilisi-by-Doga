@@ -559,7 +559,7 @@ const GIFT=pxs("gift");
   [[31,32,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53],140,"Tut, yukarı çek, bırak","Doğa'yı parmağınla yukarı sürükle ve bırak: kara düşer, karlar sıçrar, başı döner, sonra ayağa kalkar."],
   [[54,55,56,56,56,19,20,21,20,21,20,21,22,22],230,"Kardan adama dokun","Kardan adam yıkılır. Doğa üzülür, sonra çömelip 10 saniyede yeniden yapar."],
   [[0,27,27,0,28,28,0,29,29],330,"Biraz bekle","Arada bir yüz ifadesi yapar ve normale döner."],
-  [[0,57,58,59,60,61,62,63,64,65,64,66,65,64,66,62,60,58,57,0],140,"Dakikada bir","Dakikada bir bir anda durur, sana nah çeker 😛 sonra hiçbir şey olmamış gibi dolaşmaya devam eder."],
+  [[0,57,58,59,60,61,62,63,64,65,64,66,65,64,66,62,60,58,57,0],140,"Nah!","Onu ilk gördüğün an (sayfayı aşağı kaydırınca) ve sonra dakikada bir bir anda durur, sana nah çeker 😛 sonra hiçbir şey olmamış gibi dolaşmaya devam eder."],
   [[8,9,10],220,"Son ekranda","Çekiliş bittikten sonraki ekranda Noel şapkası takar ve \u201cMutlu yıllaarrr!!!\u201d der. Yanında yerden uzayan ağaçlar çıkar; uçan Noel Baba\u2019ya dokunursan aşağı düşer!"]];
  let i=0,deck=ST,mode="",menu=false,ft=0;
  const close=()=>{clearInterval(ft);try{localStorage.setItem("tanitim","goruldu")}catch(_){}box.classList.add("out");$("guidebtn").focus({preventScroll:true})};
@@ -648,11 +648,17 @@ const DOGA_SPR="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAHMoAAACgCAMAAADeOF
    const e=27+Math.floor(Math.random()*3);base=()=>{face(false);still(e)};base();tm=setTimeout(()=>{stand();mode="wander";tm=setTimeout(wander,1500)},2200)},15000);
  // dakikada bir nah çeker: bir anda durur, nah çeker (dil dışarıda), sonra normal haline döner
  const NAH=[57,58,59,60,61,62,63,64],NAHH=[65,64,66,65,64,66,65,64],NAHB=[62,61,60,59,58,57];
- setInterval(()=>{if(mode!=="wander"||waving||document.hidden)return;clearTimeout(tm);stopHere();face(false);mode="emote";
+ let lastNah=0;
+ function nah(){if(mode!=="wander"||waving||document.hidden)return false;lastNah=Date.now();clearTimeout(tm);stopHere();face(false);mode="emote";
    const back=()=>{if(mode!=="emote")return;stand();mode="wander";tm=setTimeout(wander,1500)};
    base=()=>{face(false);still(64)};
    run(NAH,110,()=>{if(mode==="emote"&&!waving)run(NAHH,150,()=>{if(mode==="emote"&&!waving)run(NAHB,95,back)})});
-   tm=setTimeout(back,4500)},60000);
+   tm=setTimeout(back,4500);return true}
+ setInterval(()=>{if(Date.now()-lastNah>45000)nah()},60000);
+ // Doğa ekranda göründüğü an (sayfayı aşağı kaydırınca) hemen nah çeker; ekrandan çıkıp tekrar gelince de (en az 20 sn arayla)
+ if("IntersectionObserver" in window){let tries=0,rt=0;
+   const tryNah=()=>{clearTimeout(rt);if(Date.now()-lastNah<20000)return;if(!nah()&&++tries<12)rt=setTimeout(tryNah,500)};
+   new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){tries=0;rt=setTimeout(tryNah,250)}else clearTimeout(rt)}},{threshold:.6}).observe(d)}
  // kardan adamı yeniden yapma: Doğa'nın çizdiği 5 sahne, her biri 2 sn (toplam 10 sn)
  // kardan adamı yeniden yapma: Doğa yanına çömelip 10 sn'de yapar (toplar sırayla büyür, sonra atkı, burun, şapka)
  function build(side){mode="build";const left=side>0;d.style.setProperty("--px",left?"35px":"75px");d.style.setProperty("--pd",left?"-1":"1");
