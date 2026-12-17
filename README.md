@@ -1,4 +1,6 @@
-# Yılbaşı çekilişi
+# Yılbaşı Çekilişi by Doğa
+
+🎄 **Site:** https://dogashn00-svg.github.io/yilbasi-cekilisi-by-Doga/
 
 Gizli Noel Baba tarzı isim çekilişi. Herkes Google hesabıyla girer, kendi grubunu kurar ya da davet linkiyle bir gruba katılır, hediye anketini doldurur. Organizatör çekilişi başlatınca herkes yalnızca kendisine çıkan kişiyi görür.
 
