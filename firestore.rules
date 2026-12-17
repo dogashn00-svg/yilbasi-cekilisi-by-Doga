@@ -2,11 +2,18 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     function signedIn() { return request.auth != null; }
+    function inGroup(gid) { return signedIn() && gid in get(/databases/$(database)/documents/players/$(request.auth.uid)).data.groups; }
+    function okText(d) { return d.text is string && d.text.size() > 0 && d.text.size() <= 800 && d.at is number; }
     // Herkes kendi profilini, kendi grubunu ve kendi çevrimiçi kaydını yazar; giriş yapan herkes okuyabilir.
     match /players/{uid}  { allow read: if signedIn(); allow write: if signedIn() && request.auth.uid == uid; }
     // Gruplar: ilk grup kişinin kimliğiyle (uid), sonrakiler "uid_kod" adıyla; yalnızca kuran kişi yazabilir.
     match /groups/{gid}   { allow read: if signedIn(); allow write: if signedIn() && (gid == request.auth.uid || gid.matches(request.auth.uid + '_[a-z0-9]{4,12}')); }
     match /presence/{uid} { allow read: if signedIn(); allow write: if signedIn() && request.auth.uid == uid; }
+    // Grup sohbeti: yalnızca grubun üyeleri okur ve yazar; herkes kendi adıyla yazar.
+    match /gchat/{gid}/m/{mid} { allow read: if inGroup(gid); allow create: if inGroup(gid) && request.resource.data.uid == request.auth.uid && okText(request.resource.data); }
+    // Gizli Noel Baba sohbeti: adresi, yalnızca o hediye çiftindeki iki kişinin bildiği uzun bir gizli anahtardır.
+    // Mesajlarda kimlik tutulmaz; liste ve silme kapalıdır.
+    match /gizli/{tid}/m/{mid} { allow read: if signedIn() && tid.size() >= 32; allow create: if signedIn() && tid.size() >= 32 && request.resource.data.keys().hasOnly(['from','text','at']) && request.resource.data.from in ['s','r'] && okText(request.resource.data); }
     // Kişinin şifre çözme anahtarı: yalnızca kendisi okuyabilir.
     match /data/users/{uid}/{doc} { allow read, write: if signedIn() && request.auth.uid == uid; }
   }

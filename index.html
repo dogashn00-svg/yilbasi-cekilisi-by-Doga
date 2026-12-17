@@ -155,7 +155,7 @@ html{overflow-x:hidden;touch-action:manipulation;-webkit-text-size-adjust:100%;t
 .gbar .gmy{background:#fff8ec;color:#7a0f22}
 /* çekilişlerim */
 .drawsbtn{position:absolute;left:10px;top:60px;z-index:20;width:42px;height:42px;min-height:0;padding:0;border-radius:12px;background:#fff8ec;box-shadow:0 3px 0 #0003;display:grid;place-items:center}
-.drawsbtn svg{width:28px;height:auto}.drawsbtn:hover{background:#fff}
+.drawsbtn svg,.drawsbtn svg.px{width:24px;height:auto}.drawsbtn:hover{background:#fff}
 body.closed .drawsbtn{display:none}
 .dwlist{margin-top:12px}
 .dwlist li{position:relative;display:block;padding:0;overflow:hidden;background:#b3122e}
@@ -194,6 +194,40 @@ body.closed .bellbtn{display:none}
 .qnames{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:460px}
 .qn{padding:6px 14px;border-radius:999px;background:light-dark(#f6efe3,#1d3226);font-weight:700}
 .qn.me{background:var(--pine);color:#fff}
+/* sohbetler */
+.gbar .gchat{position:relative;background:#fff8ec;color:#7a0f22}
+.gbar .gchat .bcnt{top:-7px;right:-7px}
+.chat{position:fixed;inset:0;z-index:40;background:#0009;display:flex;justify-content:center}
+.chat[hidden]{display:none}
+.chwrap [hidden]{display:none!important}
+.chwrap{width:min(560px,100%);height:100%;background:var(--card);display:flex;flex-direction:column}
+.chtop{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#b3122e;color:#fff;box-shadow:0 2px 0 #0002}
+.chb{min-height:40px;width:42px;padding:0;background:#ffffff26;color:#fff;font-size:20px;border-radius:12px;flex:none}
+.chtt{flex:1;display:flex;flex-direction:column;line-height:1.2;min-width:0}.chtt b{font:800 20px "Baloo 2",system-ui,sans-serif}.chtt small{font-size:12px;opacity:.85;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chav{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#b3122e;font-size:20px;font-weight:800;flex:none}
+.chlist{flex:1;overflow:auto;padding:6px 0 20px}
+.chsec{padding:14px 16px 6px;font-size:13px;font-weight:800;color:var(--soft);letter-spacing:.05em;text-transform:uppercase}
+.chrow{display:flex;align-items:center;gap:12px;width:100%;padding:10px 16px;background:none;color:var(--ink);border-radius:0;min-height:0;text-align:left;font-weight:400}
+.chrow:hover,.chrow:focus-visible{background:light-dark(#f6efe3,#1d3226)}
+.chrow .ci{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:26px;flex:none;background:light-dark(#f6efe3,#1d3226)}
+.chrow .ci.give{background:#e8f6ee}.chrow .ci.get{background:#fde7ea}
+.chrow .cm{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}
+.chrow .cm b{font-size:16px}.chrow .cm span{font-size:14px;color:var(--soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chrow.unread .cm b,.chrow.unread .cm span{color:var(--ink);font-weight:800}
+.chrow .cr{display:flex;flex-direction:column;align-items:flex-end;gap:6px;font-size:12px;color:var(--soft);flex:none}
+.chrow .cdot{width:10px;height:10px;border-radius:50%;background:#2f80ed}
+.chempty{padding:40px 24px;text-align:center;color:var(--soft)}
+.chmsgs{flex:1;overflow:auto;padding:14px 12px;display:flex;flex-direction:column;gap:6px;background:light-dark(#fbf5ea,#122019)}
+.chnote{align-self:center;text-align:center;font-size:13px;color:var(--soft);background:light-dark(#fff,#1d3226);padding:8px 12px;border-radius:12px;max-width:90%;margin-bottom:6px}
+.bub{max-width:78%;padding:8px 12px;border-radius:18px;font-size:15px;line-height:1.35;overflow-wrap:anywhere;white-space:pre-wrap}
+.bub small{display:block;font-size:11px;opacity:.65;margin-top:2px;text-align:right}
+.bub.me{align-self:flex-end;background:#b3122e;color:#fff;border-bottom-right-radius:6px}
+.bub.them{align-self:flex-start;background:light-dark(#efe6d6,#24402f);color:var(--ink);border-bottom-left-radius:6px}
+.bub .who{display:block;font-size:12px;font-weight:800;color:var(--pine);margin-bottom:1px}
+.chday{align-self:center;font-size:12px;color:var(--soft);margin:6px 0}
+.chform{display:flex;gap:8px;align-items:flex-end;padding:10px 12px calc(10px + env(safe-area-inset-bottom));border-top:2px solid var(--line);background:var(--card)}
+.chform textarea{flex:1;min-height:44px;max-height:120px;resize:none;border-radius:22px;padding:10px 16px;font:16px/1.35 Nunito,system-ui,sans-serif;color:var(--ink);background:light-dark(#fff,#1d3226);border:2px solid var(--line)}
+.chform button{width:46px;min-height:44px;padding:0;font-size:20px;flex:none}
 /* anket bekleme */
 .joined{display:flex;align-items:center;gap:12px;text-align:left}
 .joined .jg{width:46px;flex:none}.joined .jg svg{width:100%;height:auto;display:block}
@@ -395,7 +429,9 @@ svg.px .sp{animation:blink 1.6s steps(1) infinite .8s}
 .doga .dtag small{display:block;margin-top:3px;font:300 9px/1 Nunito,system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;text-align:center;opacity:.85}
 .doga.named{z-index:5}
 .doga.named .dtag{opacity:1;transform:translate(-50%,0);pointer-events:auto}
-.doga .dig{display:block;margin-top:5px;padding-top:5px;border-top:1px solid #ffffff33;font:700 11px/1 Nunito,system-ui,sans-serif;color:#ffd6e7;text-decoration:none;text-align:center;letter-spacing:.02em}
+.doga .dsoc{display:flex;flex-direction:column;gap:5px;margin-top:5px;padding-top:6px;border-top:1px solid #ffffff33}
+.doga .dsi{width:11px;height:11px;flex:none;image-rendering:pixelated}
+.doga .dig{display:flex;align-items:center;justify-content:center;gap:5px;font:700 11px/1 Nunito,system-ui,sans-serif;color:#ffd6e7;text-decoration:none;text-align:center;letter-spacing:.02em}
 .doga .dig:hover{text-decoration:underline}
 .doga .dpuff{position:absolute;bottom:4px;left:var(--px,35px);width:0;height:0}
 .splash{position:absolute;left:50%;bottom:44px;width:5px;height:5px;background:#fff;box-shadow:0 0 0 1px #c9d6e6;pointer-events:none;z-index:2}
@@ -415,7 +451,7 @@ svg.px .sp{animation:blink 1.6s steps(1) infinite .8s}
 </head>
 <body>
 <div class="snow" id="snow"></div>
-<button class="bellbtn" id="bellbtn" aria-label="Bildirimler" title="Bildirimler"></button><button class="drawsbtn" id="drawsbtn" aria-label="Çekilişlerim" title="Çekilişlerim"></button><button class="guidebtn" id="guidebtn" aria-label="Kullanım kılavuzu" title="Kullanım kılavuzu"></button><div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="Nasıl kullanılır"></div>
+<span id="chatico" hidden></span><button class="bellbtn" id="bellbtn" aria-label="Bildirimler" title="Bildirimler"></button><button class="drawsbtn" id="drawsbtn" aria-label="Çekilişlerim" title="Çekilişlerim"></button><button class="guidebtn" id="guidebtn" aria-label="Kullanım kılavuzu" title="Kullanım kılavuzu"></button><div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="Nasıl kullanılır"></div>
 <div class="welcome" id="welcome" role="status"><div><div class="em" id="wem"></div><div class="big">Hoş geldin!</div><p>Yılbaşı Çekilişi by Doğa</p></div></div>
 
 <header>
@@ -431,20 +467,26 @@ svg.px .sp{animation:blink 1.6s steps(1) infinite .8s}
   <section class="card" id="side"></section>
 </main>
 <footer>Kimin kime çıktığı hiçbir yerde listelenmez: her sonuç, sahibinin anahtarıyla şifrelenir ve yalnızca o kişi açabilir.<div><button id="out" class="ghost small" style="margin-top:10px;color:#ffe7ea;border-color:#ffffff55" hidden>Çıkış yap</button></div></footer>
-<div class="ground" id="ground"><div class="floor"></div><div class="gtree l" id="gtl"></div><div class="gtree r" id="gtr"></div><div class="mound" id="mound"></div><button class="snowman" id="snowman" aria-label="Kardan adam: dokunursan yıkılır"></button><div class="doga" id="doga" role="button" tabindex="0" aria-label="Doğa: dokununca el sallar"><span class="dtag">Doğa<small>Creator</small><a class="dig" id="dig" href="https://www.instagram.com/doa_dsgn/" target="_blank" rel="noopener" tabindex="-1">@doa_dsgn</a></span><span class="dspr" id="dspr"><svg class="shat" id="shat" viewBox="0 0 16 12" shape-rendering="crispEdges" aria-hidden="true"></svg></span><span class="dsay" id="dsay">Mutlu yıllaarrr!!!</span><span class="dpuff"><i></i><i></i><i></i></span></div></div>
+<div class="ground" id="ground"><div class="floor"></div><div class="gtree l" id="gtl"></div><div class="gtree r" id="gtr"></div><div class="mound" id="mound"></div><button class="snowman" id="snowman" aria-label="Kardan adam: dokunursan yıkılır"></button><div class="doga" id="doga" role="button" tabindex="0" aria-label="Doğa: dokununca el sallar"><span class="dtag">Doğa<small>Creator</small><span class="dsoc"><a class="dig" id="dig" href="https://www.instagram.com/doa_dsgn/" target="_blank" rel="noopener" tabindex="-1" aria-label="Instagram: @doa_dsgn"><svg class="dsi" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="0" width="1" height="1" fill="#ff8ac2"/><rect x="2" y="0" width="1" height="1" fill="#ff8ac2"/><rect x="3" y="0" width="1" height="1" fill="#ff8ac2"/><rect x="4" y="0" width="1" height="1" fill="#ff8ac2"/><rect x="5" y="0" width="1" height="1" fill="#ff8ac2"/><rect x="6" y="0" width="1" height="1" fill="#ff8ac2"/><rect x="0" y="1" width="1" height="1" fill="#ff8ac2"/><rect x="7" y="1" width="1" height="1" fill="#ff8ac2"/><rect x="0" y="2" width="1" height="1" fill="#ff8ac2"/><rect x="3" y="2" width="1" height="1" fill="#ff8ac2"/><rect x="4" y="2" width="1" height="1" fill="#ff8ac2"/><rect x="6" y="2" width="1" height="1" fill="#ffffff"/><rect x="7" y="2" width="1" height="1" fill="#ff8ac2"/><rect x="0" y="3" width="1" height="1" fill="#ff8ac2"/><rect x="2" y="3" width="1" height="1" fill="#ff8ac2"/><rect x="5" y="3" width="1" height="1" fill="#ff8ac2"/><rect x="7" y="3" width="1" height="1" fill="#ff8ac2"/><rect x="0" y="4" width="1" height="1" fill="#ff8ac2"/><rect x="2" y="4" width="1" height="1" fill="#ff8ac2"/><rect x="5" y="4" width="1" height="1" fill="#ff8ac2"/><rect x="7" y="4" width="1" height="1" fill="#ff8ac2"/><rect x="0" y="5" width="1" height="1" fill="#ff8ac2"/><rect x="3" y="5" width="1" height="1" fill="#ff8ac2"/><rect x="4" y="5" width="1" height="1" fill="#ff8ac2"/><rect x="7" y="5" width="1" height="1" fill="#ff8ac2"/><rect x="0" y="6" width="1" height="1" fill="#ff8ac2"/><rect x="7" y="6" width="1" height="1" fill="#ff8ac2"/><rect x="1" y="7" width="1" height="1" fill="#ff8ac2"/><rect x="2" y="7" width="1" height="1" fill="#ff8ac2"/><rect x="3" y="7" width="1" height="1" fill="#ff8ac2"/><rect x="4" y="7" width="1" height="1" fill="#ff8ac2"/><rect x="5" y="7" width="1" height="1" fill="#ff8ac2"/><rect x="6" y="7" width="1" height="1" fill="#ff8ac2"/></svg>@doa_dsgn</a><a class="dig" id="dtt" href="https://www.tiktok.com/@doa.040" target="_blank" rel="noopener" tabindex="-1" aria-label="TikTok: @doa.040"><svg class="dsi" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><rect x="4" y="0" width="1" height="1" fill="#25f4ee"/><rect x="5" y="0" width="1" height="1" fill="#ffffff"/><rect x="4" y="1" width="1" height="1" fill="#25f4ee"/><rect x="5" y="1" width="1" height="1" fill="#ffffff"/><rect x="6" y="1" width="1" height="1" fill="#ffffff"/><rect x="4" y="2" width="1" height="1" fill="#25f4ee"/><rect x="5" y="2" width="1" height="1" fill="#ffffff"/><rect x="7" y="2" width="1" height="1" fill="#ffffff"/><rect x="4" y="3" width="1" height="1" fill="#25f4ee"/><rect x="5" y="3" width="1" height="1" fill="#ffffff"/><rect x="1" y="4" width="1" height="1" fill="#25f4ee"/><rect x="2" y="4" width="1" height="1" fill="#25f4ee"/><rect x="3" y="4" width="1" height="1" fill="#ffffff"/><rect x="4" y="4" width="1" height="1" fill="#25f4ee"/><rect x="5" y="4" width="1" height="1" fill="#ffffff"/><rect x="0" y="5" width="1" height="1" fill="#25f4ee"/><rect x="3" y="5" width="1" height="1" fill="#25f4ee"/><rect x="4" y="5" width="1" height="1" fill="#25f4ee"/><rect x="5" y="5" width="1" height="1" fill="#ffffff"/><rect x="0" y="6" width="1" height="1" fill="#25f4ee"/><rect x="3" y="6" width="1" height="1" fill="#25f4ee"/><rect x="4" y="6" width="1" height="1" fill="#ffffff"/><rect x="1" y="7" width="1" height="1" fill="#25f4ee"/><rect x="2" y="7" width="1" height="1" fill="#25f4ee"/><rect x="3" y="7" width="1" height="1" fill="#ffffff"/></svg>@doa.040</a></span></span><span class="dspr" id="dspr"><svg class="shat" id="shat" viewBox="0 0 16 12" shape-rendering="crispEdges" aria-hidden="true"></svg></span><span class="dsay" id="dsay">Mutlu yıllaarrr!!!</span><span class="dpuff"><i></i><i></i><i></i></span></div></div>
 <button class="fbbtn" id="fbbtn" aria-label="Görüş ve öneri yaz" title="Görüş ve öneri yaz"></button>
 <div class="dialog" id="fbdlg" role="dialog" aria-modal="true" aria-labelledby="fbT"><div class="card fbcard"><h2 id="fbT">Görüşün değerli 💌</h2><p class="muted">Siteyle ilgili deneyimini, bir sorunu ya da önerini yaz. Mesajın doğrudan Doğa'ya iletilir.</p>
 <div class="chips" id="fbkind"><button type="button" class="on" data-k="öneri">💡 Öneri</button><button type="button" data-k="deneyim">💬 Deneyim</button><button type="button" data-k="sorun">🐞 Sorun</button></div>
 <textarea id="fbtxt" maxlength="800" placeholder="Buraya yaz…"></textarea><div class="cnt" id="fbcnt">0 / 800</div>
 <p class="fbmsg" id="fbmsg" aria-live="polite"></p><div class="row"><button class="ghost" id="fbno">Kapat</button><button id="fbyes">Gönder</button></div></div></div>
 <div class="dialog" id="ddlg" role="dialog" aria-modal="true" aria-labelledby="ddT"><div class="card gcard"><h2 id="ddT">🎁 Çekilişlerim</h2><p class="muted" style="margin:4px 0 0">Hangi grupta kime hediye alacağını burada hatırla. Silmek için satırı sağa kaydır.</p><div id="dwl"></div><div class="row"><button class="ghost" id="ddNo">Kapat</button></div></div></div>
+<div class="chat" id="chat" role="dialog" aria-modal="true" aria-labelledby="chTitle" hidden><div class="chwrap">
+<div class="chtop"><button class="chb" id="chBack" aria-label="Geri">←</button><span class="chav" id="chAv" hidden></span><div class="chtt"><b id="chTitle">Sohbetler</b><small id="chSub"></small></div><button class="chb" id="chNotif" title="Bildirimleri aç" aria-label="Bildirimleri aç">🔔</button></div>
+<div class="chlist" id="chList"></div><div class="chmsgs" id="chMsgs" hidden></div>
+<form class="chform" id="chForm" hidden><textarea id="chTxt" rows="1" maxlength="800" placeholder="Mesaj yaz…" aria-label="Mesaj"></textarea><button id="chSend" aria-label="Gönder">➤</button></form>
+</div></div>
 <div class="dialog" id="ndlg" role="dialog" aria-modal="true" aria-labelledby="ndT"><div class="card gcard"><h2 id="ndT">🔔 Bildirimler</h2><p class="muted" style="margin:4px 0 0">Gruplarındaki değişiklikler. Bir bildirime dokununca o grup açılır.</p><div id="nl"></div><div class="row"><button class="ghost" id="ndClr">Temizle</button><button id="ndNo">Kapat</button></div></div></div>
 <div class="dialog" id="gdlg" role="dialog" aria-modal="true" aria-labelledby="gdT"><div class="card gcard"><h2 id="gdT">Gruplarım</h2><p class="muted" style="margin:4px 0 0">Katıldığın tüm gruplar, anket durumu ve çekilişte sana kimin çıktığı.</p><div id="glist"></div><div class="row"><button class="ghost" id="gdNo">Kapat</button><button id="gdNew">➕ Yeni grup kur</button></div><p class="hint" style="margin:8px 0 0;text-align:center">Seçenekler için gruba dokun.</p><div></div></div></div>
-<div class="dialog" id="dlg"><div class="card"><h2 id="dlgT"></h2><p class="muted" id="dlgP"></p><div class="row"><button class="ghost" id="dlgNo">Vazgeç</button><button class="red" id="dlgYes">Evet</button></div></div></div>
+<div class="dialog" id="dlg" style="z-index:45"><div class="card"><h2 id="dlgT"></h2><p class="muted" id="dlgP"></p><div class="row"><button class="ghost" id="dlgNo">Vazgeç</button><button class="red" id="dlgYes">Evet</button></div></div></div>
 
 <script>
 {
 const ART=location.origin+location.pathname;
+const CHAT=true; // site sürümünde sohbetler (grup sohbeti ve gizli Noel Baba sohbeti)
 const $=i=>document.getElementById(i);
 const S={db:null,me:null,players:[],code:null,gid:null,group:null,gLoading:false,myGroups:{},online:new Set(),
   ideas:{key:"",status:"",items:[]},editing:false,skipped:false,target:null,targetId:null,lastC:null,opened:false,busy:false,err:""};
@@ -475,6 +517,7 @@ const GIFT=pxs("gift");
   ["gift","Paketini aç","Hediye paketine dokun, sana çıkan kişiyi gör. Kimin kime çıktığını yalnızca sen bilirsin; ona uygun hediye fikirleri de kartın altında."],
   ["#drawsbtn","Çekilişlerim","Sol üstteki hediye paketi simgesinde, hangi grupta kime hediye alacağın listelenir. Çekiliş ekranından ana sayfaya dönünce kendiliğinden eklenir; silmek için satırı sağa kaydır."],
   ["i_people","Gruplarım","İstediğin kadar grup kurup katılabilirsin. Üstteki “Gruplarım”da bir gruba dokun: grubu aç, gruptan çık ya da (organizatörsen) grubu sil. Biri çekilişten sonra çıkarsa kalanlar arasında çekiliş yenilenir."],
+  ...(CHAT?[["#chatico","Sohbetler","Üstteki “💬 Sohbetler”de her grubun sohbeti var. Çekilişten sonra hediye alacağın kişiye “Gizli Noel Baban” olarak adın görünmeden yazabilirsin; sana hediye alan kişi de sana yazabilir."]]:[]),
   ["#bellbtn","Bildirimler","Sağ üstteki zil simgesinde gruplarındaki değişiklikler görünür: katılan, ayrılan, anketi dolduran, çekiliş. Yeni bildirim varsa kırmızı nokta çıkar."],
   ["#fbbtn","Görüşünü yaz","Sağ kenardaki mesaj simgesine dokun; önerini, deneyimini ya da bir sorunu bize yaz."]];
  // Doğa ile tanış: her özellik bir sayfa. [kareler, kare süresi ms, başlık, açıklama]. Yeni Doğa özelliği eklenince buraya da ekle.
@@ -588,7 +631,7 @@ const DOGA_SPR="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAGH4AAACgCAMAAADp/A
  function wave(){if(mode==="wander"){clearTimeout(tm);stopHere();stand()}
    const wasLeft=d.classList.contains("flip");waving=true;d.classList.add("named");face(false);clearTimeout(wt);
    run([wasLeft?7:5,4],100,()=>{if(waving)play(A.wave)});
-   clearTimeout(nt);nt=setTimeout(()=>d.classList.remove("named"),6500);$("dig").tabIndex=0;
+   clearTimeout(nt);nt=setTimeout(()=>d.classList.remove("named"),6500);$("dig").tabIndex=0;$("dtt").tabIndex=0;
    wt=setTimeout(()=>{waving=false;base();if(mode==="wander")tm=setTimeout(wander,1200)},3000)}
  // kar sıçraması
  function splash(x,n=14){for(let i=0;i<n;i++){const p=document.createElement("i");p.className="splash";const s=3+Math.round(Math.random()*3);p.style.width=p.style.height=s+"px";gr.append(p);
@@ -618,7 +661,7 @@ const DOGA_SPR="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAGH4AAACgCAMAAADp/A
    run([37,38],180,()=>run([39,40,41,40,41,40,41,42,43,44,45],210,()=>run([46,47,48,49,50,51,52,53],105,()=>{if(mode==="dizzy")backToNormal()})))}
  let pid=null;
  let lastTap=0,nt=0;
- {const a=$("dig");for(const ev of ["pointerdown","pointerup","click"])a.addEventListener(ev,e=>e.stopPropagation());}
+ for(const a of [$("dig"),$("dtt")])for(const ev of ["pointerdown","pointerup","click"])a.addEventListener(ev,e=>e.stopPropagation());
  d.addEventListener("keydown",e=>{if(e.target===d&&(e.key==="Enter"||e.key===" ")){e.preventDefault();tapped()}});
  function heart(){clearTimeout(wt);waving=true;d.classList.remove("named");face(false);still(30);
    wt=setTimeout(()=>{waving=false;base();if(mode==="wander")tm=setTimeout(wander,1200)},1900)}
@@ -847,7 +890,8 @@ function fillDraws(){
   $("dwl").replaceChildren(ul);
 }
 async function openDraws(){$("ddlg").classList.add("on");fillDraws();$("ddNo").focus();await loadDraws();fillDraws()}
-$("drawsbtn").innerHTML=GIFT;$("drawsbtn").onclick=openDraws;
+$("drawsbtn").innerHTML=GIFT;
+{const P={W:"#ffffff",R:"#b3122e",K:"#1d2b53"};const rows=["..KKKKKKKK....","..KWWWWWWK....","..KWRWRWWKKKKK","..KWWWWWWKWWWK","..KKKWKKKKRWRK","....KK...KWWWK",".........KKKWK","...........KK."];let r="";rows.forEach((row,y)=>{for(let x=0;x<row.length;x++)if(P[row[x]])r+=`<rect x="${x}" y="${y}" width="1" height="1" fill="${P[row[x]]}"/>`});$("chatico").innerHTML=`<svg viewBox="0 0 14 8" shape-rendering="crispEdges" aria-hidden="true">${r}</svg>`}$("drawsbtn").onclick=openDraws;
 $("ddNo").onclick=()=>$("ddlg").classList.remove("on");
 $("ddlg").addEventListener("click",e=>{if(e.target===$("ddlg"))$("ddlg").classList.remove("on")});
 addEventListener("keydown",e=>{if(e.key==="Escape")$("ddlg").classList.remove("on")});
@@ -862,7 +906,7 @@ async function loadMyGroups(){
     try{const s=await S.db.doc("groups/"+g).get();if(g===S.gid&&S.group)S.myGroups[g]=S.group;else if(s.exists)S.myGroups[g]=s.data();else delete S.myGroups[g]}catch(_){}
   }
   if(!S.code)render();else renderHeader();
-  scanNotes();autoRedraw();
+  scanNotes();autoRedraw();if(CHAT)chBuild();
 }
 
 // ---------- anket ----------
@@ -1322,9 +1366,11 @@ function renderHeader(){
   if(!S.db)return;
   const n=myGroupIds().length;
   const b=el("button",{className:"gmy",textContent:"🎁 Gruplarım"+(n?` (${n})`:"")});b.onclick=openGroups;
-  gb.append(b);renderBadges();if(S.code&&S.group)gb.append(el("b",{textContent:String(S.group.title||"Grup")}));
+  gb.append(b);
+  if(CHAT){const c=el("button",{className:"gchat",textContent:"💬 Sohbetler"});c.onclick=()=>chOpen(null);gb.append(c)}
+  renderBadges();if(CHAT)chBadge();if(S.code&&S.group)gb.append(el("b",{textContent:String(S.group.title||"Grup")}));
 }
-function render(){renderHeader();if(!(showSurvey()&&$("wf"))&&!S.animating)renderStage();renderSide();scanNotes();autoRedraw();renderBadges()}
+function render(){if(CHAT)chBuild();renderHeader();if(!(showSurvey()&&$("wf"))&&!S.animating)renderStage();renderSide();scanNotes();autoRedraw();renderBadges()}
 function fail(){S.err="İşlem yapılamadı.";render()}
 
 // ---------- kayıt işlemleri ----------
@@ -1359,7 +1405,7 @@ function myKey(readOnly){
   return p;
 }
 let onYes=null;
-function ask(t,p,fn){$("dlgT").textContent=t;$("dlgP").textContent=p;onYes=fn;$("dlg").classList.add("on");$("dlgYes").focus()}
+function ask(t,p,fn){$("dlgT").textContent=t;$("dlgP").textContent=p;onYes=fn;$("dlgNo").hidden=!fn;$("dlgYes").textContent=fn?"Evet":"Tamam";$("dlgYes").className=fn?"red":"";$("dlg").classList.add("on");$("dlgYes").focus()}
 $("dlgNo").onclick=()=>$("dlg").classList.remove("on");
 $("dlgYes").onclick=()=>{$("dlg").classList.remove("on");onYes?.()};
 
@@ -1368,16 +1414,20 @@ async function makeDraw(ps){
     for(let i=ps.length-1;i>0;i--){const j=crypto.getRandomValues(new Uint32Array(1))[0]%(i+1);[ps[i],ps[j]]=[ps[j],ps[i]]}
     // tek bir halka: herkes kendinden sonrakine hediye alır, kimse kendine çıkmaz.
     // her sonuç, alıcısının açık anahtarıyla şifrelenir: yalnızca o kişi açabilir
-    const assign={};
-    for(let i=0;i<ps.length;i++){
-      const t=ps[(i+1)%ps.length];
+    const assign={},tok={},n=ps.length;
+    // her hediye çifti için gizli sohbet anahtarı: yalnızca hediye alan ve alınan kişi bilir
+    const T=ps.map(()=>[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,"0")).join(""));
+    for(let i=0;i<n;i++){
+      const t=ps[(i+1)%n];
       const pk=await crypto.subtle.importKey("jwk",ps[i].pub,{name:"RSA-OAEP",hash:"SHA-256"},false,["encrypt"]);
-      assign[ps[i].id]=b64(await crypto.subtle.encrypt({name:"RSA-OAEP"},pk,new TextEncoder().encode(JSON.stringify({id:t.id,name:t.name}))));
+      const enc=o=>crypto.subtle.encrypt({name:"RSA-OAEP"},pk,new TextEncoder().encode(JSON.stringify(o))).then(b64);
+      assign[ps[i].id]=await enc({id:t.id,name:t.name});
+      tok[ps[i].id]=await enc({v:T[i],a:T[(i-1+n)%n]});
     }
     // ortak bütçe: bütçe yazanların ortalaması, 50 TL'ye yuvarlanır
     const bs=ps.map(p=>Number(p.wish?.budget)).filter(n=>Number.isFinite(n)&&n>0);
     const budget=bs.length?{amount:Math.max(50,Math.round(bs.reduce((a,b)=>a+b,0)/bs.length/50)*50),n:bs.length}:null;
-    return {status:"drawn",assign,n:ps.length,budget,drawnAt:Date.now()};
+    return {status:"drawn",assign,tok,n:ps.length,budget,drawnAt:Date.now()};
 }
 async function groupPlayers(gid,g){const kick=Array.isArray(g?.kicked)?g.kicked:[];const snap=await S.db.collection("players").get();
   return snap.docs.map(d=>({id:d.id,...d.data()})).filter(p=>Array.isArray(p.groups)&&p.groups.includes(gid)&&!kick.includes(p.id)&&p.pub)}
@@ -1408,7 +1458,7 @@ async function autoRedraw(){
     try{
       const name=gone.map(id=>S.players.find(p=>p.id===id)?.name).filter(Boolean).join(", ")||"Bir kişi";
       const ps=await groupPlayers(g,d);let patch;
-      if(ps.length<3)patch={status:"open",assign:{},n:0,budget:null,redraw:null,cancel:{at:Date.now(),name}};
+      if(ps.length<3)patch={status:"open",assign:{},tok:{},n:0,budget:null,redraw:null,cancel:{at:Date.now(),name}};
       else patch={...(await makeDraw(ps)),redraw:{at:Date.now(),name},cancel:null};
       const nd={...d,...patch};await S.db.doc("groups/"+g).set(nd);S.myGroups[g]=nd;if(g===S.gid)S.group=nd;
     }catch(e){}
@@ -1417,7 +1467,7 @@ async function autoRedraw(){
 }
 async function reset(){
   S.busy=true;render();
-  try{await saveGroup({status:"open",assign:{},n:0,budget:null})}catch(e){S.err="Sıfırlanamadı."}
+  try{await saveGroup({status:"open",assign:{},tok:{},n:0,budget:null})}catch(e){S.err="Sıfırlanamadı."}
   S.busy=false;render();
 }
 
@@ -1470,6 +1520,93 @@ addEventListener("hashchange",route);
      ta.value="";ta.oninput();msg.textContent="Teşekkürler! Mesajın iletildi.";setTimeout(close,1600)}
    catch(e){msg.textContent="Gönderilemedi, tekrar dener misin?"}
    yes.disabled=false}}
+// ---------- sohbetler (yalnızca site sürümü) ----------
+// grup sohbeti: gchat/<grup>/m · gizli sohbet: gizli/<anahtar>/m (anahtarı yalnızca o hediye çiftindeki iki kişi bilir)
+const CH={threads:[],msgs:{},subs:{},cur:null,sig:"",dec:{},notified:{}};
+async function decJSON(c){if(!c)return null;if(c in CH.dec)return CH.dec[c];try{const k=await myKey(true);return CH.dec[c]=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"RSA-OAEP"},k.priv,unb64(c))))}catch(e){return CH.dec[c]=null}}
+const chReadKey=()=>"sohbet_okundu_"+S.me;
+let CHREAD=null;function chRead(){if(!CHREAD){try{CHREAD=JSON.parse(localStorage.getItem(chReadKey()))||{}}catch(_){CHREAD={}}}return CHREAD}
+function chSetRead(k){const r=chRead(),ms=CH.msgs[k]||[];r[k]=Math.max(r[k]||0,ms.length?ms[ms.length-1].at:0,Date.now());try{localStorage.setItem(chReadKey(),JSON.stringify(r))}catch(_){}}
+const isMine=(t,m)=>t.kind==="g"?m.uid===S.me:m.from===t.me;
+function chUnread(t){const r=chRead()[t.key]||0;return (CH.msgs[t.key]||[]).filter(m=>m.at>r&&!isMine(t,m)).length}
+async function chBuild(){
+  if(!CHAT||!S.db||!S.me||!meP())return;
+  const ids=myGroupIds();
+  const sig=JSON.stringify(ids.map(g=>{const d=S.myGroups[g];return [g,d.status,d.drawnAt||0,!!d.tok?.[S.me]]}));
+  if(sig===CH.sig)return;CH.sig=sig;
+  const out=[];
+  for(const g of ids){const d=S.myGroups[g],title=String(d.title||"Grup");
+    out.push({key:"g:"+g,kind:"g",gid:g,title,path:`gchat/${g}/m`,name:`${title} grubu`,icon:"👥",sub:"Gruptaki herkes görür"});
+    if(d.status==="drawn"&&d.assign?.[S.me]&&d.tok?.[S.me]){
+      const [a,t]=await Promise.all([decJSON(d.assign[S.me]),decJSON(d.tok[S.me])]);
+      if(a&&t?.v)out.push({key:"s:"+t.v,kind:"give",gid:g,title,path:`gizli/${t.v}/m`,me:"s",other:String(a.name),name:String(a.name),icon:"🎁",sub:"Hediye alacağın kişi · sana “Gizli Noel Baban” olarak yazar"});
+      if(t?.a)out.push({key:"s:"+t.a,kind:"get",gid:g,title,path:`gizli/${t.a}/m`,me:"r",other:"Gizli Noel Baban",name:"Gizli Noel Baban 🤫",icon:"🎅",sub:`${title} grubunda sana hediye alan gizemli kişi`});
+    }}
+  CH.threads=out;
+  const keep=new Set(out.map(t=>t.key));
+  for(const k in CH.subs)if(!keep.has(k)){CH.subs[k]();delete CH.subs[k]}
+  for(const t of out)if(!CH.subs[t.key]){
+    let first=true;
+    try{CH.subs[t.key]=S.db.collection(t.path).orderBy("at").limitToLast(200).onSnapshot(s=>{
+      const ms=s.docs.map(d=>d.data()).filter(m=>m&&typeof m.text==="string"&&Number.isFinite(m.at));
+      const r=chRead()[t.key]||0;
+      if(!first)for(const m of ms)if(m.at>r&&!isMine(t,m)&&!CH.notified[t.key+m.at])sysNotify(t,m);
+      for(const m of ms)CH.notified[t.key+m.at]=1;
+      first=false;CH.msgs[t.key]=ms;if(CH.cur===t.key&&!$("chat").hidden)chSetRead(t.key);chDraw();chBadge()},()=>{CH.msgs[t.key]=CH.msgs[t.key]||[];chDraw()})}catch(e){CH.msgs[t.key]=[]}
+  }
+  chDraw();chBadge();
+}
+function sysNotify(t,m){
+  if(!("Notification" in window)||Notification.permission!=="granted"||(document.visibilityState==="visible"&&!$("chat").hidden&&CH.cur===t.key))return;
+  if(document.visibilityState==="visible")return;
+  const who=t.kind==="g"?(m.name||"Biri"):t.other;
+  try{const n=new Notification(t.kind==="g"?`${t.title} · ${who}`:t.kind==="get"?"🎅 Gizli Noel Baban yazdı":`🎁 ${t.other} cevap verdi`,{body:m.text.slice(0,140),tag:t.key,icon:undefined});n.onclick=()=>{focus();chOpen(t.key);n.close()}}catch(_){}
+}
+function chTotal(){return CH.threads.reduce((a,t)=>a+chUnread(t),0)}
+function chBadge(){const b=document.querySelector(".gchat");if(!b)return;b.querySelector(".bcnt")?.remove();const u=chTotal();if(u)b.append(el("span",{className:"bcnt",textContent:u>9?"9+":String(u)}))}
+const hm=t=>new Date(t).toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"});
+const dayOf=t=>new Date(t).toLocaleDateString("tr-TR",{day:"numeric",month:"long"});
+function lastTime(t){const n=Date.now()-t;return n<864e5&&new Date(t).getDate()===new Date().getDate()?hm(t):dayOf(t)}
+function chDraw(){
+  if($("chat").hidden)return;
+  const t=CH.threads.find(x=>x.key===CH.cur);
+  const list=$("chList"),box=$("chMsgs"),form=$("chForm");
+  if(!t){CH.cur=null;$("chTitle").textContent="Sohbetler";$("chSub").textContent="Gruplarındaki sohbetler";$("chAv").hidden=true;list.hidden=false;box.hidden=true;form.hidden=true;
+    list.replaceChildren();
+    if(!CH.threads.length){list.append(el("div",{className:"chempty",textContent:"Henüz bir grubun yok. Bir gruba katılınca grup sohbeti burada çıkar; çekiliş yapılınca da gizli Noel Baba sohbetlerin eklenir."}));return}
+    const groups=[...new Set(CH.threads.map(x=>x.gid))].sort((a,b)=>{const la=g=>Math.max(0,...CH.threads.filter(x=>x.gid===g).map(x=>(CH.msgs[x.key]||[]).slice(-1)[0]?.at||0));return la(b)-la(a)});
+    for(const g of groups){const ts=CH.threads.filter(x=>x.gid===g);list.append(el("div",{className:"chsec",textContent:ts[0].title}));
+      for(const x of ts){const ms=CH.msgs[x.key]||[],last=ms[ms.length-1],u=chUnread(x);
+        const prev=last?(isMine(x,last)?"Sen: ":x.kind==="g"?(last.name||"")+": ":"")+last.text:x.kind==="g"?"Gruba ilk mesajı sen yaz 👋":x.kind==="give"?"Ona gizlice soru sor 🤫":"Henüz yazmadı";
+        const r=el("button",{className:"chrow"+(u?" unread":"")},el("span",{className:"ci "+x.kind,textContent:x.icon}),el("span",{className:"cm"},el("b",{textContent:x.name}),el("span",{textContent:prev})),el("span",{className:"cr"},el("span",{textContent:last?lastTime(last.at):""}),u?el("i",{className:"cdot"}):el("i")));
+        r.onclick=()=>chOpen(x.key);list.append(r)}}
+    return}
+  list.hidden=true;box.hidden=false;form.hidden=false;
+  $("chTitle").textContent=t.name;$("chSub").textContent=t.kind==="g"?`${S.players.filter(p=>p.groups.includes(t.gid)).length} kişi`:t.sub;$("chAv").hidden=false;$("chAv").textContent=t.icon;
+  const stick=box.scrollHeight-box.scrollTop-box.clientHeight<80||box.dataset.k!==t.key;box.dataset.k=t.key;
+  box.replaceChildren(el("div",{className:"chnote",textContent:t.kind==="g"?`${t.title} grubundaki herkes bu sohbeti görür.`:t.kind==="give"?`🤫 ${t.other} seni yalnızca “Gizli Noel Baban” olarak görür. Adın hiç görünmez; beden, renk, istekler gibi şeyleri rahatça sorabilirsin.`:`🎅 Bu kişi ${t.title} grubunda sana hediye alacak. Kim olduğunu bilmiyorsun; sorularına cevap verebilir, sen de ona yazabilirsin.`}));
+  let day="";for(const m of CH.msgs[t.key]||[]){const d=dayOf(m.at);if(d!==day){day=d;box.append(el("div",{className:"chday",textContent:d}))}
+    const mine=isMine(t,m),b=el("div",{className:"bub "+(mine?"me":"them")});
+    if(!mine&&t.kind==="g")b.append(el("span",{className:"who",textContent:m.name||"Biri"}));
+    b.append(document.createTextNode(m.text),el("small",{textContent:hm(m.at)}));box.append(b)}
+  if(stick)box.scrollTop=box.scrollHeight;
+}
+function chOpen(k){$("chat").hidden=false;document.body.style.overflow="hidden";CH.cur=k||null;if(k)chSetRead(k);chDraw();chBadge();if(k&&!matchMedia("(pointer:coarse)").matches)setTimeout(()=>$("chTxt").focus(),50)}
+function chClose(){$("chat").hidden=true;document.body.style.overflow="";CH.cur=null;chBadge()}
+if(CHAT){
+  $("chBack").onclick=()=>{if(CH.cur){CH.cur=null;chDraw()}else chClose()};
+  addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("chat").hidden){if(CH.cur){CH.cur=null;chDraw()}else chClose()}});
+  $("chNotif").onclick=async()=>{
+    if(!("Notification" in window)){ask("Bildirim desteklenmiyor","Bu tarayıcı bildirim göstermiyor. iPhone'da siteyi Safari'de açıp “Ana Ekrana Ekle” ile ekledikten sonra dene.",null);return}
+    const p=await Notification.requestPermission();
+    ask(p==="granted"?"Bildirimler açık 🔔":"Bildirim izni verilmedi",p==="granted"?"Site açıkken başka bir sekmedeysen ya da ekran kapalıyken yeni mesajlar bildirim olarak gelir.":"İzni tarayıcı ayarlarından açabilirsin.",null)};
+  const ta=$("chTxt");ta.addEventListener("input",()=>{ta.style.height="auto";ta.style.height=Math.min(120,ta.scrollHeight)+"px"});
+  ta.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey&&!matchMedia("(pointer:coarse)").matches){e.preventDefault();$("chForm").requestSubmit()}});
+  $("chForm").onsubmit=async e=>{e.preventDefault();const t=CH.threads.find(x=>x.key===CH.cur);const txt=ta.value.trim().slice(0,800);if(!t||!txt)return;
+    $("chSend").disabled=true;const m=t.kind==="g"?{uid:S.me,name:myName()||"Biri",text:txt,at:Date.now()}:{from:t.me,text:txt,at:Date.now()};
+    try{await S.db.collection(t.path).add(m);ta.value="";ta.style.height="";chSetRead(t.key)}catch(err){ask("Gönderilemedi","Bağlantını kontrol edip tekrar dene.",null)}
+    $("chSend").disabled=false;ta.focus()};
+}
 async function start(){
   const C=window.FIREBASE_CONFIG;
   if(!window.firebase||!C||!C.apiKey){S.err="Site henüz kurulum aşamasında. Biraz sonra tekrar dene.";render();return}
