@@ -328,7 +328,7 @@ function renderSurvey(st){
   const pr=el("div",{className:"prog",role:"progressbar",ariaValueNow:pct,ariaValueMin:0,ariaValueMax:100},el("i",{style:`width:${pct}%`}));
   st.append(el("div",{className:"pwrap"},pr,el("span",{className:"hint",textContent:`Soru ${S.step+1} / ${qs.length}`})));
   const f=el("form",{className:"survey",id:"wf"});
-  const head=el("div",{},el("h3",{className:"qt",textContent:q.t}));if(q.h)head.append(el("p",{className:"hint",style:"margin:4px 0 0",textContent:q.h}));
+  const head=el("div",{},el("h3",{className:"qt",textContent:q.t}));head.append(el("p",{className:"hint",style:"margin:4px 0 0",textContent:(q.h?q.h+" ":"")+"Cevaplamak istemezsen bu soruyu atlayabilirsin."}));
   f.append(head);
   if(q.ty==="multi"||q.ty==="one"){
     const box=el("div",{className:"chips"});
@@ -365,16 +365,19 @@ function renderSurvey(st){
   }
   const back=el("button",{type:"button",className:"ghost",textContent:"Geri",disabled:S.step===0});
   const next=el("button",{type:"submit",textContent:last?"Kaydet":"İleri"});
-  const close=el("button",{type:"button",className:"ghost small",id:"wskip",textContent:S.editing?"Vazgeç":"Şimdilik geç"});
-  f.append(el("div",{className:"row",style:"justify-content:space-between;margin:0"},back,next),el("div",{style:"text-align:center"},close),el("p",{className:"msg",id:"wmsg",style:"margin:0"}));
+  const close=el("button",{type:"button",className:"ghost small",id:"wskip",textContent:S.editing?"Vazgeç":"Anketi sonra doldur"});
+  const skipq=el("button",{type:"button",className:"ghost small",id:"qskip",textContent:"Bu soruyu atla"});
+  f.append(el("div",{className:"row",style:"justify-content:space-between;align-items:center;margin:0;flex-wrap:nowrap"},back,skipq,next),el("div",{style:"text-align:center"},close),el("p",{className:"msg",id:"wmsg",style:"margin:0"}));
   st.append(f);
   if(S.focusQ){S.focusQ=false;($("qa")||f.querySelector("input"))?.focus({preventScroll:true});st.scrollIntoView({block:"start",behavior:"smooth"})}
   const go=d=>{readStep(f,q);const nq=visQ();const i=nq.indexOf(q);S.step=(i<0?S.step:i)+d;S.focusQ=true;renderStage()};
   back.onclick=()=>go(-1);
   close.onclick=()=>{S.skipped=true;S.editing=false;S.draft=null;renderStage()};
+  skipq.onclick=()=>{S.draft[q.k]=q.ty==="multi"||q.ty==="colors"?[]:"";if(last)return save();S.step++;S.focusQ=true;renderStage()};
   f.onsubmit=async e=>{e.preventDefault();
     if(!last)return go(1);
-    readStep(f,q);
+    readStep(f,q);save()};
+  const save=async()=>{
     const keep=new Set(visQ().map(x=>x.k)),wish={};
     for(const x of Q)if(keep.has(x.k)&&S.draft[x.k]!==undefined)wish[x.k]=S.draft[x.k];
     wish.at=Date.now();
