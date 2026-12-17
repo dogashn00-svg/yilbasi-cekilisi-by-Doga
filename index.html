@@ -86,7 +86,7 @@ select option{color:#1d2a22}
 .ideas .pr{display:inline-block;margin-top:6px;font-size:13px;font-weight:700;color:var(--pine)}
 .tag{display:inline-block;padding:2px 10px;margin:2px 4px 2px 0;border-radius:999px;background:var(--pine);color:#fff;font-size:14px}
 .msg{min-height:1.5em;color:#b3122e;font-weight:700}
-.dialog{position:fixed;inset:0;background:#0008;display:none;place-items:center;padding:20px;z-index:5}
+.dialog{position:fixed;inset:0;background:#0008;display:none;place-items:center;padding:20px;z-index:25}
 .dialog.on{display:grid}
 .dialog .card{max-width:420px;text-align:center}
 .snow{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
@@ -169,6 +169,31 @@ body.closed .drawsbtn{display:none}
 .dwlist li.gone{animation:dwgone .3s forwards}
 @keyframes dwgone{to{opacity:0;transform:translateX(60px)}}
 .dwlist .swh{font-size:18px;color:var(--soft);flex:none}
+/* bildirimler ve grup seçenekleri */
+.bellbtn{position:absolute;right:10px;top:10px;z-index:20;width:42px;height:42px;min-height:0;padding:0;border-radius:12px;background:#fff8ec;box-shadow:0 3px 0 #0003;display:grid;place-items:center}
+.bellbtn svg{width:26px;height:auto}.bellbtn:hover{background:#fff}
+body.closed .bellbtn{display:none}
+.bcnt{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#e0314f;color:#fff;font:800 12px/20px Nunito,system-ui,sans-serif;box-shadow:0 0 0 2px #fff}
+.rdot{position:absolute;top:-3px;right:-3px;width:11px;height:11px;border-radius:50%;background:#e0314f;box-shadow:0 0 0 2px #fff}
+.gbar .gmy{position:relative}
+.glist .gic{position:relative}
+.glist li.gi{flex-wrap:wrap;cursor:pointer}
+.glist li.gi:hover{background:light-dark(#fff1d6,#24402f)}
+.glist .gchev{flex:none;color:var(--soft);transition:transform .2s}
+.glist li.open .gchev{transform:rotate(180deg)}
+.glist .gopts{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px;padding:6px 0 2px 44px}
+.glist .gopts[hidden]{display:none}
+.glist .gopts button{min-height:38px;padding:6px 14px;font-size:14px}
+.nlist{margin-top:12px}
+.nlist li{align-items:flex-start;border-inline-start:4px solid transparent}
+.nlist li.new{border-inline-start-color:#e0314f;background:light-dark(#fff1e8,#2a2620)}
+.nlist li.go{cursor:pointer}
+.nlist .info{gap:2px}.nlist .info b{font-size:14px}.nlist .info small{font-size:12px;color:var(--soft)}
+.qkick{font-weight:800;color:var(--soft);letter-spacing:.04em;text-transform:uppercase}
+.qh{margin:6px 0 0;font:800 20px "Baloo 2",system-ui,sans-serif}
+.qnames{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:460px}
+.qn{padding:6px 14px;border-radius:999px;background:light-dark(#f6efe3,#1d3226);font-weight:700}
+.qn.me{background:var(--pine);color:#fff}
 /* anket bekleme */
 .joined{display:flex;align-items:center;gap:12px;text-align:left}
 .joined .jg{width:46px;flex:none}.joined .jg svg{width:100%;height:auto;display:block}
@@ -390,7 +415,7 @@ svg.px .sp{animation:blink 1.6s steps(1) infinite .8s}
 </head>
 <body>
 <div class="snow" id="snow"></div>
-<button class="drawsbtn" id="drawsbtn" aria-label="Çekilişlerim" title="Çekilişlerim"></button><button class="guidebtn" id="guidebtn" aria-label="Kullanım kılavuzu" title="Kullanım kılavuzu"></button><div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="Nasıl kullanılır"></div>
+<button class="bellbtn" id="bellbtn" aria-label="Bildirimler" title="Bildirimler"></button><button class="drawsbtn" id="drawsbtn" aria-label="Çekilişlerim" title="Çekilişlerim"></button><button class="guidebtn" id="guidebtn" aria-label="Kullanım kılavuzu" title="Kullanım kılavuzu"></button><div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="Nasıl kullanılır"></div>
 <div class="welcome" id="welcome" role="status"><div><div class="em" id="wem"></div><div class="big">Hoş geldin!</div><p>Yılbaşı Çekilişi by Doğa</p></div></div>
 
 <header>
@@ -413,7 +438,8 @@ svg.px .sp{animation:blink 1.6s steps(1) infinite .8s}
 <textarea id="fbtxt" maxlength="800" placeholder="Buraya yaz…"></textarea><div class="cnt" id="fbcnt">0 / 800</div>
 <p class="fbmsg" id="fbmsg" aria-live="polite"></p><div class="row"><button class="ghost" id="fbno">Kapat</button><button id="fbyes">Gönder</button></div></div></div>
 <div class="dialog" id="ddlg" role="dialog" aria-modal="true" aria-labelledby="ddT"><div class="card gcard"><h2 id="ddT">🎁 Çekilişlerim</h2><p class="muted" style="margin:4px 0 0">Hangi grupta kime hediye alacağını burada hatırla. Silmek için satırı sağa kaydır.</p><div id="dwl"></div><div class="row"><button class="ghost" id="ddNo">Kapat</button></div></div></div>
-<div class="dialog" id="gdlg" role="dialog" aria-modal="true" aria-labelledby="gdT"><div class="card gcard"><h2 id="gdT">Gruplarım</h2><p class="muted" style="margin:4px 0 0">Katıldığın tüm gruplar, anket durumu ve çekilişte sana kimin çıktığı.</p><div id="glist"></div><div class="row"><button class="ghost" id="gdNo">Kapat</button><button id="gdNew">➕ Yeni grup kur</button></div></div></div>
+<div class="dialog" id="ndlg" role="dialog" aria-modal="true" aria-labelledby="ndT"><div class="card gcard"><h2 id="ndT">🔔 Bildirimler</h2><p class="muted" style="margin:4px 0 0">Gruplarındaki değişiklikler. Bir bildirime dokununca o grup açılır.</p><div id="nl"></div><div class="row"><button class="ghost" id="ndClr">Temizle</button><button id="ndNo">Kapat</button></div></div></div>
+<div class="dialog" id="gdlg" role="dialog" aria-modal="true" aria-labelledby="gdT"><div class="card gcard"><h2 id="gdT">Gruplarım</h2><p class="muted" style="margin:4px 0 0">Katıldığın tüm gruplar, anket durumu ve çekilişte sana kimin çıktığı.</p><div id="glist"></div><div class="row"><button class="ghost" id="gdNo">Kapat</button><button id="gdNew">➕ Yeni grup kur</button></div><p class="hint" style="margin:8px 0 0;text-align:center">Seçenekler için gruba dokun.</p><div></div></div></div>
 <div class="dialog" id="dlg"><div class="card"><h2 id="dlgT"></h2><p class="muted" id="dlgP"></p><div class="row"><button class="ghost" id="dlgNo">Vazgeç</button><button class="red" id="dlgYes">Evet</button></div></div></div>
 
 <script>
@@ -448,7 +474,8 @@ const GIFT=pxs("gift");
   ["i_dice","Çekilişi başlat","Herkes anketi doldurunca organizatör çekilişi başlatır. Ortak bütçe, herkesin yazdığı bütçenin ortalamasıdır."],
   ["gift","Paketini aç","Hediye paketine dokun, sana çıkan kişiyi gör. Kimin kime çıktığını yalnızca sen bilirsin; ona uygun hediye fikirleri de kartın altında."],
   ["#drawsbtn","Çekilişlerim","Sol üstteki hediye paketi simgesinde, hangi grupta kime hediye alacağın listelenir. Çekiliş ekranından ana sayfaya dönünce kendiliğinden eklenir; silmek için satırı sağa kaydır."],
-  ["i_people","Birden fazla grup","İstediğin kadar gruba katılabilirsin. Üstteki “Gruplarım” düğmesinde tüm grupların, anket durumları ve sana çıkan kişi görünür."],
+  ["i_people","Gruplarım","İstediğin kadar grup kurup katılabilirsin. Üstteki “Gruplarım”da bir gruba dokun: grubu aç, gruptan çık ya da (organizatörsen) grubu sil. Biri çekilişten sonra çıkarsa kalanlar arasında çekiliş yenilenir."],
+  ["#bellbtn","Bildirimler","Sağ üstteki zil simgesinde gruplarındaki değişiklikler görünür: katılan, ayrılan, anketi dolduran, çekiliş. Yeni bildirim varsa kırmızı nokta çıkar."],
   ["#fbbtn","Görüşünü yaz","Sağ kenardaki mesaj simgesine dokun; önerini, deneyimini ya da bir sorunu bize yaz."]];
  // Doğa ile tanış: her özellik bir sayfa. [kareler, kare süresi ms, başlık, açıklama]. Yeni Doğa özelliği eklenince buraya da ekle.
  const DG=[
@@ -482,7 +509,7 @@ const GIFT=pxs("gift");
   const skip=el("button",{className:"skip",textContent:fromM?"Kapat":"Atla"});skip.onclick=close;
   let icon,t,d;
   if(isD){const [fr,ms,tt,dd]=deck[i];t=tt;d=dd;icon=el("div",{className:"ic"});icon.append(dic(fr,ms))}
-  else{const [ic,tt,dd]=deck[i];t=tt;d=dd;clearInterval(ft);icon=el("div",{className:"ic"});icon.innerHTML=ic[0]==="#"?`<span class="fbi${ic==="#drawsbtn"?" lt":""}">${$(ic.slice(1))?.innerHTML||""}</span>`:pxs(ic)}
+  else{const [ic,tt,dd]=deck[i];t=tt;d=dd;clearInterval(ft);icon=el("div",{className:"ic"});icon.innerHTML=ic[0]==="#"?`<span class="fbi${ic!=="#fbbtn"?" lt":""}">${$(ic.slice(1))?.innerHTML||""}</span>`:pxs(ic)}
   c.append(el("div",{className:"kick",textContent:`${isD?"DOĞA İLE TANIŞ":"NASIL KULLANILIR"} · ${i+1} / ${deck.length}`}),icon,el("h2",{textContent:t}),el("p",{textContent:d}),dots,el("div",{className:"nav"},back,next));
   if(!last)c.append(skip);
   box.append(c)};
@@ -626,10 +653,11 @@ function goHome(){location.hash=""}
 
 // ---------- grup sayfası: katılımcılar ----------
 function renderSide(){
-  const sd=$("side");sd.replaceChildren();
+  const sd=$("side");sd.replaceChildren();sd.hidden=false;
   if(!S.db)return;
   if(!S.code){renderMyGroups(sd);return}
   if(!S.group)return;
+  sd.hidden=!!(S.quick&&S.group.status==="drawn"&&isMember());if(sd.hidden)return;
   const ms=members();
   sd.append(el("h2",{textContent:"Katılımcılar"}),
     el("div",{className:"row",style:"justify-content:flex-start;align-items:baseline;gap:8px"},el("span",{className:"count",textContent:ms.length}),el("span",{className:"muted",textContent:"kişi kayıtlı"})));
@@ -662,7 +690,7 @@ function renderSide(){
     const b=el("button",{className:"red",textContent:"Çekilişi başlat",disabled:ms.length<3||wait.length>0||S.busy});
     b.onclick=()=>ask("Çekiliş başlasın mı?",`${ms.length} kişi arasında çekiliş yapılacak. Başladıktan sonra yeni kimse katılamaz.`,draw);
     const del=el("button",{className:"ghost",textContent:"Grubu sil",disabled:S.busy});
-    del.onclick=()=>ask("Grup silinsin mi?","Grup ve davet linki tamamen kaldırılır.",delGroup);
+    del.onclick=()=>ask("Grup silinsin mi?","Grup, içindeki herkes için tamamen silinir. Bu geri alınamaz.",()=>deleteGroup(S.gid));
     row.append(b,del);
     if(ms.length<3)ad.append(el("p",{className:"muted",style:"font-size:14px;margin:8px 0 0",textContent:"Çekiliş için en az 3 kişi gerekli."}));
     if(wait.length)ad.append(el("p",{className:"muted",style:"font-size:14px;margin:8px 0 0",textContent:`Herkes hediye anketini doldurunca çekilişi başlatabilirsin. Bekleyenler: ${wait.map(p=>p.name).join(", ")}.`}));
@@ -675,7 +703,7 @@ function renderSide(){
 }
 
 // ---------- ana sayfa: gruplarım ----------
-function myGroupIds(){return [...new Set([...(meP()?.groups||[]),S.myGroups[S.me]?S.me:null].filter(Boolean))].filter(g=>S.myGroups[g])}
+function myGroupIds(){return [...new Set([...(meP()?.groups||[]),S.myGroups[S.me]?S.me:null].filter(Boolean))].filter(g=>S.myGroups[g]&&S.myGroups[g].status!=="deleted")}
 const decCache={};
 async function targetOf(c){if(decCache[c])return decCache[c];
   try{const k=await myKey(true);const o=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"RSA-OAEP"},k.priv,unb64(c))));return decCache[c]=String(o.name)}catch(e){return "(açılamadı)"}}
@@ -698,11 +726,93 @@ function groupList(){
       }else res.append("Çekiliş yapıldı");
       info.append(res);
     }else info.append(el("span",{className:"gsv"+(ms.length&&filled===ms.length?" ok":""),textContent:`📝 Anket: ${filled} / ${ms.length} kişi doldurdu`}));
-    const b=el("button",{className:"small",textContent:g===S.gid?"Buradasın":"Aç",disabled:g===S.gid});b.onclick=()=>{$("gdlg").classList.remove("on");location.hash="g-"+d.code};
-    ul.append(el("li",{className:"gi"+(g===S.gid?" cur":"")},ic,info,b));
+    const unread=noteUnread(g);
+    if(unread)ic.append(el("i",{className:"rdot",title:`${unread} yeni bildirim`}));
+    const li=el("li",{className:"gi"+(g===S.gid?" cur":""),tabIndex:0,role:"button",ariaExpanded:"false"},ic,info,el("span",{className:"gchev",textContent:"▾",ariaHidden:"true"}));
+    // gruba dokununca seçenekler: aç, gruptan çık, grubu sil (yalnızca organizatör)
+    const opts=el("div",{className:"gopts",hidden:true});
+    const open=el("button",{textContent:"📂 Grubu aç"});open.onclick=e=>{e.stopPropagation();$("gdlg").classList.remove("on");S.quickNext=true;if(location.hash==="#g-"+d.code){S.code=null;route()}else location.hash="g-"+d.code};
+    opts.append(open);
+    if(ownsG(g)){const del=el("button",{className:"red",textContent:"🗑 Grubu sil"});del.onclick=e=>{e.stopPropagation();ask(`“${d.title||"Grup"}” silinsin mi?`,"Grup, içindeki herkes için tamamen silinir. Bu geri alınamaz.",()=>deleteGroup(g))};opts.append(del)}
+    else{const lv=el("button",{className:"ghost",textContent:"🚪 Gruptan çık"});lv.onclick=e=>{e.stopPropagation();ask(`“${d.title||"Grup"}” grubundan çıkılsın mı?`,d.status==="drawn"?"Gruptan çıkınca kalan kişiler arasında çekiliş yeniden yapılır.":"Adın bu grubun listesinden silinir.",()=>leaveGroup(g))};opts.append(lv)}
+    if(ownsG(g))opts.append(el("p",{className:"hint",style:"margin:0;width:100%",textContent:"Organizatör gruptan çıkamaz; istersen grubu silebilirsin."}));
+    const tog=()=>{opts.hidden=!opts.hidden;li.setAttribute("aria-expanded",String(!opts.hidden));li.classList.toggle("open",!opts.hidden)};
+    li.onclick=e=>{if(e.target.closest(".gres button,.gopts"))return;tog()};
+    li.onkeydown=e=>{if((e.key==="Enter"||e.key===" ")&&e.target===li){e.preventDefault();tog()}};
+    li.append(opts);
+    ul.append(li);
   }
   return ul;
 }
+async function leaveGroup(g){
+  try{await saveMe({groups:(meP()?.groups||[]).filter(x=>x!==g)});if(g===S.gid)goHome();setTimeout(()=>$("gdlg").classList.contains("on")&&$("glist").replaceChildren(groupList()),300)}catch(e){fail()}
+}
+// grubu silmek: site sürümünde herkes "silindi" bildirimi alsın diye kayıt silindi olarak işaretlenir
+async function deleteGroup(g){
+  S.busy=true;
+  try{const d=g===S.gid&&S.group?S.group:S.myGroups[g]||{};
+    if(MULTI){const nd={code:String(d.code||""),title:String(d.title||"Grup"),status:"deleted",deletedAt:Date.now(),assign:{},kicked:[]};await S.db.doc("groups/"+g).set(nd);S.myGroups[g]=nd}
+    else{await S.db.doc("groups/"+g).delete();delete S.myGroups[g]}
+    await saveMe({groups:(meP()?.groups||[]).filter(x=>x!==g)});
+    if(g===S.gid)goHome();
+    if($("gdlg").classList.contains("on"))$("glist").replaceChildren(groupList());
+  }catch(e){fail()}
+  S.busy=false;
+}
+// ---------- bildirimler: gruplardaki değişiklikler bu cihazda karşılaştırılarak çıkarılır ----------
+const NK=()=>"bildirim_"+S.me;
+let NOTE=null;
+function nLoad(){if(NOTE)return NOTE;try{NOTE=JSON.parse(localStorage.getItem(NK()))}catch(_){}if(!NOTE||typeof NOTE!=="object"||!Array.isArray(NOTE.list))NOTE={seen:{},list:[]};return NOTE}
+function nSave(){try{localStorage.setItem(NK(),JSON.stringify(NOTE))}catch(_){}}
+function noteUnread(g){return S.me?nLoad().list.filter(x=>!x.r&&(!g||x.g===g)).length:0}
+function markRead(g){const n=nLoad();let ch=false;for(const x of n.list)if(!x.r&&(!g||x.g===g)){x.r=true;ch=true}if(ch){nSave();renderBadges()}}
+function scanNotes(){
+  if(!S.db||!S.me||!S.players.length||!meP())return;
+  const n=nLoad();let ch=false;
+  const ids=new Set([...(meP().groups||[]),...Object.keys(S.myGroups).filter(g=>ownsG(g)||n.seen[g])]);
+  for(const g of ids){
+    const d=g===S.gid&&S.group?S.group:S.myGroups[g];if(!d)continue;
+    const kick=Array.isArray(d.kicked)?d.kicked:[];
+    const m={};for(const p of S.players)if(p.groups.includes(g)&&!kick.includes(p.id))m[p.id]=[p.name,!!p.wish];
+    const cur={t:String(d.title||"Grup"),st:d.status||"open",dr:d.drawnAt||0,m},old=n.seen[g];
+    if(old&&cur.st!=="deleted"&&cur.dr<old.dr)continue; // eski (önbellekteki) kayıt: atla
+    if(JSON.stringify(cur)===JSON.stringify(old))continue;
+    n.seen[g]=cur;ch=true;
+    if(!old)continue;
+    const add=msg=>n.list.unshift({g,t:cur.t,msg,at:Date.now(),r:false});
+    if(cur.st==="deleted"){if(old.st!=="deleted"&&!ownsG(g))add("Grup organizatör tarafından silindi.");continue}
+    for(const id in cur.m)if(!old.m?.[id]&&id!==S.me)add(`${cur.m[id][0]} gruba katıldı.`);
+    for(const id in old.m||{})if(!cur.m[id]&&id!==S.me)add(`${old.m[id][0]} gruptan ayrıldı.`);
+    for(const id in cur.m)if(old.m?.[id]&&cur.m[id][1]&&!old.m[id][1]&&id!==S.me)add(`${cur.m[id][0]} hediye anketini doldurdu.`);
+    if(cur.st==="drawn"&&old.st!=="drawn")add("Çekiliş yapıldı! Sana kimin çıktığına bak.");
+    else if(cur.st==="drawn"&&cur.dr>old.dr)add(`Çekiliş yeniden yapıldı${d.redraw?.name?` (${d.redraw.name} ayrıldığı için)`:""}. Sana çıkan kişi değişmiş olabilir.`);
+    if(old.st==="drawn"&&cur.st==="open")add(d.cancel?.name?`${d.cancel.name} ayrıldı; kişi sayısı 3'ün altına düştüğü için çekiliş iptal edildi.`:"Çekiliş sıfırlandı, kayıtlar yeniden açık.");
+  }
+  if(ch){n.list=n.list.slice(0,80);nSave();renderBadges()}
+}
+function renderBadges(){
+  const u=noteUnread();
+  const nb=$("bellbtn");if(nb){nb.querySelector(".bcnt")?.remove();if(u)nb.append(el("span",{className:"bcnt",textContent:u>9?"9+":String(u)}));nb.setAttribute("aria-label",u?`Bildirimler, ${u} yeni`:"Bildirimler")}
+  const gm=document.querySelector(".gmy");if(gm){gm.querySelector(".rdot")?.remove();if(u)gm.append(el("i",{className:"rdot"}))}
+}
+const ago=t=>{const m=Math.round((Date.now()-t)/60000);return m<1?"az önce":m<60?`${m} dk önce`:m<1440?`${Math.round(m/60)} saat önce`:new Date(t).toLocaleDateString("tr-TR",{day:"numeric",month:"long"})};
+function fillNotes(){
+  const n=nLoad(),ul=el("ul",{className:"nlist"});
+  if(!n.list.length)ul.append(el("li",{className:"muted",textContent:"Henüz bildirim yok. Gruplarındaki değişiklikler (katılan, ayrılan, anketi dolduran, çekiliş) burada görünür."}));
+  for(const x of n.list){const li=el("li",{className:x.r?"":"new"},el("span",{className:"info"},el("b",{textContent:x.t}),el("span",{textContent:x.msg}),el("small",{textContent:ago(x.at)})));
+    const code=S.myGroups[x.g]?.code;if(code&&S.myGroups[x.g].status!=="deleted"){li.classList.add("go");li.onclick=()=>{$("ndlg").classList.remove("on");location.hash="g-"+code}}
+    ul.append(li)}
+  $("nl").replaceChildren(ul);
+}
+function openNotes(){fillNotes();$("ndlg").classList.add("on");$("ndNo").focus();setTimeout(()=>markRead(),1500)}
+$("ndNo").onclick=()=>{$("ndlg").classList.remove("on");markRead()};
+$("ndClr").onclick=()=>{const n=nLoad();n.list=[];nSave();fillNotes();renderBadges()};
+$("ndlg").addEventListener("click",e=>{if(e.target===$("ndlg")){$("ndlg").classList.remove("on");markRead()}});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&$("ndlg").classList.contains("on")){$("ndlg").classList.remove("on");markRead()}});
+{const P={K:"#1d2b53",Y:"#f5c443",y:"#c99a1e"};const rows=["....KK....","...KYYK...","..KYYYYK..","..KYYYYK..","..KYYYYK..",".KYYYYYYK.","KYYYYYYYYK","KKKKKKKKKK","....KK...."];
+  let r="";rows.forEach((row,y)=>{for(let x=0;x<row.length;x++)if(P[row[x]])r+=`<rect x="${x}" y="${y}" width="1" height="1" fill="${P[row[x]]}"/>`});
+  $("bellbtn").innerHTML=`<svg viewBox="0 0 10 9" shape-rendering="crispEdges" aria-hidden="true">${r}</svg>`;$("bellbtn").onclick=openNotes}
+setInterval(()=>{if(S.db&&S.me)loadMyGroups()},30000);
 function openGroups(){const dl=$("gdlg");const fill=()=>{$("glist").replaceChildren(groupList())};fill();dl.classList.add("on");$("gdNo").focus();loadMyGroups().then(()=>{if(dl.classList.contains("on"))fill()})}
 $("gdNo").onclick=()=>$("gdlg").classList.remove("on");
 $("gdNew").onclick=()=>{$("gdlg").classList.remove("on");goHome()};
@@ -749,9 +859,10 @@ function renderMyGroups(sd){
 async function loadMyGroups(){
   const ids=new Set([...(meP()?.groups||[]),S.me]);
   for(const g of ids){
-    try{const s=await S.db.doc("groups/"+g).get();if(s.exists)S.myGroups[g]=s.data();else delete S.myGroups[g]}catch(_){}
+    try{const s=await S.db.doc("groups/"+g).get();if(g===S.gid&&S.group)S.myGroups[g]=S.group;else if(s.exists)S.myGroups[g]=s.data();else delete S.myGroups[g]}catch(_){}
   }
   if(!S.code)render();else renderHeader();
+  scanNotes();autoRedraw();
 }
 
 // ---------- anket ----------
@@ -1051,7 +1162,7 @@ function tipsBox(p){
 
 // ---------- ana alan ----------
 function nightScene(){
-  const night=!!(S.db&&S.group&&S.group.status==="drawn"&&isMember()&&S.target&&!S.editing);
+  const night=!!(S.db&&S.group&&S.group.status==="drawn"&&isMember()&&S.target&&!S.editing&&!S.quick);
   document.body.classList.toggle("night",night);document.body.classList.toggle("closed",night&&!S.opened);document.body.classList.toggle("final",night&&!!S.opened);document.dispatchEvent(new Event("sahne"));
   let d=$("deco");
   if(!(night&&S.opened)){d?.remove();return}
@@ -1095,11 +1206,18 @@ function renderStage(){
   if(!S.code){renderHome(st);return}
   if(S.gLoading){st.append(el("h2",{textContent:"Grup açılıyor…"}));return}
   if(!S.group){st.append(el("h2",{textContent:"Grup bulunamadı"}),el("p",{className:"muted",textContent:"Bu davet linki ya da kod geçersiz, ya da grup silinmiş."}),backBtn());return}
+  if(S.group.status==="deleted"){st.append(el("h2",{textContent:"Bu grup silindi"}),el("p",{className:"muted",textContent:"Organizatör bu grubu sildi."}),backBtn());return}
   if(kicked().includes(S.me)){st.append(el("h2",{textContent:"Bu gruptan çıkarıldın"}),el("p",{className:"muted",textContent:"Organizatör seni bu grubun listesinden çıkardı."}),backBtn());return}
   if(S.group.status==="drawn"){
     if(!isMember()){st.append(el("h2",{textContent:"Çekiliş yapıldı"}),el("p",{className:"muted",textContent:"Bu grubun kayıtları kapandı."}),backBtn());return}
     if(S.editing){renderSurvey(st);return}
     if(!S.target){st.append(el("h2",{textContent:"Çekiliş yapıldı"}),el("p",{className:"muted",textContent:"Sonucun getiriliyor…"}));return}
+    // Gruplarım'dan açılınca: paket animasyonu yok; önce sana çıkan kişi, altında yalnızca gruptakilerin adları
+    if(S.quick){const tp=S.players.find(p=>p.id===S.targetId)||members().find(p=>p.name===S.target);
+      const names=el("div",{className:"qnames"});for(const p of members())names.append(el("span",{className:"qn"+(p.id===S.me?" me":""),textContent:p.name+(p.id===S.me?" (sen)":"")}));
+      const home=el("button",{className:"ghost",textContent:"🏠 Ana sayfaya dön"});home.onclick=goHome;
+      st.append(el("small",{className:"qkick",textContent:String(S.group.title||"Grup")}),personCard(tp),el("h3",{className:"qh",textContent:`Gruptakiler (${members().length})`}),names,el("div",{className:"row",style:"margin:0"},home));
+      return}
     if(!S.opened){
       st.append(el("h2",{className:"rtitle",textContent:"Sana çıkan kişi"}));
       const g=el("button",{className:"gift big wait",ariaLabel:"Hediye paketini aç"});g.innerHTML=GIFT;
@@ -1204,9 +1322,9 @@ function renderHeader(){
   if(!S.db)return;
   const n=myGroupIds().length;
   const b=el("button",{className:"gmy",textContent:"🎁 Gruplarım"+(n?` (${n})`:"")});b.onclick=openGroups;
-  gb.append(b);if(S.code&&S.group)gb.append(el("b",{textContent:String(S.group.title||"Grup")}));
+  gb.append(b);renderBadges();if(S.code&&S.group)gb.append(el("b",{textContent:String(S.group.title||"Grup")}));
 }
-function render(){renderHeader();if(!(showSurvey()&&$("wf"))&&!S.animating)renderStage();renderSide()}
+function render(){renderHeader();if(!(showSurvey()&&$("wf"))&&!S.animating)renderStage();renderSide();scanNotes();autoRedraw();renderBadges()}
 function fail(){S.err="İşlem yapılamadı.";render()}
 
 // ---------- kayıt işlemleri ----------
@@ -1245,13 +1363,8 @@ function ask(t,p,fn){$("dlgT").textContent=t;$("dlgP").textContent=p;onYes=fn;$(
 $("dlgNo").onclick=()=>$("dlg").classList.remove("on");
 $("dlgYes").onclick=()=>{$("dlg").classList.remove("on");onYes?.()};
 
-async function draw(){
-  S.busy=true;render();
-  try{
-    const snap=await S.db.collection("players").get();
-    const ps=snap.docs.map(d=>({id:d.id,...d.data()})).filter(p=>Array.isArray(p.groups)&&p.groups.includes(S.gid)&&!kicked().includes(p.id)&&p.pub);
-    if(ps.length<3)throw 0;
-    const eksik=ps.filter(p=>!p.wish);if(eksik.length){S.err=`Önce herkes anketi doldurmalı: ${eksik.map(p=>p.name).join(", ")}.`;S.busy=false;render();return}
+// verilen kişiler arasında çekiliş: grup kaydına yazılacak alanları döndürür
+async function makeDraw(ps){
     for(let i=ps.length-1;i>0;i--){const j=crypto.getRandomValues(new Uint32Array(1))[0]%(i+1);[ps[i],ps[j]]=[ps[j],ps[i]]}
     // tek bir halka: herkes kendinden sonrakine hediye alır, kimse kendine çıkmaz.
     // her sonuç, alıcısının açık anahtarıyla şifrelenir: yalnızca o kişi açabilir
@@ -1264,9 +1377,43 @@ async function draw(){
     // ortak bütçe: bütçe yazanların ortalaması, 50 TL'ye yuvarlanır
     const bs=ps.map(p=>Number(p.wish?.budget)).filter(n=>Number.isFinite(n)&&n>0);
     const budget=bs.length?{amount:Math.max(50,Math.round(bs.reduce((a,b)=>a+b,0)/bs.length/50)*50),n:bs.length}:null;
-    await saveGroup({status:"drawn",assign,n:ps.length,budget,drawnAt:Date.now()});
+    return {status:"drawn",assign,n:ps.length,budget,drawnAt:Date.now()};
+}
+async function groupPlayers(gid,g){const kick=Array.isArray(g?.kicked)?g.kicked:[];const snap=await S.db.collection("players").get();
+  return snap.docs.map(d=>({id:d.id,...d.data()})).filter(p=>Array.isArray(p.groups)&&p.groups.includes(gid)&&!kick.includes(p.id)&&p.pub)}
+async function draw(){
+  S.busy=true;render();
+  try{
+    const ps=await groupPlayers(S.gid,S.group);
+    if(ps.length<3)throw 0;
+    const eksik=ps.filter(p=>!p.wish);if(eksik.length){S.err=`Önce herkes anketi doldurmalı: ${eksik.map(p=>p.name).join(", ")}.`;S.busy=false;render();return}
+    await saveGroup({...(await makeDraw(ps)),redraw:null,cancel:null});
   }catch(e){S.err="Çekiliş yapılamadı."}
   S.busy=false;render();
+}
+// organizatörün sayfası açıkken: çekilişten sonra biri gruptan çıktıysa kalanlar arasında çekiliş kendiliğinden yenilenir
+let redrawing=false;
+async function autoRedraw(){
+  if(redrawing||!S.db||!S.players.length||!meP())return;
+  for(const g of Object.keys(S.myGroups)){
+    if(!ownsG(g))continue;
+    if(S.myGroups[g]?.status==="deleted")continue;
+    const d=g===S.gid&&S.group?S.group:S.myGroups[g];
+    if(d?.status!=="drawn"||!d.assign)continue;
+    const kick=Array.isArray(d.kicked)?d.kicked:[];
+    const now=new Set(S.players.filter(p=>p.groups.includes(g)&&!kick.includes(p.id)).map(p=>p.id));
+    const gone=Object.keys(d.assign).filter(id=>!now.has(id));
+    if(!gone.length)continue;
+    redrawing=true;
+    try{
+      const name=gone.map(id=>S.players.find(p=>p.id===id)?.name).filter(Boolean).join(", ")||"Bir kişi";
+      const ps=await groupPlayers(g,d);let patch;
+      if(ps.length<3)patch={status:"open",assign:{},n:0,budget:null,redraw:null,cancel:{at:Date.now(),name}};
+      else patch={...(await makeDraw(ps)),redraw:{at:Date.now(),name},cancel:null};
+      const nd={...d,...patch};await S.db.doc("groups/"+g).set(nd);S.myGroups[g]=nd;if(g===S.gid)S.group=nd;
+    }catch(e){}
+    redrawing=false;
+  }
 }
 async function reset(){
   S.busy=true;render();
@@ -1289,11 +1436,11 @@ function route(){
   const code=m?m[1]:null;
   if(code===S.code&&S.db)return;
   if(S.gid&&S.group?.status==="drawn"&&S.targetId&&S.target)rememberDraw(S.gid,S.group.title,S.target,S.group.drawnAt);
-  $("scrollhint")?.remove();S.cenG=null;S.code=code;S.gid=null;S.group=null;S.target=null;S.targetId=null;S.lastC=null;S.opened=false;S.editing=false;S.skipped=false;S.draft=null;S.err="";
+  $("scrollhint")?.remove();S.cenG=null;S.quick=!!(S.quickNext&&code);S.quickNext=false;S.code=code;S.gid=null;S.group=null;S.target=null;S.targetId=null;S.lastC=null;S.opened=false;S.editing=false;S.skipped=false;S.draft=null;S.err="";
   unsubG?.();unsubG=null;
   if(S.db&&code){
     S.gLoading=true;
-    const on=docs=>{const d=docs[0];S.gLoading=false;S.gid=d?d.id:null;S.group=d?d.data():null;decryptMine();render()};
+    const on=docs=>{const d=docs[0];S.gLoading=false;S.gid=d?d.id:null;S.group=d?d.data():null;if(S.gid){if(S.myGroups[S.gid]?.status!=="deleted"||S.group?.status==="deleted")S.myGroups[S.gid]=S.group;markRead(S.gid)}decryptMine();render()};
     const all=()=>S.db.collection("groups").onSnapshot(s=>on(s.docs.filter(d=>d.data().code===code)),()=>{S.gLoading=false;render()});
     try{unsubG=S.db.collection("groups").where("code","==",code).onSnapshot(s=>on(s.docs),()=>{unsubG=all()})}catch(e){unsubG=all()}
   }
