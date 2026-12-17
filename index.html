@@ -128,6 +128,17 @@ select option{color:#1d2a22}
 .pcard .chip{position:relative;display:inline-block;margin-top:14px;padding:6px 16px;border-radius:999px;background:var(--gold);color:#3a2a00;font-weight:800}
 .pcard .foot{position:relative;margin-top:14px;font-size:13px;opacity:.85}
 .confetti{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:20}
+/* görüş / öneri */
+.fbbtn{position:fixed;right:0;top:58%;z-index:4;width:42px;height:44px;padding:0;min-height:0;border-radius:10px 0 0 10px;background:#1d2b53;box-shadow:-2px 2px 0 #0003;display:grid;place-items:center}
+.fbbtn svg{width:24px;height:auto;image-rendering:pixelated}
+.fbbtn:hover{background:#28407a}
+.fbcard{text-align:left!important}
+.fbcard textarea{width:100%;min-height:120px;resize:vertical;font:16px/1.4 Nunito,system-ui,sans-serif;padding:10px 12px;border-radius:14px;border:2px solid #e7dccb;background:#fffdf8;margin:10px 0 4px}
+.fbcard .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.fbcard .chips button{min-height:36px;padding:6px 12px;font-size:14px;background:#f3ecdf;color:#2b2b2b}
+.fbcard .chips button.on{background:var(--pine);color:#fff}
+.fbcard .cnt{font-size:12px;text-align:right;opacity:.6}
+.fbcard .fbmsg{min-height:20px;margin:6px 0 0;font-size:14px;font-weight:700}
 @media(prefers-reduced-motion:reduce){.snow{display:none}.lid{transition:none}.gift.wait svg,.gift.shake svg,.pcard.rise{animation:none}}
 .inv{display:flex;gap:8px}
 .inv input{flex:1;width:auto;font-size:14px;padding:8px 10px}
@@ -297,6 +308,11 @@ svg.px .sp{animation:blink 1.6s steps(1) infinite .8s}
 </main>
 <footer>Kimin kime çıktığı hiçbir yerde listelenmez: her sonuç, sahibinin anahtarıyla şifrelenir ve yalnızca o kişi açabilir.<div><button id="out" class="ghost small" style="margin-top:10px;color:#ffe7ea;border-color:#ffffff55" hidden>Çıkış yap</button></div></footer>
 <div class="ground" id="ground"><div class="floor"></div><div class="mound" id="mound"></div><button class="snowman" id="snowman" aria-label="Kardan adam: dokunursan yıkılır"></button><button class="doga" id="doga" aria-label="Doğa: dokununca el sallar"><span class="dtag">Doğa<small>Yaratıcı</small></span><span class="dspr" id="dspr"></span><span class="dpuff"><i></i><i></i><i></i></span></button></div>
+<button class="fbbtn" id="fbbtn" aria-label="Görüş ve öneri yaz" title="Görüş ve öneri yaz"></button>
+<div class="dialog" id="fbdlg" role="dialog" aria-modal="true" aria-labelledby="fbT"><div class="card fbcard"><h2 id="fbT">Görüşün değerli 💌</h2><p class="muted">Siteyle ilgili deneyimini, bir sorunu ya da önerini yaz. Mesajın doğrudan Doğa'ya iletilir.</p>
+<div class="chips" id="fbkind"><button type="button" class="on" data-k="öneri">💡 Öneri</button><button type="button" data-k="deneyim">💬 Deneyim</button><button type="button" data-k="sorun">🐞 Sorun</button></div>
+<textarea id="fbtxt" maxlength="800" placeholder="Buraya yaz…"></textarea><div class="cnt" id="fbcnt">0 / 800</div>
+<p class="fbmsg" id="fbmsg" aria-live="polite"></p><div class="row"><button class="ghost" id="fbno">Kapat</button><button id="fbyes">Gönder</button></div></div></div>
 <div class="dialog" id="dlg"><div class="card"><h2 id="dlgT"></h2><p class="muted" id="dlgP"></p><div class="row"><button class="ghost" id="dlgNo">Vazgeç</button><button class="red" id="dlgYes">Evet</button></div></div></div>
 
 <script>
@@ -1048,6 +1064,26 @@ function route(){
 }
 addEventListener("hashchange",route);
 
+// görüş / öneri: kişinin kendi profil kaydına eklenir (en fazla 30 mesaj)
+{const b=$("fbbtn"),dl=$("fbdlg"),ta=$("fbtxt"),msg=$("fbmsg"),yes=$("fbyes");let kind="öneri";
+ const W="#fff",G="#9fb4d8";const px=[[2,0,8],[1,1,10],[0,2,12],[0,3,12],[0,4,12],[0,5,12],[0,6,12],[1,7,10],[2,8,4],[2,9,2],[2,10,1]];
+ b.innerHTML=`<svg viewBox="0 0 12 11" shape-rendering="crispEdges" aria-hidden="true">${px.map(([x,y,w])=>`<rect x="${x}" y="${y}" width="${w}" height="1" fill="${W}"/>`).join("")}<rect x="3" y="4" width="1" height="1" fill="#1d2b53"/><rect x="6" y="4" width="1" height="1" fill="#1d2b53"/><rect x="9" y="4" width="1" height="1" fill="#1d2b53"/><rect x="2" y="7" width="8" height="1" fill="${G}"/></svg>`;
+ const close=()=>dl.classList.remove("on");
+ b.onclick=()=>{dl.classList.add("on");msg.textContent="";setTimeout(()=>ta.focus(),50)};
+ $("fbno").onclick=close;dl.addEventListener("click",e=>{if(e.target===dl)close()});
+ addEventListener("keydown",e=>{if(e.key==="Escape"&&dl.classList.contains("on"))close()});
+ $("fbkind").onclick=e=>{const k=e.target.closest("button");if(!k)return;kind=k.dataset.k;for(const x of $("fbkind").children)x.classList.toggle("on",x===k)};
+ ta.oninput=()=>{$("fbcnt").textContent=ta.value.length+" / 800"};
+ yes.onclick=async()=>{const t=ta.value.trim();
+   if(t.length<3){msg.textContent="Birkaç kelime yazar mısın?";return}
+   if(!S.db||!S.me){msg.textContent="Bağlantı kurulamadı, biraz sonra tekrar dene.";return}
+   const m=meP(),old=Array.isArray(m?.raw?.geribildirim)?m.raw.geribildirim:[];
+   if(old.length>=30){msg.textContent="Çok sayıda mesaj gönderdin, teşekkürler!";return}
+   yes.disabled=true;msg.textContent="Gönderiliyor…";
+   try{await saveMe({geribildirim:[...old,{tur:kind,metin:t.slice(0,800),zaman:new Date().toISOString()}]});
+     ta.value="";ta.oninput();msg.textContent="Teşekkürler! Mesajın iletildi.";setTimeout(close,1600)}
+   catch(e){msg.textContent="Gönderilemedi, tekrar dener misin?"}
+   yes.disabled=false}}
 async function start(){
   const C=window.FIREBASE_CONFIG;
   if(!window.firebase||!C||!C.apiKey){S.err="Site henüz kurulum aşamasında. Biraz sonra tekrar dene.";render();return}
