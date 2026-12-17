@@ -14,6 +14,9 @@ service cloud.firestore {
     // Gizli Noel Baba sohbeti: adresi, yalnızca o hediye çiftindeki iki kişinin bildiği uzun bir gizli anahtardır.
     // Mesajlarda kimlik tutulmaz; liste ve silme kapalıdır.
     match /gizli/{tid}/m/{mid} { allow read: if signedIn() && tid.size() >= 32; allow create: if signedIn() && tid.size() >= 32 && request.resource.data.keys().hasOnly(['from','text','at']) && request.resource.data.from in ['s','r'] && okText(request.resource.data); }
+    // Okundu bilgisi ve "yazıyor…": her kişi yalnızca kendi kaydını yazar (gizli sohbette taraf adı s/r, kimlik tutulmaz).
+    match /gchat/{gid}/r/{uid} { allow read: if inGroup(gid); allow write: if inGroup(gid) && uid == request.auth.uid && request.resource.data.keys().hasOnly(['d','s','ty','n']); }
+    match /gizli/{tid}/r/{side} { allow read: if signedIn() && tid.size() >= 32; allow write: if signedIn() && tid.size() >= 32 && side in ['s','r'] && request.resource.data.keys().hasOnly(['d','s','ty','n']); }
     // Telefon bildirim anahtarları: yalnızca kişinin kendisi (ve bildirim gönderen sunucu kodu).
     match /pushreg/{uid} { allow read, write: if signedIn() && request.auth.uid == uid; }
     // Kişinin şifre çözme anahtarı: yalnızca kendisi okuyabilir.

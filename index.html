@@ -200,9 +200,21 @@ body.closed .bellbtn{display:none}
 .gbar .gchat .bcnt{top:-7px;right:-7px}
 .chat{position:fixed;inset:0;z-index:40;background:#0009;display:flex;justify-content:center}
 .chat[hidden]{display:none}
+.chat::after{content:"";position:absolute;left:0;right:0;top:100%;height:100vh;background:var(--card)}
+@media(max-width:560px){.chat{background:var(--card)}}
+.chlist,.chmsgs{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.bub small .tk{display:inline-block;width:17px;height:11px;margin-left:4px;vertical-align:-1px}
+.bub.me small{opacity:.85}.bub .tk path{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.bub .tk.seen{color:#7cd4ff}
+.bub.typing{display:flex;gap:5px;align-items:center;padding:12px 14px}
+.bub.typing i{width:8px;height:8px;background:currentColor;opacity:.5;animation:tydot 1.2s infinite}
+.bub.typing i:nth-child(2){animation-delay:.2s}.bub.typing i:nth-child(3){animation-delay:.4s}
+@keyframes tydot{0%,60%,100%{transform:translateY(0);opacity:.35}30%{transform:translateY(-5px);opacity:.9}}
+@media(prefers-reduced-motion:reduce){.bub.typing i{animation:none}}
+.chrow .cm span.ty,.chtt small.ty{color:#2fb36b;font-weight:800}.chtt small.ty{color:#d9ffe9}
 .chwrap [hidden]{display:none!important}
-.chwrap{width:min(560px,100%);height:100%;background:var(--card);display:flex;flex-direction:column}
-.chtop{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#b3122e;color:#fff;box-shadow:0 2px 0 #0002}
+.chwrap{width:min(560px,100%);height:100%;min-height:0;overflow:hidden;background:var(--card);display:flex;flex-direction:column}
+.chtop{flex:none;position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:10px;padding:10px 12px;background:#b3122e;color:#fff;box-shadow:0 2px 0 #0002}
 .chb{min-height:40px;width:42px;padding:0;background:#ffffff26;color:#fff;font-size:20px;border-radius:12px;flex:none}
 .chtt{flex:1;display:flex;flex-direction:column;line-height:1.2;min-width:0}.chtt b{font:800 20px "Baloo 2",system-ui,sans-serif}.chtt small{font-size:12px;opacity:.85;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .chav{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#b3122e;font-size:20px;font-weight:800;flex:none}
@@ -227,7 +239,7 @@ body.closed .bellbtn{display:none}
 .bub.them{align-self:flex-start;background:light-dark(#efe6d6,#24402f);color:var(--ink);border-bottom-left-radius:6px}
 .bub .who{display:block;font-size:12px;font-weight:800;color:var(--pine);margin-bottom:1px}
 .chday{align-self:center;font-size:12px;color:var(--soft);margin:6px 0}
-.chform{display:flex;gap:8px;align-items:flex-end;padding:10px 12px calc(10px + env(safe-area-inset-bottom));border-top:2px solid var(--line);background:var(--card)}
+.chform{flex:none;display:flex;gap:8px;align-items:flex-end;padding:10px 12px calc(10px + env(safe-area-inset-bottom));border-top:2px solid var(--line);background:var(--card)}
 .chform textarea{flex:1;min-height:44px;max-height:120px;resize:none;border-radius:22px;padding:10px 16px;font:16px/1.35 Nunito,system-ui,sans-serif;color:var(--ink);background:light-dark(#fff,#1d3226);border:2px solid var(--line)}
 .chform button{width:46px;min-height:44px;padding:0;font-size:20px;flex:none}
 .pushbox{display:flex;gap:12px;align-items:flex-start;margin-top:12px;padding:12px 14px;border-radius:16px;background:#fff1d6;color:#3a2a00;border:2px dashed #f5c443}
@@ -540,7 +552,7 @@ const GIFT=pxs("gift");
   ["gift","Paketini aç","Hediye paketine dokun, sana çıkan kişiyi gör. Kimin kime çıktığını yalnızca sen bilirsin; ona uygun hediye fikirleri de kartın altında."],
   ["#drawsbtn","Çekilişlerim","Sol üstteki hediye paketi simgesinde, hangi grupta kime hediye alacağın listelenir. Çekiliş ekranından ana sayfaya dönünce kendiliğinden eklenir; silmek için satırı sağa kaydır."],
   ["i_people","Gruplarım","İstediğin kadar grup kurup katılabilirsin. Soldaki “Gruplar” simgesinde bir gruba dokun: grubu aç, gruptan çık ya da (organizatörsen) grubu sil. Biri çekilişten sonra çıkarsa kalanlar arasında çekiliş yenilenir."],
-  ...(CHAT?[["#chatico","Sohbetler","Soldaki “Sohbet” simgesinde her grubun sohbeti var. Çekilişten sonra hediye alacağın kişiye tuhaf isimli gizli bir elf olarak adın görünmeden yazabilirsin; sana hediye alan kişi de elf kılığında sana yazabilir."]]:[]),
+  ...(CHAT?[["#chatico","Sohbetler","Soldaki “Sohbet” simgesinde her grubun sohbeti var. Çekilişten sonra hediye alacağın kişiye tuhaf isimli gizli bir elf olarak adın görünmeden yazabilirsin; sana hediye alan kişi de elf kılığında sana yazabilir. Mesajının altında ✓ gönderildi, ✓✓ karşıya ulaştı, mavi ✓✓ okundu demek; karşındaki yazarken “yazıyor…” görürsün."]]:[]),
   ...(CHAT?[["#appico","Ana ekrana ekle","Üstteki “📲 Ana ekrana ekle” ile siteyi telefonuna uygulama gibi ekle. Sonra Sohbetler'deki 🔔'ye dokunursan yeni mesajlar ve çekiliş haberleri uygulama kapalıyken bile bildirim olarak gelir."]]:[]),
   ["#bellbtn","Bildirimler","Sağ üstteki zil simgesinde gruplarındaki değişiklikler görünür: katılan, ayrılan, anketi dolduran, çekiliş. Yeni bildirim varsa kırmızı nokta çıkar."],
   ["#fbbtn","Görüşünü yaz","Sağ kenardaki mesaj simgesine dokun; önerini, deneyimini ya da bir sorunu bize yaz."]];
@@ -1561,7 +1573,7 @@ function mailFeedback(tur,metin){const u=window.FIREBASE_CONFIG&&window.FIREBASE
   try{fetch(u,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({tur,metin:metin.slice(0,800),ad:meP()?.name||"",grup:S.group?.title||"",zaman:new Date().toISOString()})}).catch(()=>{})}catch(e){}}
 // ---------- sohbetler (yalnızca site sürümü) ----------
 // grup sohbeti: gchat/<grup>/m · gizli sohbet: gizli/<anahtar>/m (anahtarı yalnızca o hediye çiftindeki iki kişi bilir)
-const CH={threads:[],msgs:{},subs:{},cur:null,sig:"",dec:{},notified:{}};
+const CH={threads:[],msgs:{},subs:{},cur:null,sig:"",dec:{},notified:{},rsubs:{},rc:{},ty:{},mine:{},rcOff:false};
 // gizli sohbetteki hediye alan kişi: her sohbete özel, rengi ve tuhaf adı olan bir elf (anahtardan türetilir, iki taraf da aynısını görür)
 const ELF_A=["Pırpır","Zıpzıp","Fıstık","Tarçın","Kıpır","Şekerpare","Bıcır","Pofuduk","Fındık","Mırmır","Cicili","Tontiş","Gıdı","Lokum","Zencefil","Pıtırcık","Kurabiye","Tıngır","Fışfış","Badem","Zırzır","Mıncık","Pışpış","Cıvıl"];
 const ELF_B=["Çandırbaş","Kulakoğlu","Şıngırdak","Sivriburun","Zilpaça","Pamukayak","Kozalakgil","Tarçıncan","Kardanbıyık","Fişekoğlu","Zurnazade","Çamsakızı","Şekerkamış","Ladinbacak","Tıngırdak","Hoplazıpla","Ponponcuk","Kestanegöz","Mantarşapka","Buzbacak"];
@@ -1578,6 +1590,32 @@ let CHREAD=null;function chRead(){if(!CHREAD){try{CHREAD=JSON.parse(localStorage
 function chSetRead(k){const r=chRead(),ms=CH.msgs[k]||[];r[k]=Math.max(r[k]||0,ms.length?ms[ms.length-1].at:0,Date.now());try{localStorage.setItem(chReadKey(),JSON.stringify(r))}catch(_){}}
 const isMine=(t,m)=>t.kind==="g"?m.uid===S.me:m.from===t.me;
 function chUnread(t){const r=chRead()[t.key]||0;return (CH.msgs[t.key]||[]).filter(m=>m.at>r&&!isMine(t,m)).length}
+// ✓ gönderildi · ✓✓ ulaştı · mavi ✓✓ görüldü · "yazıyor…": her sohbetin r/ altında kişi başına bir kayıt {d: ulaşan son mesaj, s: görülen son mesaj, ty: yazıyor mu, n: zaman}
+const rcPath=t=>t.kind==="g"?`gchat/${t.gid}/r`:t.path.replace(/\/m$/,"/r");
+const rcMe=t=>t.kind==="g"?S.me:t.me;
+function rcPut(t,v){if(CH.rcOff||!S.db)return;try{S.db.doc(rcPath(t)+"/"+rcMe(t)).set(v,{merge:true}).catch(e=>{if(/permission|insufficient/i.test(String(e?.code||e?.message||"")))CH.rcOff=true})}catch(_){}}
+function othersMax(t){let x=0;for(const m of CH.msgs[t.key]||[])if(!isMine(t,m)&&m.at>x)x=m.at;return x}
+const rcMine=t=>CH.mine[t.key]||(CH.mine[t.key]={});
+function rcDeliver(t){const x=othersMax(t),mn=rcMine(t);if(x>(mn.d||0)){mn.d=x;rcPut(t,{d:x})}}
+function rcSeen(t){if(document.visibilityState!=="visible"||$("chat").hidden||CH.cur!==t.key)return;const x=othersMax(t),mn=rcMine(t);if(x>(mn.s||0)){mn.s=x;mn.d=Math.max(mn.d||0,x);rcPut(t,{d:mn.d,s:x})}}
+function rcOthers(t){return t.kind==="g"?S.players.filter(p=>p.id!==S.me&&p.groups.includes(t.gid)).map(p=>p.id):[t.me==="s"?"r":"s"]}
+function tickOf(t,m){const os=rcOthers(t),rc=CH.rc[t.key]||{};if(!os.length)return 1;const all=f=>os.every(o=>(rc[o]?.[f]||0)>=m.at);return all("s")?3:all("d")?2:1}
+function rcSnap(t,s){const o={};for(const d of s.docs)o[d.id]=d.data()||{};const prev=CH.rc[t.key]||{},me=rcMe(t);CH.rc[t.key]=o;
+  if(o[me]){const mn=rcMine(t);mn.d=Math.max(mn.d||0,+o[me].d||0);mn.s=Math.max(mn.s||0,+o[me].s||0)}
+  const ty=CH.ty[t.key]||(CH.ty[t.key]={});
+  for(const id in o){if(id===me)continue;const v=o[id];if(v.ty&&v.n!==prev[id]?.n&&Math.abs(Date.now()-(+v.n||0))<6e4)ty[id]=Date.now();else if(!v.ty)delete ty[id]}
+  chDraw();tyTick()}
+function typers(t){const ty=CH.ty[t.key]||{},now=Date.now();return Object.keys(ty).filter(id=>now-ty[id]<6500)}
+function tyLabel(t){const ids=typers(t);if(!ids.length)return"";if(t.kind!=="g")return"yazıyor…";const n=ids.map(id=>S.players.find(p=>p.id===id)?.name||"Biri");return(n.length>2?n.length+" kişi":n.join(", "))+" yazıyor…"}
+let tyTm=null;function tyTick(){clearTimeout(tyTm);if(Object.values(CH.ty).some(o=>Object.keys(o).length))tyTm=setTimeout(()=>{chDraw();tyTick()},1500)}
+let tySent=0,tyKey=null,tyIdle=null;
+function tyPing(){const t=CH.threads.find(x=>x.key===CH.cur);if(!t)return;if(!$("chTxt").value.trim()){tyEnd();return}
+  const now=Date.now();if(tyKey!==t.key){tyEnd();tyKey=t.key;tySent=0}
+  if(now-tySent>2500){tySent=now;rcPut(t,{ty:true,n:now})}
+  clearTimeout(tyIdle);tyIdle=setTimeout(tyEnd,4000)}
+function tyEnd(){clearTimeout(tyIdle);if(!tyKey)return;const t=CH.threads.find(x=>x.key===tyKey);tyKey=null;tySent=0;if(t)rcPut(t,{ty:false,n:Date.now()})}
+const TICK1='<svg class="tk" viewBox="0 0 17 11" aria-hidden="true"><path d="M4 6l3 3 7-7"/></svg>';
+const TICK2='<svg class="tk" viewBox="0 0 17 11" aria-hidden="true"><path d="M1 6l3 3 7-7"/><path d="M8 8.5l1 .5 7-7"/></svg>';
 async function chBuild(){
   if(!CHAT||!S.db||!S.me||!meP())return;
   const ids=myGroupIds();
@@ -1593,7 +1631,8 @@ async function chBuild(){
     }}
   CH.threads=out;pushSync();
   const keep=new Set(out.map(t=>t.key));
-  for(const k in CH.subs)if(!keep.has(k)){CH.subs[k]();delete CH.subs[k]}
+  for(const k in CH.subs)if(!keep.has(k)){CH.subs[k]();delete CH.subs[k];CH.rsubs[k]?.();delete CH.rsubs[k]}
+  for(const t of out)if(!CH.rsubs[t.key])try{CH.rsubs[t.key]=S.db.collection(rcPath(t)).onSnapshot(s=>rcSnap(t,s),()=>{})}catch(e){}
   for(const t of out)if(!CH.subs[t.key]){
     let first=true;
     try{CH.subs[t.key]=S.db.collection(t.path).orderBy("at").limitToLast(200).onSnapshot(s=>{
@@ -1601,7 +1640,7 @@ async function chBuild(){
       const r=chRead()[t.key]||0;
       if(!first)for(const m of ms)if(m.at>r&&!isMine(t,m)&&!CH.notified[t.key+m.at])sysNotify(t,m);
       for(const m of ms)CH.notified[t.key+m.at]=1;
-      first=false;CH.msgs[t.key]=ms;if(CH.cur===t.key&&!$("chat").hidden)chSetRead(t.key);chDraw();chBadge()},()=>{CH.msgs[t.key]=CH.msgs[t.key]||[];chDraw()})}catch(e){CH.msgs[t.key]=[]}
+      first=false;CH.msgs[t.key]=ms;if(CH.cur===t.key&&!$("chat").hidden)chSetRead(t.key);rcDeliver(t);rcSeen(t);chDraw();chBadge()},()=>{CH.msgs[t.key]=CH.msgs[t.key]||[];chDraw()})}catch(e){CH.msgs[t.key]=[]}
   }
   chDraw();chBadge();
 }
@@ -1627,31 +1666,50 @@ function chDraw(){
     for(const g of groups){const ts=CH.threads.filter(x=>x.gid===g);list.append(el("div",{className:"chsec",textContent:ts[0].title}));
       for(const x of ts){const ms=CH.msgs[x.key]||[],last=ms[ms.length-1],u=chUnread(x);
         const prev=last?(isMine(x,last)?"Sen: ":x.kind==="g"?(last.name||"")+": ":"")+last.text:x.kind==="g"?"Gruba ilk mesajı sen yaz 👋":x.kind==="give"?"Ona gizlice soru sor 🤫":"Henüz yazmadı";
-        const r=el("button",{className:"chrow"+(u?" unread":"")},(()=>{const c=el("span",{className:"ci "+x.kind});if(x.svg){c.innerHTML=x.svg;c.style.background=x.elf.col[0]+"33"}else c.textContent=x.icon;return c})(),el("span",{className:"cm"},el("b",{textContent:x.name}),el("span",{textContent:prev})),el("span",{className:"cr"},el("span",{textContent:last?lastTime(last.at):""}),u?el("i",{className:"cdot"}):el("i")));
+        const tl=tyLabel(x);
+        const r=el("button",{className:"chrow"+(u?" unread":"")},(()=>{const c=el("span",{className:"ci "+x.kind});if(x.svg){c.innerHTML=x.svg;c.style.background=x.elf.col[0]+"33"}else c.textContent=x.icon;return c})(),el("span",{className:"cm"},el("b",{textContent:x.name}),el("span",{textContent:tl||prev,className:tl?"ty":""})),el("span",{className:"cr"},el("span",{textContent:last?lastTime(last.at):""}),u?el("i",{className:"cdot"}):el("i")));
         r.onclick=()=>chOpen(x.key);list.append(r)}}
     return}
   list.hidden=true;box.hidden=false;form.hidden=false;
-  $("chTitle").textContent=t.name;$("chSub").textContent=t.kind==="g"?`${S.players.filter(p=>p.groups.includes(t.gid)).length} kişi`:t.sub;$("chAv").hidden=false;if(t.svg){$("chAv").innerHTML=t.svg}else $("chAv").textContent=t.icon;
+  $("chTitle").textContent=t.name;const tl=tyLabel(t);$("chSub").textContent=tl||(t.kind==="g"?`${S.players.filter(p=>p.groups.includes(t.gid)).length} kişi`:t.sub);$("chSub").className=tl?"ty":"";$("chAv").hidden=false;if(t.svg){$("chAv").innerHTML=t.svg}else $("chAv").textContent=t.icon;
   const stick=box.scrollHeight-box.scrollTop-box.clientHeight<80||box.dataset.k!==t.key;box.dataset.k=t.key;
   box.replaceChildren(el("div",{className:"chnote",textContent:t.kind==="g"?`${t.title} grubundaki herkes bu sohbeti görür.`:t.kind==="give"?`🤫 ${t.other} seni yalnızca “${t.elf.name}” adlı gizli elf olarak görür. Adın hiç görünmez; beden, renk, istekler gibi şeyleri rahatça sorabilirsin.`:`🧝 ${t.elf?.name} bir gizli elf: ${t.title} grubunda sana hediye alacak. Kim olduğunu bilmiyorsun; sorularına cevap verebilir, sen de ona yazabilirsin.`}));
   let day="";for(const m of CH.msgs[t.key]||[]){const d=dayOf(m.at);if(d!==day){day=d;box.append(el("div",{className:"chday",textContent:d}))}
     const mine=isMine(t,m),b=el("div",{className:"bub "+(mine?"me":"them")});
     if(!mine&&t.kind==="g")b.append(el("span",{className:"who",textContent:m.name||"Biri"}));
-    b.append(document.createTextNode(m.text),el("small",{textContent:hm(m.at)}));box.append(b)}
+    const sm=el("small",{textContent:hm(m.at)});
+    if(mine){const k=tickOf(t,m),w=document.createElement("span");w.innerHTML=k===1?TICK1:TICK2;const sv=w.firstChild;if(k===3)sv.classList.add("seen");sv.setAttribute("aria-hidden","false");sv.setAttribute("role","img");sv.setAttribute("aria-label",k===3?"Görüldü":k===2?"Ulaştı":"Gönderildi");sm.append(sv)}
+    b.append(document.createTextNode(m.text),sm);box.append(b)}
+  if(typers(t).length){const b=el("div",{className:"bub them typing",title:tyLabel(t)},el("i"),el("i"),el("i"));box.append(b)}
   if(stick)box.scrollTop=box.scrollHeight;
 }
-function chOpen(k){$("chat").hidden=false;document.body.style.overflow="hidden";CH.cur=k||null;if(k)chSetRead(k);chDraw();chBadge();if(k)$("chTxt").focus({preventScroll:true})}
-function chClose(){$("chat").hidden=true;document.body.style.overflow="";CH.cur=null;chBadge()}
+// sohbet açıkken arkadaki sayfa kilitli: kaymaz, odaklanılamaz; sohbet ekranı klavyenin üstündeki görünür alana sığar
+let chY=0;
+function chLock(on){const b=document.body,h=document.documentElement,c=$("chat");
+  if(on){if(b.dataset.chlock)return;b.dataset.chlock="1";chY=scrollY;Object.assign(b.style,{position:"fixed",top:-chY+"px",left:"0",right:"0",width:"100%",overflow:"hidden"});h.style.overflow="hidden";
+    for(const n of b.children)if(n!==c&&n.id!=="dlg"&&n.tagName!=="SCRIPT"&&!n.inert){n.inert=true;n.dataset.chinert="1"}chFit();return}
+  if(!b.dataset.chlock)return;delete b.dataset.chlock;Object.assign(b.style,{position:"",top:"",left:"",right:"",width:"",overflow:""});h.style.overflow="";scrollTo(0,chY);
+  for(const n of b.querySelectorAll("[data-chinert]")){n.inert=false;delete n.dataset.chinert}c.style.top=c.style.height=c.style.bottom=""}
+function chFit(){const c=$("chat"),v=window.visualViewport;if(c.hidden||!v)return;const box=$("chMsgs"),near=box.scrollHeight-box.scrollTop-box.clientHeight<90;
+  c.style.top=Math.max(0,v.offsetTop)+"px";c.style.height=v.height+"px";c.style.bottom="auto";if(near)box.scrollTop=box.scrollHeight}
+if(window.visualViewport){visualViewport.addEventListener("resize",chFit);visualViewport.addEventListener("scroll",chFit)}
+function chOpen(k){$("chat").hidden=false;chLock(true);CH.cur=k||null;if(k)chSetRead(k);chDraw();chBadge();const t=CH.threads.find(x=>x.key===k);if(t)rcSeen(t);if(k&&!matchMedia("(pointer:coarse)").matches)$("chTxt").focus({preventScroll:true})}
+function chClose(){tyEnd();$("chTxt").blur();$("chat").hidden=true;chLock(false);CH.cur=null;chBadge()}
 if(CHAT){
-  $("chBack").onclick=()=>{if(CH.cur){CH.cur=null;chDraw()}else chClose()};
+  $("chBack").onclick=()=>{if(CH.cur){tyEnd();$("chTxt").blur();CH.cur=null;chDraw()}else chClose()};
+  // arka plan kaymasın: yalnızca mesaj listesi ve yazma kutusu kaydırılabilir
+  $("chat").addEventListener("touchmove",e=>{if(!e.target.closest(".chmsgs,.chlist,textarea"))e.preventDefault()},{passive:false});
+  document.addEventListener("visibilitychange",()=>{if(document.visibilityState!=="visible"){tyEnd();return}const t=CH.threads.find(x=>x.key===CH.cur);if(t)rcSeen(t)});
   addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("chat").hidden){if(CH.cur){CH.cur=null;chDraw()}else chClose()}});
   $("chNotif").onclick=()=>enablePush(true);
-  const ta=$("chTxt");ta.addEventListener("input",()=>{ta.style.height="auto";ta.style.height=Math.min(120,ta.scrollHeight)+"px"});
+  const ta=$("chTxt");ta.addEventListener("input",()=>{ta.style.height="auto";ta.style.height=Math.min(120,ta.scrollHeight)+"px";tyPing()});
+  ta.addEventListener("blur",()=>setTimeout(()=>{if(document.activeElement!==ta)tyEnd()},300));
   // klavyedeki Gönder / Enter tuşu mesajı gönderir (alt satır için Shift+Enter)
   ta.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();$("chForm").requestSubmit()}});
   $("chSend").addEventListener("pointerdown",e=>e.preventDefault());
   $("chForm").onsubmit=async e=>{e.preventDefault();const t=CH.threads.find(x=>x.key===CH.cur);const txt=ta.value.trim().slice(0,800);if(!t||!txt)return;
     $("chSend").disabled=true;const m=t.kind==="g"?{uid:S.me,name:myName()||"Biri",text:txt,at:Date.now()}:{from:t.me,text:txt,at:Date.now()};
+    tyEnd();
     try{await S.db.collection(t.path).add(m);ta.value="";ta.style.height="";chSetRead(t.key)}
     catch(err){const perm=/permission|insufficient/i.test(String(err?.code||err?.message||""));
       ask("Gönderilemedi",perm?"Sohbetler henüz açılmadı: site sahibinin Firebase güvenlik kurallarını güncellemesi gerekiyor. Mesajın kutuda duruyor.":"Bağlantını kontrol edip tekrar dene. Mesajın kutuda duruyor.",null)}
