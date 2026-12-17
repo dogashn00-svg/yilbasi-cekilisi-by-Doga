@@ -389,7 +389,7 @@ const DOGA={"idle": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAAB4CAMAA
    d.classList.add("build");sm.classList.remove("melt");sm.classList.add("build");sm.setAttribute("aria-label","Kardan adam yeniden yapılıyor");
    tm=setTimeout(()=>{sm.classList.remove("build");sm.setAttribute("aria-label","Kardan adam: dokunursan yıkılır");d.classList.remove("build");d.classList.add("joy");say("Tamamdır! ⛄",1800);mode="joy";
      tm=setTimeout(()=>{d.classList.remove("joy");wander()},1900)},10000)}
- document.addEventListener("kardan-yikildi",()=>{clearTimeout(tm);mode="sad";stopHere();d.classList.remove("joy");d.classList.add("sad");say("Olamaz! 😢",2000);
+ document.addEventListener("kardan-yikildi",()=>{clearTimeout(tm);mode="sad";stopHere();d.classList.remove("joy");d.classList.add("sad");
    tm=setTimeout(()=>{d.classList.remove("sad");mode="go";const side=curX()<0?-1:1;const ms=setX(side*64);tm=setTimeout(()=>build(side),ms+120)},2200)});
  d.onclick=()=>{if(mode==="wander"){clearTimeout(tm);stopHere()}d.classList.add("wave","named");clearTimeout(wt);
    wt=setTimeout(()=>{d.classList.remove("wave","named");if(mode==="wander")tm=setTimeout(wander,700)},2800)};
