@@ -155,6 +155,13 @@ body.final .snowman .xmas{display:inline}
 .guidebtn svg{width:28px;height:auto}
 .guidebtn:hover{background:#fff}
 body.closed .guidebtn{display:none}
+.intro .ic:has(.dic){height:118px}
+.intro .dic{width:110px;height:160px;margin-top:-40px;background-repeat:no-repeat;background-size:6270px 160px;background-position:-880px 0;image-rendering:pixelated;animation:dicw .66s steps(1) infinite}
+@keyframes dicw{0%{background-position:-880px 0}33%{background-position:-990px 0}66%{background-position:-1100px 0}}
+.intro .dlist{list-style:none;margin:0;padding:0;display:grid;gap:6px;text-align:left}
+.intro .dlist li{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:12px;background:light-dark(#f6efe3,#1d3226);font-size:15px;line-height:1.35;color:var(--soft)}
+.intro .dlist li b{color:var(--ink)}
+.intro .dlist .e{flex:none;width:22px;text-align:center}
 @media(prefers-reduced-motion:reduce){.snow{display:none}.lid{transition:none}.gift.wait svg,.gift.shake svg,.pcard.rise{animation:none}}
 .inv{display:flex;gap:8px}
 .inv input{flex:1;width:auto;font-size:14px;padding:8px 10px}
@@ -360,7 +367,8 @@ const GIFT=pxs("gift");
   ["i_link","Arkadaşlarını davet et","Davet linkini WhatsApp'tan gönder ya da kodu söyle. Herkes linke girip sadece adını yazarak katılır."],
   ["i_note","Hediye anketini doldur","İlgi alanların, sevdiğin renkler, mesleğin, istediğin hediyeler ve bütçen sorulur. İstemediğin soruyu atlayabilirsin."],
   ["i_dice","Çekilişi başlat","Herkes anketi doldurunca organizatör çekilişi başlatır. Ortak bütçe, herkesin yazdığı bütçenin ortalamasıdır."],
-  ["gift","Paketini aç","Hediye paketine dokun, sana çıkan kişiyi gör. Kimin kime çıktığını yalnızca sen bilirsin; ona uygun hediye fikirleri de kartın altında."]];
+  ["gift","Paketini aç","Hediye paketine dokun, sana çıkan kişiyi gör. Kimin kime çıktığını yalnızca sen bilirsin; ona uygun hediye fikirleri de kartın altında."],
+  ["doga","Doğa ile tanış!",[["👋","Dokun","el sallar, adını gösterir"],["💗","İki kez dokun","kafasında kalp çıkar"],["🪂","Tutup yukarı çek, bırak","kara düşer, başı döner, kalkar"],["⛄","Kardan adama dokun","yıkılır; Doğa üzülür ve 10 saniyede yeniden yapar"],["✨","Bekle","arada bir ifade yapar"]]]];
  let i=0;
  const close=()=>{try{localStorage.setItem("tanitim","goruldu")}catch(_){}box.classList.add("out");$("guidebtn").focus({preventScroll:true})};
  const draw=()=>{const [ic,t,d]=ST[i],last=i===ST.length-1;
@@ -369,7 +377,9 @@ const GIFT=pxs("gift");
   const back=el("button",{className:"ghost",textContent:"Geri",disabled:i===0});back.onclick=()=>{i--;draw()};
   const next=el("button",{textContent:last?"Başlayalım!":"İleri"});next.onclick=()=>{if(last)close();else{i++;draw()}};
   const skip=el("button",{className:"skip",textContent:"Atla"});skip.onclick=close;
-  c.append(el("div",{className:"kick",textContent:`NASIL KULLANILIR · ${i+1} / ${ST.length}`}),(()=>{const d=el("div",{className:"ic"});d.innerHTML=pxs(ic);return d})(),el("h2",{textContent:t}),el("p",{textContent:d}),dots,el("div",{className:"nav"},back,next));
+  const icon=(()=>{const n=el("div",{className:"ic"});if(ic==="doga"){const f=el("span",{className:"dic"});const set=()=>{try{f.style.backgroundImage=`url(${DOGA_SPR})`}catch(_){setTimeout(set,60)}};set();n.append(f)}else n.innerHTML=pxs(ic);return n})();
+  const body=Array.isArray(d)?(()=>{const u=el("ul",{className:"dlist"});for(const [e,a,b] of d){const li=el("li");li.append(el("span",{className:"e",textContent:e}),el("span",{},el("b",{textContent:a+": "}),b));u.append(li)}return u})():el("p",{textContent:d});
+  c.append(el("div",{className:"kick",textContent:ic==="doga"?"BONUS · DOĞA":`NASIL KULLANILIR · ${i+1} / ${ST.length-1}`}),icon,el("h2",{textContent:t}),body,dots,el("div",{className:"nav"},back,next));
   if(!last)c.append(skip);
   box.append(c)};
  let x0=null;box.addEventListener("touchstart",e=>{x0=e.touches[0].clientX},{passive:true});
