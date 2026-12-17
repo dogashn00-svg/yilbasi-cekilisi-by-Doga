@@ -151,6 +151,10 @@ body.final .doga .shat{display:block}
 .snowman .xmas{display:none}
 body.final .snowman .xmas{display:inline}
 .snowman.melt .xmas,.snowman.build .xmas{display:none!important}
+.guidebtn{position:fixed;left:10px;top:10px;z-index:20;width:42px;height:42px;min-height:0;padding:0;border-radius:12px;background:#fff8ec;box-shadow:0 3px 0 #0003;display:grid;place-items:center}
+.guidebtn svg{width:28px;height:auto}
+.guidebtn:hover{background:#fff}
+body.closed .guidebtn{display:none}
 @media(prefers-reduced-motion:reduce){.snow{display:none}.lid{transition:none}.gift.wait svg,.gift.shake svg,.pcard.rise{animation:none}}
 .inv{display:flex;gap:8px}
 .inv input{flex:1;width:auto;font-size:14px;padding:8px 10px}
@@ -302,7 +306,7 @@ svg.px .sp{animation:blink 1.6s steps(1) infinite .8s}
 </head>
 <body>
 <div class="snow" id="snow"></div>
-<div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="Nasıl kullanılır"></div>
+<button class="guidebtn" id="guidebtn" aria-label="Kullanım kılavuzu" title="Kullanım kılavuzu"></button><div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="Nasıl kullanılır"></div>
 <div class="welcome" id="welcome" role="status"><div><div class="em" id="wem"></div><div class="big">Hoş geldin!</div><p>Yılbaşı Çekilişi by Doğa</p></div></div>
 
 <header>
@@ -358,7 +362,7 @@ const GIFT=pxs("gift");
   ["i_dice","Çekilişi başlat","Herkes anketi doldurunca organizatör çekilişi başlatır. Ortak bütçe, herkesin yazdığı bütçenin ortalamasıdır."],
   ["gift","Paketini aç","Hediye paketine dokun, sana çıkan kişiyi gör. Kimin kime çıktığını yalnızca sen bilirsin; ona uygun hediye fikirleri de kartın altında."]];
  let i=0;
- const close=()=>{try{localStorage.setItem("tanitim","goruldu")}catch(_){}box.classList.add("out");setTimeout(()=>box.remove(),450)};
+ const close=()=>{try{localStorage.setItem("tanitim","goruldu")}catch(_){}box.classList.add("out");$("guidebtn").focus({preventScroll:true})};
  const draw=()=>{const [ic,t,d]=ST[i],last=i===ST.length-1;
   box.innerHTML="";const c=el("div",{className:"box"});
   const dots=el("div",{className:"dots"});ST.forEach((_,k)=>dots.append(el("i",{className:k===i?"on":""})));
@@ -370,9 +374,15 @@ const GIFT=pxs("gift");
   box.append(c)};
  let x0=null;box.addEventListener("touchstart",e=>{x0=e.touches[0].clientX},{passive:true});
  box.addEventListener("touchend",e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)<50)return;if(dx<0&&i<ST.length-1){i++;draw()}else if(dx>0&&i>0){i--;draw()}});
- addEventListener("keydown",e=>{if(!box.isConnected||$("welcome"))return;if(e.key==="Escape")close();else if(e.key==="ArrowRight"&&i<ST.length-1){i++;draw()}else if(e.key==="ArrowLeft"&&i>0){i--;draw()}});
+ addEventListener("keydown",e=>{if(box.classList.contains("out")||$("welcome"))return;if(e.key==="Escape")close();else if(e.key==="ArrowRight"&&i<ST.length-1){i++;draw()}else if(e.key==="ArrowLeft"&&i>0){i--;draw()}});
  let seen=false;try{seen=localStorage.getItem("tanitim")==="goruldu"}catch(_){}
- if(seen)box.remove();else draw()}
+ if(seen)box.classList.add("out");else draw();
+ // sol üstteki kılavuz simgesi: tanıtımı yeniden açar
+ {const g=$("guidebtn");const P={B:"#1d2b53",W:"#ffffff",Y:"#f5c443",R:"#e0314f"};
+  const rows=["..BBBB..BBBB..",".BWWWWBBWWWWB.",".BWYYWBBWWWWB.",".BWWWWBBWYYWB.",".BWYYWBBWWWWB.",".BWWWWBBWYYWB.",".BWWWWBBWWWWB.",".BBBBBBBBBBBB.","......RR......"];
+  let r="";rows.forEach((row,y)=>{for(let x=0;x<row.length;x++)if(P[row[x]])r+=`<rect x="${x}" y="${y}" width="1" height="1" fill="${P[row[x]]}"/>`});
+  g.innerHTML=`<svg viewBox="0 0 14 9" shape-rendering="crispEdges" aria-hidden="true">${r}</svg>`;
+  g.onclick=()=>{i=0;draw();box.classList.remove("out")}}}
 // kardan adam: dokununca yıkılır, sayfa yenilenince yeniden kurulur
 {const sm=$("snowman");
   {const L=SPR.snowman.layers,i=L.findIndex(l=>l[0]==="sm");if(i>=0){const rows=L[i][1],cut=(a,b)=>rows.map((r,y)=>y>=a&&y<=b?r:".".repeat(r.length));L.splice(i,1,["sm b1",cut(20,99)],["sm b2",cut(11,19)],["sm b3",cut(0,10)])}}
