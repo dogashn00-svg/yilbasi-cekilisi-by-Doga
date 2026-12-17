@@ -174,6 +174,23 @@ body.closed .drawsbtn{display:none}
 .bellbtn{position:absolute;right:10px;top:10px;z-index:20;width:42px;height:42px;min-height:0;padding:0;border-radius:12px;background:#fff8ec;box-shadow:0 3px 0 #0003;display:grid;place-items:center}
 .bellbtn svg{width:26px;height:auto}.bellbtn:hover{background:#fff}
 body.closed .bellbtn{display:none}
+/* sağ üst: İpucu (gizli kodla açılan sayfalar) */
+.kodbtn{position:absolute;right:10px;top:74px;z-index:20;width:42px;height:42px;min-height:0;padding:0;border-radius:12px;background:#fff8ec;box-shadow:0 3px 0 #0003;display:grid;place-items:center}
+.kodbtn svg{width:26px;height:auto}.kodbtn:hover{background:#fff}
+.kodbtn::after{content:"İpucu";position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:3px;font:800 10px/1 Nunito,system-ui,sans-serif;color:#fff;text-shadow:0 1px 0 #0006;white-space:nowrap}
+body.closed .kodbtn{display:none}
+.kodin{width:100%;margin-top:14px;font:800 22px/1.2 "Courier New",ui-monospace,monospace;letter-spacing:.12em;text-align:center;text-transform:none;padding:12px;border-radius:14px;border:3px dashed #1d2b53;background:#fff8ec;color:#1d2b53}
+.kodmsg{min-height:20px;margin:8px 0 0;text-align:center;font-weight:800;color:#b3122e}
+.kodin.bad{animation:kshake .4s}
+@keyframes kshake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.kodp{position:fixed;inset:0;z-index:42;background:#0009;display:flex;justify-content:center}
+.kodp[hidden]{display:none}
+.kodw{width:min(560px,100%);height:100%;background:var(--card);display:flex;flex-direction:column}
+.kodw .chtop{flex:none}
+.kodbody{flex:1;overflow:auto;overscroll-behavior:contain;padding:22px 18px 40px;display:flex;flex-direction:column;gap:14px;background:light-dark(#fbf5ea,#122019)}
+.kodbody .ke{font-size:64px;text-align:center;line-height:1}
+.kodbody .kt{font:800 26px/1.15 "Baloo 2",system-ui,sans-serif;text-align:center;color:var(--ink);margin:0}
+.kodbody .kb{white-space:pre-wrap;font-size:17px;line-height:1.5;color:var(--ink);background:light-dark(#fff,#1d3226);border:3px solid #1d2b53;box-shadow:4px 4px 0 #1d2b5333;padding:16px 18px;margin:0}
 .bcnt{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#e0314f;color:#fff;font:800 12px/20px Nunito,system-ui,sans-serif;box-shadow:0 0 0 2px #fff}
 .rdot{position:absolute;top:-3px;right:-3px;width:11px;height:11px;border-radius:50%;background:#e0314f;box-shadow:0 0 0 2px #fff}
 .gbar .gmy{position:relative}
@@ -489,7 +506,7 @@ svg.px .sp{animation:blink 1.6s steps(1) infinite .8s}
 </head>
 <body>
 <div class="snow" id="snow"></div>
-<span id="chatico" hidden></span><span id="appico" hidden><svg viewBox="0 0 8 12" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="0" width="8" height="12" fill="#1d2b53"/><rect x="1" y="1" width="6" height="9" fill="#b3122e"/><rect x="2" y="3" width="4" height="4" fill="#f5c443"/><rect x="3" y="10" width="2" height="1" fill="#fff"/></svg></span><button class="bellbtn" id="bellbtn" aria-label="Bildirimler" title="Bildirimler"></button><nav class="rail" aria-label="Kısayollar"><div class="ri"><button class="guidebtn" id="guidebtn" aria-label="Kullanım kılavuzu" title="Kullanım kılavuzu"></button><span aria-hidden="true">Kılavuz</span></div><div class="ri"><button class="drawsbtn" id="drawsbtn" aria-label="Çekilişlerim" title="Çekilişlerim"></button><span aria-hidden="true">Çekilişler</span></div><div class="ri"><button class="drawsbtn" id="grpbtn" aria-label="Gruplarım" title="Gruplarım"></button><span aria-hidden="true">Gruplar</span></div><div class="ri" id="chatri"><button class="drawsbtn" id="chatbtn" aria-label="Sohbetler" title="Sohbetler"></button><span aria-hidden="true">Sohbet</span></div></nav><div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="Nasıl kullanılır"></div>
+<span id="chatico" hidden></span><span id="appico" hidden><svg viewBox="0 0 8 12" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="0" width="8" height="12" fill="#1d2b53"/><rect x="1" y="1" width="6" height="9" fill="#b3122e"/><rect x="2" y="3" width="4" height="4" fill="#f5c443"/><rect x="3" y="10" width="2" height="1" fill="#fff"/></svg></span><button class="bellbtn" id="bellbtn" aria-label="Bildirimler" title="Bildirimler"></button><button class="kodbtn" id="kodbtn" aria-label="İpucu: gizli kodu yaz" title="İpucu"></button><nav class="rail" aria-label="Kısayollar"><div class="ri"><button class="guidebtn" id="guidebtn" aria-label="Kullanım kılavuzu" title="Kullanım kılavuzu"></button><span aria-hidden="true">Kılavuz</span></div><div class="ri"><button class="drawsbtn" id="drawsbtn" aria-label="Çekilişlerim" title="Çekilişlerim"></button><span aria-hidden="true">Çekilişler</span></div><div class="ri"><button class="drawsbtn" id="grpbtn" aria-label="Gruplarım" title="Gruplarım"></button><span aria-hidden="true">Gruplar</span></div><div class="ri" id="chatri"><button class="drawsbtn" id="chatbtn" aria-label="Sohbetler" title="Sohbetler"></button><span aria-hidden="true">Sohbet</span></div></nav><div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="Nasıl kullanılır"></div>
 <div class="welcome" id="welcome" role="status"><div><div class="em" id="wem"></div><div class="big">Hoş geldin!</div><p>Yılbaşı Çekilişi by Doğa</p></div></div>
 
 <header>
@@ -517,6 +534,8 @@ svg.px .sp{animation:blink 1.6s steps(1) infinite .8s}
 <div class="chlist" id="chList"></div><div class="chmsgs" id="chMsgs" hidden></div>
 <form class="chform" id="chForm" hidden><textarea id="chTxt" rows="1" maxlength="800" placeholder="Mesaj yaz…" aria-label="Mesaj" enterkeyhint="send"></textarea><button id="chSend" aria-label="Gönder">➤</button></form>
 </div></div>
+<div class="dialog" id="kdlg" role="dialog" aria-modal="true" aria-labelledby="kdT"><div class="card gcard"><h2 id="kdT">🔑 İpucu</h2><p class="muted" style="margin:4px 0 0">Sana verilen gizli kodu yaz; sadece sana özel sayfa açılır 🤫</p><form id="kodForm" autocomplete="off"><input class="kodin" id="kodIn" maxlength="40" placeholder="KOD" aria-label="Gizli kod" autocapitalize="characters" spellcheck="false" enterkeyhint="go"><p class="kodmsg" id="kodMsg" aria-live="polite"></p><div class="row"><button type="button" class="ghost" id="kdNo">Kapat</button><button id="kdYes">Aç</button></div></form></div></div>
+<div class="kodp" id="kodp" role="dialog" aria-modal="true" aria-labelledby="kodT" hidden><div class="kodw"><div class="chtop"><button class="chb" id="kodBack" aria-label="Geri">←</button><div class="chtt"><b id="kodT">İpucu</b><small id="kodSub">Gizli sayfa</small></div></div><div class="kodbody" id="kodBody"></div></div></div>
 <div class="dialog" id="ndlg" role="dialog" aria-modal="true" aria-labelledby="ndT"><div class="card gcard"><h2 id="ndT">🔔 Bildirimler</h2><p class="muted" style="margin:4px 0 0">Gruplarındaki değişiklikler. Bir bildirime dokununca o grup açılır.</p><div id="pushbox"></div><div id="nl"></div><div class="row"><button class="ghost" id="ndClr">Temizle</button><button id="ndNo">Kapat</button></div></div></div>
 <div class="dialog" id="gdlg" role="dialog" aria-modal="true" aria-labelledby="gdT"><div class="card gcard"><h2 id="gdT">Gruplarım</h2><p class="muted" style="margin:4px 0 0">Katıldığın tüm gruplar, anket durumu ve çekilişte sana kimin çıktığı.</p><div id="glist"></div><div class="row"><button class="ghost" id="gdNo">Kapat</button><button id="gdNew">➕ Yeni grup kur</button></div><p class="hint" style="margin:8px 0 0;text-align:center">Seçenekler için gruba dokun.</p><div></div></div></div>
 <div class="dialog" id="dlg" style="z-index:45"><div class="card"><h2 id="dlgT"></h2><p class="muted" id="dlgP"></p><div class="row"><button class="ghost" id="dlgNo">Vazgeç</button><button class="red" id="dlgYes">Evet</button></div></div></div>
@@ -558,6 +577,7 @@ const GIFT=pxs("gift");
   ["#drawsbtn","Çekilişlerim","Sol üstteki hediye paketi simgesinde, hangi grupta kime hediye alacağın listelenir. Çekiliş ekranından ana sayfaya dönünce kendiliğinden eklenir; silmek için satırı sağa kaydır."],
   ["i_people","Gruplarım","İstediğin kadar grup kurup katılabilirsin. Soldaki “Gruplar” simgesinde bir gruba dokun: grubu aç, gruptan çık ya da (organizatörsen) grubu sil. Biri çekilişten sonra çıkarsa kalanlar arasında çekiliş yenilenir."],
   ...(CHAT?[["#chatico","Sohbetler","Soldaki “Sohbet” simgesinde her grubun sohbeti var. Çekilişten sonra hediye alacağın kişiye tuhaf isimli gizli bir elf olarak adın görünmeden yazabilirsin; sana hediye alan kişi de elf kılığında sana yazabilir. Mesajının altında ✓ gönderildi, ✓✓ karşıya ulaştı, mavi ✓✓ okundu demek; karşındaki yazarken “yazıyor…” görürsün."]]:[]),
+  ["#kodbtn","İpucu","Sağ üstteki 🔑 “İpucu”ya dokun ve sana verilen gizli kodu yaz. Her kod, sadece o kodu bilenlerin görebildiği ayrı bir sayfa açar."],
   ...(CHAT?[["#appico","Ana ekrana ekle","Üstteki “📲 Ana ekrana ekle” ile siteyi telefonuna uygulama gibi ekle; tek dokunuşla açılır."+(PUSH?" Sonra Sohbetler'deki 🔔'ye dokunursan yeni mesajlar ve çekiliş haberleri uygulama kapalıyken bile bildirim olarak gelir.":"")]]:[]),
   ["#bellbtn","Bildirimler","Sağ üstteki zil simgesinde gruplarındaki değişiklikler görünür: katılan, ayrılan, anketi dolduran, çekiliş. Yeni bildirim varsa kırmızı nokta çıkar."],
   ["#fbbtn","Görüşünü yaz","Sağ kenardaki mesaj simgesine dokun; önerini, deneyimini ya da bir sorunu bize yaz."]];
@@ -929,6 +949,33 @@ addEventListener("keydown",e=>{if(e.key==="Escape"&&$("ndlg").classList.contains
 {const P={K:"#1d2b53",Y:"#f5c443",y:"#c99a1e"};const rows=["....KK....","...KYYK...","..KYYYYK..","..KYYYYK..","..KYYYYK..",".KYYYYYYK.","KYYYYYYYYK","KKKKKKKKKK","....KK...."];
   let r="";rows.forEach((row,y)=>{for(let x=0;x<row.length;x++)if(P[row[x]])r+=`<rect x="${x}" y="${y}" width="1" height="1" fill="${P[row[x]]}"/>`});
   $("bellbtn").innerHTML=`<svg viewBox="0 0 10 9" shape-rendering="crispEdges" aria-hidden="true">${r}</svg>`;$("bellbtn").onclick=openNotes}
+// ---------- İpucu: gizli kodla açılan sayfalar ----------
+// Sayfaların içeriği şifreli durur; yalnızca doğru kodla çözülür (kod = şifre). Yeni kod: kaynak/ipucu_ekle.mjs
+const KODLAR=/*KODLAR*/{}/*KODLAR_SON*/;
+{const P={K:"#1d2b53",Y:"#f5c443",y:"#c99a1e"};const rows=["..KKKK......",".KYYYYK.....","KYyKKyYK....","KYK..KYKKKKK","KYyKKyYYYYYK",".KYYYYKKyKyK","..KKKK..K.K."];
+  let r="";rows.forEach((row,y)=>{for(let x=0;x<row.length;x++)if(P[row[x]])r+=`<rect x="${x}" y="${y}" width="1" height="1" fill="${P[row[x]]}"/>`});
+  $("kodbtn").innerHTML=`<svg viewBox="0 0 12 7" shape-rendering="crispEdges" aria-hidden="true">${r}</svg>`}
+const kodNorm=c=>String(c||"").trim().toLocaleLowerCase("tr").replace(/\s+/g,"");
+const hexOf=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");
+async function kodAc(code){const n=kodNorm(code);if(!n)return null;const enc=new TextEncoder();
+  const id=hexOf(await crypto.subtle.digest("SHA-256",enc.encode("ipucu:"+n))).slice(0,16),e=KODLAR[id];if(!e)return null;
+  try{const base=await crypto.subtle.importKey("raw",enc.encode(n),"PBKDF2",false,["deriveKey"]);
+    const key=await crypto.subtle.deriveKey({name:"PBKDF2",salt:unb64(e.s),iterations:150000,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["decrypt"]);
+    return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:unb64(e.i)},key,unb64(e.c))))}catch(_){return null}}
+function kodGoster(d){const b=$("kodBody");b.replaceChildren();$("kodT").textContent=String(d.t||"İpucu");$("kodSub").textContent=String(d.alt||"Sana özel gizli sayfa 🤫");
+  if(d.e)b.append(el("div",{className:"ke",textContent:String(d.e)}));if(d.t)b.append(el("h2",{className:"kt",textContent:String(d.t)}));
+  for(const x of [].concat(d.b||[]))b.append(el("p",{className:"kb",textContent:String(x)}));
+  $("kodp").hidden=false;document.body.style.overflow="hidden";$("kodBack").focus()}
+function kodKapat(){$("kodp").hidden=true;document.body.style.overflow=""}
+$("kodbtn").onclick=()=>{$("kodIn").value="";$("kodMsg").textContent="";$("kdlg").classList.add("on");setTimeout(()=>$("kodIn").focus(),50)};
+$("kdNo").onclick=()=>$("kdlg").classList.remove("on");
+$("kdlg").addEventListener("click",e=>{if(e.target===$("kdlg"))$("kdlg").classList.remove("on")});
+$("kodBack").onclick=kodKapat;
+addEventListener("keydown",e=>{if(e.key!=="Escape")return;if(!$("kodp").hidden)kodKapat();else if($("kdlg").classList.contains("on"))$("kdlg").classList.remove("on")});
+$("kodForm").onsubmit=async e=>{e.preventDefault();const inp=$("kodIn"),msg=$("kodMsg");if(!kodNorm(inp.value)){msg.textContent="Önce kodu yaz.";return}
+  $("kdYes").disabled=true;msg.textContent="Bakılıyor…";const d=await kodAc(inp.value);$("kdYes").disabled=false;
+  if(!d){msg.textContent="Bu kod bir şey açmıyor 🤔";inp.classList.remove("bad");void inp.offsetWidth;inp.classList.add("bad");inp.select();return}
+  msg.textContent="";$("kdlg").classList.remove("on");kodGoster(d)};
 setInterval(()=>{if(S.db&&S.me)loadMyGroups()},30000);
 function openGroups(){const dl=$("gdlg");const fill=()=>{$("glist").replaceChildren(groupList())};fill();dl.classList.add("on");$("gdNo").focus();loadMyGroups().then(()=>{if(dl.classList.contains("on"))fill()})}
 $("gdNo").onclick=()=>$("gdlg").classList.remove("on");
