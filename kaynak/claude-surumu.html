@@ -410,7 +410,7 @@ svg.px .sp{animation:blink 1.6s steps(1) infinite .8s}
 <textarea id="fbtxt" maxlength="800" placeholder="Buraya yaz…"></textarea><div class="cnt" id="fbcnt">0 / 800</div>
 <p class="fbmsg" id="fbmsg" aria-live="polite"></p><div class="row"><button class="ghost" id="fbno">Kapat</button><button id="fbyes">Gönder</button></div></div></div>
 <div class="dialog" id="ddlg" role="dialog" aria-modal="true" aria-labelledby="ddT"><div class="card gcard"><h2 id="ddT">🎁 Çekilişlerim</h2><p class="muted" style="margin:4px 0 0">Hangi grupta kime hediye alacağını burada hatırla. Silmek için satırı sağa kaydır.</p><div id="dwl"></div><div class="row"><button class="ghost" id="ddNo">Kapat</button></div></div></div>
-<div class="dialog" id="gdlg" role="dialog" aria-modal="true" aria-labelledby="gdT"><div class="card gcard"><h2 id="gdT">Gruplarım</h2><p class="muted" style="margin:4px 0 0">Katıldığın tüm gruplar, anket durumu ve çekilişte sana kimin çıktığı.</p><div id="glist"></div><div class="row"><button class="ghost" id="gdNo">Kapat</button><button id="gdNew">Yeni grup kur / koda katıl</button></div></div></div>
+<div class="dialog" id="gdlg" role="dialog" aria-modal="true" aria-labelledby="gdT"><div class="card gcard"><h2 id="gdT">Gruplarım</h2><p class="muted" style="margin:4px 0 0">Katıldığın tüm gruplar, anket durumu ve çekilişte sana kimin çıktığı.</p><div id="glist"></div><div class="row"><button class="ghost" id="gdNo">Kapat</button><button id="gdNew">➕ Yeni grup kur</button></div></div></div>
 <div class="dialog" id="dlg"><div class="card"><h2 id="dlgT"></h2><p class="muted" id="dlgP"></p><div class="row"><button class="ghost" id="dlgNo">Vazgeç</button><button class="red" id="dlgYes">Evet</button></div></div></div>
 
 <script>
@@ -613,7 +613,10 @@ function meP(){return S.players.find(p=>p.id===S.me)}
 function kicked(){return Array.isArray(S.group?.kicked)?S.group.kicked:[]}
 function members(){return S.gid?S.players.filter(p=>p.groups.includes(S.gid)&&!kicked().includes(p.id)):[]}
 function isMember(){return members().some(p=>p.id===S.me)}
-function isOrg(){return !!S.gid&&S.gid===S.me}
+// birden fazla grup: ilk grup kişinin kimliğiyle, sonrakiler "kimlik_kod" adıyla saklanır
+const MULTI=false;
+function ownsG(g){return !!g&&(g===S.me||g.startsWith(S.me+"_"))}
+function isOrg(){return ownsG(S.gid)}
 function myName(){return meP()?.name||S.gname||""}
 function inviteLink(){return ART+"#g-"+S.code}
 function goHome(){location.hash=""}
@@ -682,7 +685,7 @@ function groupList(){
     const ms=S.players.filter(p=>p.groups.includes(g)&&!kick.includes(p.id)),filled=ms.filter(p=>p.wish).length;
     const ic=el("span",{className:"gic"});ic.innerHTML=GIFT;
     const info=el("span",{className:"info"},el("span",{className:"nm",textContent:String(d.title||"Grup")}),
-      el("span",{className:"gmeta",textContent:`${g===S.me?"organizatör":"katılımcı"} · ${ms.length} kişi`}));
+      el("span",{className:"gmeta",textContent:`${ownsG(g)?"organizatör":"katılımcı"} · ${ms.length} kişi`}));
     if(d.status==="drawn"){
       const mine=d.assign?.[S.me],res=el("span",{className:"gres"});
       if(mine&&!kick.includes(S.me)){
@@ -1161,21 +1164,23 @@ const cleanName=v=>v.trim().replace(/\s+/g," ").slice(0,40);
 
 function renderHome(st){
   const own=S.myGroups[S.me];
-  if(own){
+  if(own&&!MULTI){
     st.append(el("h2",{textContent:"Kendi grubun hazır"}),tree(),el("p",{className:"muted",style:"margin:0"},"Organizatörü olduğun grup: ",el("b",{textContent:String(own.title||"Grup")})));
     const b=el("button",{textContent:"Grubumu aç"});b.onclick=()=>{location.hash="g-"+own.code};st.append(el("div",{className:"row",style:"margin:0"},b));
   }else{
     st.append(el("h2",{textContent:"Yeni bir grup kur"}),tree());
+    if(own)st.append(el("p",{className:"muted",style:"margin:0",textContent:"Eski grupların “Gruplarım” ve hediye paketi simgesinde duruyor."}));
     const f=el("form");
-    f.innerHTML=`<label for="gtitle">Grubun adı</label><input id="gtitle" maxlength="50" placeholder="Örn. Ofis 2027 çekilişi" required><div style="height:12px"></div><label for="oname">Senin adın</label><input id="oname" autocomplete="given-name" maxlength="40" placeholder="Örn. Ayşe" required><div class="row"><button type="submit">Grubu kur</button></div><p class="msg" id="gmsg"></p>`;
+    f.innerHTML=`<label for="gtitle">Grubun adı</label><input id="gtitle" maxlength="50" placeholder="Örn. Ofis 2027 çekilişi" required><div style="height:12px"></div><label for="oname">Senin adın</label><input id="oname" autocomplete="given-name" maxlength="40" placeholder="Örn. Ayşe" required><div class="row"><button type="submit">Yeni grup kur</button></div><p class="msg" id="gmsg"></p>`;
     st.append(f);$("oname").value=myName();
     f.onsubmit=async e=>{e.preventDefault();const t=$("gtitle").value.trim().slice(0,50),n=cleanName($("oname").value);if(!t||!n)return;
       f.querySelector("button").disabled=true;
       try{
         const code=newCode();
-        await S.db.doc("groups/"+S.me).set({code,title:t,status:"open",kicked:[],assign:{},at:Date.now()});
-        await joinGroup(S.me,n);
-        S.myGroups[S.me]={code,title:t,status:"open"};
+        const first=!(await S.db.doc("groups/"+S.me).get()).exists,gid=first?S.me:S.me+"_"+code;
+        await S.db.doc("groups/"+gid).set({code,title:t,status:"open",kicked:[],assign:{},at:Date.now()});
+        await joinGroup(gid,n);
+        S.myGroups[gid]={code,title:t,status:"open"};
         S.justCreated=true;
         location.hash="g-"+code;
       }catch(err){f.querySelector("button").disabled=false;$("gmsg").textContent="Grup kurulamadı. Bu sayfaya yazma iznin olmayabilir."}
@@ -1209,8 +1214,8 @@ async function joinGroup(gid,name){
   const k=await myKey();const g=meP()?.groups||[];
   await saveMe({name,pub:k.pub,at:Date.now(),groups:[...new Set([...g,gid])]});
 }
-async function saveGroup(patch){await S.db.doc("groups/"+S.me).set({...S.group,...patch})}
-async function delGroup(){S.busy=true;try{await S.db.doc("groups/"+S.me).delete();delete S.myGroups[S.me];await saveMe({groups:(meP()?.groups||[]).filter(g=>g!==S.me)});goHome()}catch(e){fail()}S.busy=false}
+async function saveGroup(patch){await S.db.doc("groups/"+S.gid).set({...S.group,...patch})}
+async function delGroup(){S.busy=true;const g=S.gid;try{await S.db.doc("groups/"+g).delete();delete S.myGroups[g];await saveMe({groups:(meP()?.groups||[]).filter(x=>x!==g)});goHome()}catch(e){fail()}S.busy=false}
 
 const b64=buf=>btoa(String.fromCharCode(...new Uint8Array(buf)));
 const unb64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));

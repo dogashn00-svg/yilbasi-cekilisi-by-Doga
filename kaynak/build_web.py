@@ -8,6 +8,7 @@ def rep(a, b):
     out = out.replace(a, b, 1)
 
 out = re.sub(r'<meta name="claude:search"[^>]*>\n', '', out)
+rep('const MULTI=false;', 'const MULTI=true;')
 rep('const ART="https://claude.ai/artifact/CCxaHDjKzGeNE94E7GZFTH";', 'const ART=location.origin+location.pathname;')
 FB = "10.14.1"
 rep('</head>', f'''<script src="https://www.gstatic.com/firebasejs/{FB}/firebase-app-compat.js"></script>

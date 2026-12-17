@@ -4,7 +4,8 @@ service cloud.firestore {
     function signedIn() { return request.auth != null; }
     // Herkes kendi profilini, kendi grubunu ve kendi çevrimiçi kaydını yazar; giriş yapan herkes okuyabilir.
     match /players/{uid}  { allow read: if signedIn(); allow write: if signedIn() && request.auth.uid == uid; }
-    match /groups/{uid}   { allow read: if signedIn(); allow write: if signedIn() && request.auth.uid == uid; }
+    // Gruplar: ilk grup kişinin kimliğiyle (uid), sonrakiler "uid_kod" adıyla; yalnızca kuran kişi yazabilir.
+    match /groups/{gid}   { allow read: if signedIn(); allow write: if signedIn() && (gid == request.auth.uid || gid.matches(request.auth.uid + '_[a-z0-9]{4,12}')); }
     match /presence/{uid} { allow read: if signedIn(); allow write: if signedIn() && request.auth.uid == uid; }
     // Kişinin şifre çözme anahtarı: yalnızca kendisi okuyabilir.
     match /data/users/{uid}/{doc} { allow read, write: if signedIn() && request.auth.uid == uid; }
