@@ -22,14 +22,13 @@ out = out[:a] + r'''async function start(){
   if(!window.firebase||!C||!C.apiKey){S.err="Site henüz kurulum aşamasında. Biraz sonra tekrar dene.";render();return}
   firebase.initializeApp(C);
   const auth=firebase.auth(),fs=firebase.firestore();
-  window.__signIn=()=>{S.err="";const pr=new firebase.auth.GoogleAuthProvider();
-    auth.signInWithPopup(pr).catch(e=>{if(/popup-blocked|operation-not-supported/.test(e.code||""))auth.signInWithRedirect(pr);else if(!/popup-closed|cancelled-popup/.test(e.code||"")){S.err="Giriş yapılamadı ("+(e.code||"bilinmeyen hata")+").";render()}})};
-  $("out").onclick=()=>auth.signOut().then(()=>location.reload());
+  // Google girişi yok: herkes tarayıcısına bağlı isimsiz bir hesapla otomatik girer, sonra sadece adını yazar
+  $("out").remove();
+  const anon=()=>auth.signInAnonymously().catch(e=>{S.err=/admin-restricted|operation-not-allowed/.test(e.code||"")?"Site henüz kurulum aşamasında. Biraz sonra tekrar dene.":"Bağlanılamadı ("+(e.code||"internet bağlantını kontrol et")+"). Sayfayı yenileyip tekrar dene.";render()});
   auth.onAuthStateChanged(u=>{
-    if(!u){S.signedOut=true;S.db=null;render();return}
-    S.signedOut=false;$("out").hidden=false;
+    if(!u){S.db=null;anon();return}
     if(S.db)return;
-    S.db=fs;S.me=u.uid;S.gname=(u.displayName||"").split(" ")[0];
+    S.err="";S.db=fs;S.me=u.uid;S.gname="";
     boot(fs);
   });
 }
@@ -54,5 +53,7 @@ assert 'window.claude.use("room")' not in out
 dst = pathlib.Path(__file__).resolve().parent.parent
 (dst / "index.html").write_text(out)
 out = out.replace("<title>Yılbaşı çekilişi</title>", "<title>Yılbaşı Çekilişi by Doğa</title>")
+(dst / "index.html").write_text(out)
+rep('if(!S.db){st.append(el("h2",{textContent:"Bağlanılamadı"})', 'if(!S.db&&!S.err){st.append(el("h2",{textContent:"Açılıyor…"}),tree());return}\n  if(!S.db){st.append(el("h2",{textContent:"Bağlanılamadı"})')
 (dst / "index.html").write_text(out)
 print("wrote", dst / "index.html")
