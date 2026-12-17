@@ -281,10 +281,13 @@ svg.px .sp{animation:blink 1.6s steps(1) infinite .8s}
 .doga:focus-visible{outline:2px dashed #fff;outline-offset:4px}
 .doga .dspr{position:absolute;inset:0;background-repeat:no-repeat;background-size:6270px 160px;image-rendering:pixelated;transform-origin:50% 100%;pointer-events:none}
 .doga.flip .dspr{transform:scaleX(-1)}
-.doga .dtag{position:absolute;left:50%;bottom:132px;transform:translate(-50%,6px);opacity:0;transition:opacity .2s,transform .2s;white-space:nowrap;pointer-events:none;font:800 14px/1 Nunito,system-ui,sans-serif;padding:6px 9px;background:#1d2b53;color:#fff;box-shadow:0 0 0 2px #fff,0 0 0 4px #1d2b53;letter-spacing:.04em}
+.doga .dtag{position:absolute;left:50%;bottom:132px;text-align:center;transform:translate(-50%,6px);opacity:0;transition:opacity .2s,transform .2s;white-space:nowrap;pointer-events:none;font:800 14px/1 Nunito,system-ui,sans-serif;padding:6px 9px;background:#1d2b53;color:#fff;box-shadow:0 0 0 2px #fff,0 0 0 4px #1d2b53;letter-spacing:.04em}
 .doga .dtag::after{content:"";position:absolute;left:50%;top:100%;margin-left:-4px;width:8px;height:4px;background:inherit}
 .doga .dtag small{display:block;margin-top:3px;font:300 9px/1 Nunito,system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;text-align:center;opacity:.85}
-.doga.named .dtag{opacity:1;transform:translate(-50%,0)}
+.doga.named{z-index:5}
+.doga.named .dtag{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.doga .dig{display:block;margin-top:5px;padding-top:5px;border-top:1px solid #ffffff33;font:700 11px/1 Nunito,system-ui,sans-serif;color:#ffd6e7;text-decoration:none;text-align:center;letter-spacing:.02em}
+.doga .dig:hover{text-decoration:underline}
 .doga .dpuff{position:absolute;bottom:4px;left:var(--px,35px);width:0;height:0}
 .splash{position:absolute;left:50%;bottom:44px;width:5px;height:5px;background:#fff;box-shadow:0 0 0 1px #c9d6e6;pointer-events:none;z-index:2}
 .bump{position:absolute;left:50%;bottom:44px;height:8px;pointer-events:none;z-index:0;background:#fff;box-shadow:0 -4px 0 -0px #fff;clip-path:polygon(0 100%,12% 50%,25% 50%,25% 0,75% 0,75% 50%,88% 50%,100% 100%);transition:opacity 3s,transform 3s;transform-origin:50% 100%}
@@ -315,7 +318,7 @@ svg.px .sp{animation:blink 1.6s steps(1) infinite .8s}
   <section class="card" id="side"></section>
 </main>
 <footer>Kimin kime çıktığı hiçbir yerde listelenmez: her sonuç, sahibinin anahtarıyla şifrelenir ve yalnızca o kişi açabilir.<div><button id="out" class="ghost small" style="margin-top:10px;color:#ffe7ea;border-color:#ffffff55" hidden>Çıkış yap</button></div></footer>
-<div class="ground" id="ground"><div class="floor"></div><div class="mound" id="mound"></div><button class="snowman" id="snowman" aria-label="Kardan adam: dokunursan yıkılır"></button><button class="doga" id="doga" aria-label="Doğa: dokununca el sallar"><span class="dtag">Doğa<small>Yaratıcı</small></span><span class="dspr" id="dspr"><svg class="shat" id="shat" viewBox="0 0 16 12" shape-rendering="crispEdges" aria-hidden="true"></svg></span><span class="dsay" id="dsay">Mutlu yıllaarrr!!!</span><span class="dpuff"><i></i><i></i><i></i></span></button></div>
+<div class="ground" id="ground"><div class="floor"></div><div class="mound" id="mound"></div><button class="snowman" id="snowman" aria-label="Kardan adam: dokunursan yıkılır"></button><div class="doga" id="doga" role="button" tabindex="0" aria-label="Doğa: dokununca el sallar"><span class="dtag">Doğa<small>Creator</small><a class="dig" id="dig" href="https://www.instagram.com/doa_dsgn/" target="_blank" rel="noopener" tabindex="-1">@doa_dsgn</a></span><span class="dspr" id="dspr"><svg class="shat" id="shat" viewBox="0 0 16 12" shape-rendering="crispEdges" aria-hidden="true"></svg></span><span class="dsay" id="dsay">Mutlu yıllaarrr!!!</span><span class="dpuff"><i></i><i></i><i></i></span></div></div>
 <button class="fbbtn" id="fbbtn" aria-label="Görüş ve öneri yaz" title="Görüş ve öneri yaz"></button>
 <div class="dialog" id="fbdlg" role="dialog" aria-modal="true" aria-labelledby="fbT"><div class="card fbcard"><h2 id="fbT">Görüşün değerli 💌</h2><p class="muted">Siteyle ilgili deneyimini, bir sorunu ya da önerini yaz. Mesajın doğrudan Doğa'ya iletilir.</p>
 <div class="chips" id="fbkind"><button type="button" class="on" data-k="öneri">💡 Öneri</button><button type="button" data-k="deneyim">💬 Deneyim</button><button type="button" data-k="sorun">🐞 Sorun</button></div>
@@ -434,7 +437,8 @@ const DOGA_SPR="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAGH4AAACgCAMAAADp/A
  function wave(){if(mode==="wander"){clearTimeout(tm);stopHere();stand()}
    const wasLeft=d.classList.contains("flip");waving=true;d.classList.add("named");face(false);clearTimeout(wt);
    run([wasLeft?7:5,4],100,()=>{if(waving)play(A.wave)});
-   wt=setTimeout(()=>{waving=false;d.classList.remove("named");base();if(mode==="wander")tm=setTimeout(wander,1200)},3000)}
+   clearTimeout(nt);nt=setTimeout(()=>d.classList.remove("named"),6500);$("dig").tabIndex=0;
+   wt=setTimeout(()=>{waving=false;base();if(mode==="wander")tm=setTimeout(wander,1200)},3000)}
  // kar sıçraması
  function splash(x,n=14){for(let i=0;i<n;i++){const p=document.createElement("i");p.className="splash";const s=3+Math.round(Math.random()*3);p.style.width=p.style.height=s+"px";gr.append(p);
      const dx=(Math.random()*2-1)*(30+Math.random()*40),up=20+Math.random()*45;
@@ -462,7 +466,9 @@ const DOGA_SPR="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAGH4AAACgCAMAAADp/A
  function land(x){cancelAnimationFrame(raf);if(mode==="dizzy")return;gr.classList.remove("lift");d.classList.remove("held","falling");setY(0);d.style.setProperty("--x",x+"px");d.classList.remove("falling");mode="dizzy";splash(x);
    run([37,38],180,()=>run([39,40,41,40,41,40,41,42,43,44,45],210,()=>run([46,47,48,49,50,51,52,53],105,()=>{if(mode==="dizzy")backToNormal()})))}
  let pid=null;
- let lastTap=0;
+ let lastTap=0,nt=0;
+ {const a=$("dig");for(const ev of ["pointerdown","pointerup","click"])a.addEventListener(ev,e=>e.stopPropagation());}
+ d.addEventListener("keydown",e=>{if(e.target===d&&(e.key==="Enter"||e.key===" ")){e.preventDefault();tapped()}});
  function heart(){clearTimeout(wt);waving=true;d.classList.remove("named");face(false);still(30);
    wt=setTimeout(()=>{waving=false;base();if(mode==="wander")tm=setTimeout(wander,1200)},1900)}
  function tapped(){const now=Date.now();if(now-lastTap<450){lastTap=0;heart()}else{lastTap=now;wave()}}
@@ -475,7 +481,7 @@ const DOGA_SPR="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAGH4AAACgCAMAAADp/A
  addEventListener("blur",()=>{if(drag||mode==="held")release(false)});
  document.addEventListener("visibilitychange",()=>{if(document.hidden&&(drag||mode==="held"))release(false)});
  setInterval(()=>{if(mode==="held"&&!drag)release(false);if(mode==="fall"&&Date.now()-fallAt>4000){cancelAnimationFrame(raf);land(Math.max(-lim(),Math.min(lim(),curX())))}},500);
- d.addEventListener("click",e=>{if(e.detail===0)tapped()});
+ 
  show(0);base();tm=setTimeout(wander,1500)}
 function el(tag,props={},...kids){const e=document.createElement(tag);Object.assign(e,props);for(const k of kids)e.append(k);return e}
 const TREE=pxs("tree",'role="img" aria-label="Altında hediyeler olan süslü bir noel ağacı"');
