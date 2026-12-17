@@ -500,7 +500,7 @@ svg.px .sp{animation:blink 1.6s steps(1) infinite .8s}
 <div class="chat" id="chat" role="dialog" aria-modal="true" aria-labelledby="chTitle" hidden><div class="chwrap">
 <div class="chtop"><button class="chb" id="chBack" aria-label="Geri">←</button><span class="chav" id="chAv" hidden></span><div class="chtt"><b id="chTitle">Sohbetler</b><small id="chSub"></small></div><button class="chb" id="chNotif" title="Bildirimleri aç" aria-label="Bildirimleri aç">🔔</button></div>
 <div class="chlist" id="chList"></div><div class="chmsgs" id="chMsgs" hidden></div>
-<form class="chform" id="chForm" hidden><textarea id="chTxt" rows="1" maxlength="800" placeholder="Mesaj yaz…" aria-label="Mesaj"></textarea><button id="chSend" aria-label="Gönder">➤</button></form>
+<form class="chform" id="chForm" hidden><textarea id="chTxt" rows="1" maxlength="800" placeholder="Mesaj yaz…" aria-label="Mesaj" enterkeyhint="send"></textarea><button id="chSend" aria-label="Gönder">➤</button></form>
 </div></div>
 <div class="dialog" id="ndlg" role="dialog" aria-modal="true" aria-labelledby="ndT"><div class="card gcard"><h2 id="ndT">🔔 Bildirimler</h2><p class="muted" style="margin:4px 0 0">Gruplarındaki değişiklikler. Bir bildirime dokununca o grup açılır.</p><div id="pushbox"></div><div id="nl"></div><div class="row"><button class="ghost" id="ndClr">Temizle</button><button id="ndNo">Kapat</button></div></div></div>
 <div class="dialog" id="gdlg" role="dialog" aria-modal="true" aria-labelledby="gdT"><div class="card gcard"><h2 id="gdT">Gruplarım</h2><p class="muted" style="margin:4px 0 0">Katıldığın tüm gruplar, anket durumu ve çekilişte sana kimin çıktığı.</p><div id="glist"></div><div class="row"><button class="ghost" id="gdNo">Kapat</button><button id="gdNew">➕ Yeni grup kur</button></div><p class="hint" style="margin:8px 0 0;text-align:center">Seçenekler için gruba dokun.</p><div></div></div></div>
@@ -1636,18 +1636,22 @@ function chDraw(){
     b.append(document.createTextNode(m.text),el("small",{textContent:hm(m.at)}));box.append(b)}
   if(stick)box.scrollTop=box.scrollHeight;
 }
-function chOpen(k){$("chat").hidden=false;document.body.style.overflow="hidden";CH.cur=k||null;if(k)chSetRead(k);chDraw();chBadge();if(k&&!matchMedia("(pointer:coarse)").matches)setTimeout(()=>$("chTxt").focus(),50)}
+function chOpen(k){$("chat").hidden=false;document.body.style.overflow="hidden";CH.cur=k||null;if(k)chSetRead(k);chDraw();chBadge();if(k)$("chTxt").focus({preventScroll:true})}
 function chClose(){$("chat").hidden=true;document.body.style.overflow="";CH.cur=null;chBadge()}
 if(CHAT){
   $("chBack").onclick=()=>{if(CH.cur){CH.cur=null;chDraw()}else chClose()};
   addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("chat").hidden){if(CH.cur){CH.cur=null;chDraw()}else chClose()}});
   $("chNotif").onclick=()=>enablePush(true);
   const ta=$("chTxt");ta.addEventListener("input",()=>{ta.style.height="auto";ta.style.height=Math.min(120,ta.scrollHeight)+"px"});
-  ta.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey&&!matchMedia("(pointer:coarse)").matches){e.preventDefault();$("chForm").requestSubmit()}});
+  // klavyedeki Gönder / Enter tuşu mesajı gönderir (alt satır için Shift+Enter)
+  ta.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();$("chForm").requestSubmit()}});
+  $("chSend").addEventListener("pointerdown",e=>e.preventDefault());
   $("chForm").onsubmit=async e=>{e.preventDefault();const t=CH.threads.find(x=>x.key===CH.cur);const txt=ta.value.trim().slice(0,800);if(!t||!txt)return;
     $("chSend").disabled=true;const m=t.kind==="g"?{uid:S.me,name:myName()||"Biri",text:txt,at:Date.now()}:{from:t.me,text:txt,at:Date.now()};
-    try{await S.db.collection(t.path).add(m);ta.value="";ta.style.height="";chSetRead(t.key)}catch(err){ask("Gönderilemedi","Bağlantını kontrol edip tekrar dene.",null)}
-    $("chSend").disabled=false;ta.focus()};
+    try{await S.db.collection(t.path).add(m);ta.value="";ta.style.height="";chSetRead(t.key)}
+    catch(err){const perm=/permission|insufficient/i.test(String(err?.code||err?.message||""));
+      ask("Gönderilemedi",perm?"Sohbetler henüz açılmadı: site sahibinin Firebase güvenlik kurallarını güncellemesi gerekiyor. Mesajın kutuda duruyor.":"Bağlantını kontrol edip tekrar dene. Mesajın kutuda duruyor.",null)}
+    $("chSend").disabled=false;ta.focus({preventScroll:true})};
 }
 // ---------- ana ekrana ekleme ve telefon bildirimleri (yalnızca site sürümü) ----------
 const IOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
