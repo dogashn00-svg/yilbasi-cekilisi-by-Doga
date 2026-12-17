@@ -44,7 +44,7 @@ function boot(fs){
   let lastGs="";
   fs.collection("players").onSnapshot(s=>{
     S.players=s.docs.map(d=>{const r=d.data();return{id:d.id,name:String(r.name||""),groups:Array.isArray(r.groups)?r.groups.map(String):[],wish:r.wish&&typeof r.wish==="object"?r.wish:null,raw:r}}).sort((a,b)=>a.name.localeCompare(b.name,"tr"));
-    const gs=JSON.stringify(meP()?.groups||[]);if(gs!==lastGs){lastGs=gs;if(!S.code)loadMyGroups()}
+    const gs=JSON.stringify(meP()?.groups||[]);if(gs!==lastGs){lastGs=gs;loadMyGroups()}
     render()},()=>{});
   S.code=undefined;route();
 }
