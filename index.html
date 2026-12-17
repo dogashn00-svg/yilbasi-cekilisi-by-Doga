@@ -230,6 +230,20 @@ body.closed .bellbtn{display:none}
 .chform{display:flex;gap:8px;align-items:flex-end;padding:10px 12px calc(10px + env(safe-area-inset-bottom));border-top:2px solid var(--line);background:var(--card)}
 .chform textarea{flex:1;min-height:44px;max-height:120px;resize:none;border-radius:22px;padding:10px 16px;font:16px/1.35 Nunito,system-ui,sans-serif;color:var(--ink);background:light-dark(#fff,#1d3226);border:2px solid var(--line)}
 .chform button{width:46px;min-height:44px;padding:0;font-size:20px;flex:none}
+.pushbox{display:flex;gap:12px;align-items:flex-start;margin-top:12px;padding:12px 14px;border-radius:16px;background:#fff1d6;color:#3a2a00;border:2px dashed #f5c443}
+.pushbox.ok{background:#e8f6ee;border-color:#2fb36b;color:#0f3b26}
+.pushbox .pi{font-size:26px;line-height:1}
+.pushbox .pt{display:flex;flex-direction:column;gap:3px;flex:1}.pushbox .pt small{font-size:13px;opacity:.85}
+.pushbox button{align-self:flex-start;margin-top:6px;min-height:40px;padding:6px 16px;font-size:15px}
+/* sol sütun kısayolları */
+.rail{position:absolute;left:8px;top:10px;z-index:20;display:flex;flex-direction:column;gap:8px}
+.rail .ri{display:flex;flex-direction:column;align-items:center;gap:3px}
+.rail .ri>span{font:800 10px/1 Nunito,system-ui,sans-serif;color:#fff;text-shadow:0 1px 0 #0006;letter-spacing:.02em}
+.rail .guidebtn,.rail .drawsbtn{position:relative;left:auto;top:auto}
+.rail #grpbtn svg,.rail #chatbtn svg{width:28px;height:auto}
+body.closed .rail{display:none}
+.bellbtn::after{content:"Bildirim";position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:3px;font:800 10px/1 Nunito,system-ui,sans-serif;color:#fff;text-shadow:0 1px 0 #0006;white-space:nowrap}
+@media(max-width:560px){header{padding-inline:66px}}
 /* anket bekleme */
 .joined{display:flex;align-items:center;gap:12px;text-align:left}
 .joined .jg{width:46px;flex:none}.joined .jg svg{width:100%;height:auto;display:block}
@@ -460,7 +474,7 @@ svg.px .sp{animation:blink 1.6s steps(1) infinite .8s}
 </head>
 <body>
 <div class="snow" id="snow"></div>
-<span id="chatico" hidden></span><span id="appico" hidden><svg viewBox="0 0 8 12" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="0" width="8" height="12" fill="#1d2b53"/><rect x="1" y="1" width="6" height="9" fill="#b3122e"/><rect x="2" y="3" width="4" height="4" fill="#f5c443"/><rect x="3" y="10" width="2" height="1" fill="#fff"/></svg></span><button class="bellbtn" id="bellbtn" aria-label="Bildirimler" title="Bildirimler"></button><button class="drawsbtn" id="drawsbtn" aria-label="Çekilişlerim" title="Çekilişlerim"></button><button class="guidebtn" id="guidebtn" aria-label="Kullanım kılavuzu" title="Kullanım kılavuzu"></button><div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="Nasıl kullanılır"></div>
+<span id="chatico" hidden></span><span id="appico" hidden><svg viewBox="0 0 8 12" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="0" width="8" height="12" fill="#1d2b53"/><rect x="1" y="1" width="6" height="9" fill="#b3122e"/><rect x="2" y="3" width="4" height="4" fill="#f5c443"/><rect x="3" y="10" width="2" height="1" fill="#fff"/></svg></span><button class="bellbtn" id="bellbtn" aria-label="Bildirimler" title="Bildirimler"></button><nav class="rail" aria-label="Kısayollar"><div class="ri"><button class="guidebtn" id="guidebtn" aria-label="Kullanım kılavuzu" title="Kullanım kılavuzu"></button><span aria-hidden="true">Kılavuz</span></div><div class="ri"><button class="drawsbtn" id="drawsbtn" aria-label="Çekilişlerim" title="Çekilişlerim"></button><span aria-hidden="true">Çekilişler</span></div><div class="ri"><button class="drawsbtn" id="grpbtn" aria-label="Gruplarım" title="Gruplarım"></button><span aria-hidden="true">Gruplar</span></div><div class="ri" id="chatri"><button class="drawsbtn" id="chatbtn" aria-label="Sohbetler" title="Sohbetler"></button><span aria-hidden="true">Sohbet</span></div></nav><div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="Nasıl kullanılır"></div>
 <div class="welcome" id="welcome" role="status"><div><div class="em" id="wem"></div><div class="big">Hoş geldin!</div><p>Yılbaşı Çekilişi by Doğa</p></div></div>
 
 <header>
@@ -488,7 +502,7 @@ svg.px .sp{animation:blink 1.6s steps(1) infinite .8s}
 <div class="chlist" id="chList"></div><div class="chmsgs" id="chMsgs" hidden></div>
 <form class="chform" id="chForm" hidden><textarea id="chTxt" rows="1" maxlength="800" placeholder="Mesaj yaz…" aria-label="Mesaj"></textarea><button id="chSend" aria-label="Gönder">➤</button></form>
 </div></div>
-<div class="dialog" id="ndlg" role="dialog" aria-modal="true" aria-labelledby="ndT"><div class="card gcard"><h2 id="ndT">🔔 Bildirimler</h2><p class="muted" style="margin:4px 0 0">Gruplarındaki değişiklikler. Bir bildirime dokununca o grup açılır.</p><div id="nl"></div><div class="row"><button class="ghost" id="ndClr">Temizle</button><button id="ndNo">Kapat</button></div></div></div>
+<div class="dialog" id="ndlg" role="dialog" aria-modal="true" aria-labelledby="ndT"><div class="card gcard"><h2 id="ndT">🔔 Bildirimler</h2><p class="muted" style="margin:4px 0 0">Gruplarındaki değişiklikler. Bir bildirime dokununca o grup açılır.</p><div id="pushbox"></div><div id="nl"></div><div class="row"><button class="ghost" id="ndClr">Temizle</button><button id="ndNo">Kapat</button></div></div></div>
 <div class="dialog" id="gdlg" role="dialog" aria-modal="true" aria-labelledby="gdT"><div class="card gcard"><h2 id="gdT">Gruplarım</h2><p class="muted" style="margin:4px 0 0">Katıldığın tüm gruplar, anket durumu ve çekilişte sana kimin çıktığı.</p><div id="glist"></div><div class="row"><button class="ghost" id="gdNo">Kapat</button><button id="gdNew">➕ Yeni grup kur</button></div><p class="hint" style="margin:8px 0 0;text-align:center">Seçenekler için gruba dokun.</p><div></div></div></div>
 <div class="dialog" id="dlg" style="z-index:45"><div class="card"><h2 id="dlgT"></h2><p class="muted" id="dlgP"></p><div class="row"><button class="ghost" id="dlgNo">Vazgeç</button><button class="red" id="dlgYes">Evet</button></div></div></div>
 
@@ -525,8 +539,8 @@ const GIFT=pxs("gift");
   ["i_dice","Çekilişi başlat","Herkes anketi doldurunca organizatör çekilişi başlatır. Ortak bütçe, herkesin yazdığı bütçenin ortalamasıdır."],
   ["gift","Paketini aç","Hediye paketine dokun, sana çıkan kişiyi gör. Kimin kime çıktığını yalnızca sen bilirsin; ona uygun hediye fikirleri de kartın altında."],
   ["#drawsbtn","Çekilişlerim","Sol üstteki hediye paketi simgesinde, hangi grupta kime hediye alacağın listelenir. Çekiliş ekranından ana sayfaya dönünce kendiliğinden eklenir; silmek için satırı sağa kaydır."],
-  ["i_people","Gruplarım","İstediğin kadar grup kurup katılabilirsin. Üstteki “Gruplarım”da bir gruba dokun: grubu aç, gruptan çık ya da (organizatörsen) grubu sil. Biri çekilişten sonra çıkarsa kalanlar arasında çekiliş yenilenir."],
-  ...(CHAT?[["#chatico","Sohbetler","Üstteki “💬 Sohbetler”de her grubun sohbeti var. Çekilişten sonra hediye alacağın kişiye tuhaf isimli gizli bir elf olarak adın görünmeden yazabilirsin; sana hediye alan kişi de elf kılığında sana yazabilir."]]:[]),
+  ["i_people","Gruplarım","İstediğin kadar grup kurup katılabilirsin. Soldaki “Gruplar” simgesinde bir gruba dokun: grubu aç, gruptan çık ya da (organizatörsen) grubu sil. Biri çekilişten sonra çıkarsa kalanlar arasında çekiliş yenilenir."],
+  ...(CHAT?[["#chatico","Sohbetler","Soldaki “Sohbet” simgesinde her grubun sohbeti var. Çekilişten sonra hediye alacağın kişiye tuhaf isimli gizli bir elf olarak adın görünmeden yazabilirsin; sana hediye alan kişi de elf kılığında sana yazabilir."]]:[]),
   ...(CHAT?[["#appico","Ana ekrana ekle","Üstteki “📲 Ana ekrana ekle” ile siteyi telefonuna uygulama gibi ekle. Sonra Sohbetler'deki 🔔'ye dokunursan yeni mesajlar ve çekiliş haberleri uygulama kapalıyken bile bildirim olarak gelir."]]:[]),
   ["#bellbtn","Bildirimler","Sağ üstteki zil simgesinde gruplarındaki değişiklikler görünür: katılan, ayrılan, anketi dolduran, çekiliş. Yeni bildirim varsa kırmızı nokta çıkar."],
   ["#fbbtn","Görüşünü yaz","Sağ kenardaki mesaj simgesine dokun; önerini, deneyimini ya da bir sorunu bize yaz."]];
@@ -846,7 +860,7 @@ function scanNotes(){
 function renderBadges(){
   const u=noteUnread();
   const nb=$("bellbtn");if(nb){nb.querySelector(".bcnt")?.remove();if(u)nb.append(el("span",{className:"bcnt",textContent:u>9?"9+":String(u)}));nb.setAttribute("aria-label",u?`Bildirimler, ${u} yeni`:"Bildirimler")}
-  const gm=document.querySelector(".gmy");if(gm){gm.querySelector(".rdot")?.remove();if(u)gm.append(el("i",{className:"rdot"}))}
+  const gm=$("grpbtn");if(gm){gm.querySelector(".rdot")?.remove();if(u)gm.append(el("i",{className:"rdot"}))}
 }
 const ago=t=>{const m=Math.round((Date.now()-t)/60000);return m<1?"az önce":m<60?`${m} dk önce`:m<1440?`${Math.round(m/60)} saat önce`:new Date(t).toLocaleDateString("tr-TR",{day:"numeric",month:"long"})};
 function fillNotes(){
@@ -857,7 +871,16 @@ function fillNotes(){
     ul.append(li)}
   $("nl").replaceChildren(ul);
 }
-function openNotes(){fillNotes();$("ndlg").classList.add("on");$("ndNo").focus();setTimeout(()=>markRead(),1500)}
+// bildirimler penceresinin üstünde: telefon bildirimlerini açma
+function fillPushBox(){const b=$("pushbox");b.replaceChildren();if(!CHAT)return;
+  const perm="Notification" in window?Notification.permission:"none";let on=false;try{on=localStorage.getItem("push_"+S.me)==="1"}catch(_){}
+  const box=el("div",{className:"pushbox"+(perm==="granted"&&on?" ok":"")});
+  if(perm==="granted"&&on){box.append(el("span",{className:"pi",textContent:"📱"}),el("span",{className:"pt"},el("b",{textContent:"Telefon bildirimleri açık ✓"}),el("small",{textContent:"Yeni mesajlar ve çekiliş haberleri telefonuna gelir."})))}
+  else if(perm==="denied"){box.append(el("span",{className:"pi",textContent:"🔕"}),el("span",{className:"pt"},el("b",{textContent:"Bildirimler engellenmiş"}),el("small",{textContent:IOS?"Ayarlar → Bildirimler → Çekiliş'ten izin ver.":"Adres çubuğundaki kilit simgesi → İzinler → Bildirimler → İzin ver. Uygulamaysa telefon Ayarlar → Uygulamalar → Çekiliş → Bildirimler."})))}
+  else{const btn=el("button",{textContent:"🔔 Telefon bildirimlerini aç"});btn.onclick=async()=>{btn.disabled=true;await enablePush(true);btn.disabled=false;fillPushBox()};
+    box.append(el("span",{className:"pi",textContent:"📱"}),el("span",{className:"pt"},el("b",{textContent:"Telefonuna bildirim gelsin mi?"}),el("small",{textContent:IOS&&!STANDALONE?"iPhone'da önce siteyi ana ekrana eklemelisin (Paylaş → Ana Ekrana Ekle).":"Uygulama kapalıyken bile yeni mesajlardan ve çekilişten haberin olur."}),btn))}
+  b.append(box)}
+function openNotes(){fillNotes();fillPushBox();$("ndlg").classList.add("on");$("ndNo").focus();setTimeout(()=>markRead(),1500)}
 $("ndNo").onclick=()=>{$("ndlg").classList.remove("on");markRead()};
 $("ndClr").onclick=()=>{const n=nLoad();n.list=[];nSave();fillNotes();renderBadges()};
 $("ndlg").addEventListener("click",e=>{if(e.target===$("ndlg")){$("ndlg").classList.remove("on");markRead()}});
@@ -901,7 +924,11 @@ function fillDraws(){
 }
 async function openDraws(){$("ddlg").classList.add("on");fillDraws();$("ddNo").focus();await loadDraws();fillDraws()}
 $("drawsbtn").innerHTML=GIFT;
-{const P={W:"#ffffff",R:"#b3122e",K:"#1d2b53"};const rows=["..KKKKKKKK....","..KWWWWWWK....","..KWRWRWWKKKKK","..KWWWWWWKWWWK","..KKKWKKKKRWRK","....KK...KWWWK",".........KKKWK","...........KK."];let r="";rows.forEach((row,y)=>{for(let x=0;x<row.length;x++)if(P[row[x]])r+=`<rect x="${x}" y="${y}" width="1" height="1" fill="${P[row[x]]}"/>`});$("chatico").innerHTML=`<svg viewBox="0 0 14 8" shape-rendering="crispEdges" aria-hidden="true">${r}</svg>`}$("drawsbtn").onclick=openDraws;
+// sol sütun: gruplar (üç kişi) ve sohbet (iki konuşma balonu) simgeleri
+{const P={K:"#1d2b53",R:"#e0314f",G:"#1a8a4f",Y:"#f5c443",S:"#f6c9a6"};const rows=["....KKK.......","...KSSSK......","...KSSSK..KKK.","KKK.KKK..KSSSK","KSSSKRRK.KSSSK","KSSSRRRRK.KKK.","KKKRRRRRRKYYK.",".GGGRRRRRYYYYK","GGGGGRRRRYYYYY","GGGGG.....YYYY"];
+  let r="";rows.forEach((row,y)=>{for(let x=0;x<row.length;x++)if(P[row[x]])r+=`<rect x="${x}" y="${y}" width="1" height="1" fill="${P[row[x]]}"/>`});
+  $("grpbtn").innerHTML=`<svg viewBox="0 0 14 10" shape-rendering="crispEdges" aria-hidden="true">${r}</svg>`;$("grpbtn").onclick=()=>openGroups()}
+{const P={W:"#ffffff",R:"#b3122e",K:"#1d2b53"};const rows=["..KKKKKKKK....","..KWWWWWWK....","..KWRWRWWKKKKK","..KWWWWWWKWWWK","..KKKWKKKKRWRK","....KK...KWWWK",".........KKKWK","...........KK."];let r="";rows.forEach((row,y)=>{for(let x=0;x<row.length;x++)if(P[row[x]])r+=`<rect x="${x}" y="${y}" width="1" height="1" fill="${P[row[x]]}"/>`});$("chatico").innerHTML=`<svg viewBox="0 0 14 8" shape-rendering="crispEdges" aria-hidden="true">${r}</svg>`;$("chatbtn").innerHTML=$("chatico").innerHTML;$("chatbtn").onclick=()=>CHAT&&chOpen(null);if(!CHAT)$("chatri").remove()}$("drawsbtn").onclick=openDraws;
 $("ddNo").onclick=()=>$("ddlg").classList.remove("on");
 $("ddlg").addEventListener("click",e=>{if(e.target===$("ddlg"))$("ddlg").classList.remove("on")});
 addEventListener("keydown",e=>{if(e.key==="Escape")$("ddlg").classList.remove("on")});
@@ -1374,10 +1401,6 @@ function newCode(){return [...crypto.getRandomValues(new Uint8Array(6))].map(b=>
 function renderHeader(){
   const gb=$("gbar");gb.replaceChildren();
   if(!S.db)return;
-  const n=myGroupIds().length;
-  const b=el("button",{className:"gmy",textContent:"🎁 Gruplarım"+(n?` (${n})`:"")});b.onclick=openGroups;
-  gb.append(b);
-  if(CHAT){const c=el("button",{className:"gchat",textContent:"💬 Sohbetler"});c.onclick=()=>chOpen(null);gb.append(c)}
   if(canInstall()){const a=el("button",{className:"gchat",textContent:"📲 Ana ekrana ekle"});a.onclick=installApp;gb.append(a)}
   renderBadges();if(CHAT)chBadge();if(S.code&&S.group)gb.append(el("b",{textContent:String(S.group.title||"Grup")}));
 }
@@ -1585,7 +1608,7 @@ function sysNotify(t,m){
   try{const n=new Notification(t.kind==="g"?`${t.title} · ${who}`:t.kind==="get"?`🧝 ${t.other} yazdı`:`🎁 ${t.other} cevap verdi`,{body:m.text.slice(0,140),tag:t.key,icon:undefined});n.onclick=()=>{focus();chOpen(t.key);n.close()}}catch(_){}
 }
 function chTotal(){return CH.threads.reduce((a,t)=>a+chUnread(t),0)}
-function chBadge(){const b=document.querySelector(".gchat");if(!b)return;b.querySelector(".bcnt")?.remove();const u=chTotal();if(u)b.append(el("span",{className:"bcnt",textContent:u>9?"9+":String(u)}))}
+function chBadge(){const b=$("chatbtn");if(!b)return;b.querySelector(".bcnt")?.remove();const u=chTotal();if(u)b.append(el("span",{className:"bcnt",textContent:u>9?"9+":String(u)}))}
 const hm=t=>new Date(t).toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"});
 const dayOf=t=>new Date(t).toLocaleDateString("tr-TR",{day:"numeric",month:"long"});
 function lastTime(t){const n=Date.now()-t;return n<864e5&&new Date(t).getDate()===new Date().getDate()?hm(t):dayOf(t)}
