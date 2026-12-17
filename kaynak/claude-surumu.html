@@ -42,6 +42,8 @@ li .st{display:flex;align-items:center;gap:5px;font-size:13px;color:var(--soft)}
 li .st::before{content:"";width:8px;height:8px;border-radius:50%;background:#9aa39d}
 li .st.on{color:var(--pine);font-weight:700}
 li .st.on::before{background:#22c55e;box-shadow:0 0 0 3px #22c55e33}
+li .sv{font-size:12px;font-weight:700;color:#b26b00}
+li .sv.ok{color:var(--pine)}
 li .info{flex:1;display:flex;flex-direction:column;line-height:1.25}
 .count{font-family:"Baloo 2";font-size:44px;line-height:1;color:#b3122e}
 :root[data-theme=dark] .count{color:var(--gold)}
@@ -212,6 +214,7 @@ function renderSide(){
   for(const p of ms){
     const on=p.id===S.me||S.online.has(p.id);
     const li=el("li",{},el("span",{className:"av",textContent:(p.name[0]||"?").toLocaleUpperCase("tr")}),el("span",{className:"info"},el("span",{className:"nm",textContent:p.name}),el("span",{className:"st"+(on?" on":""),textContent:on?"çevrimiçi":"çevrimdışı"})));
+    if(S.group.status!=="drawn")li.querySelector(".info").append(el("span",{className:"sv"+(p.wish?" ok":""),textContent:p.wish?"✓ anketi doldurdu":"⏳ anket bekleniyor"}));
     if(p.id===S.me)li.append(el("span",{className:"me",textContent:"sen"}));
     if(isOrg()&&S.group.status!=="drawn"&&p.id!==S.me){const b=el("button",{className:"ghost small",textContent:"Çıkar"});b.onclick=()=>ask(`${p.name} çıkarılsın mı?`,"Bu kişi bu grubun katılımcı listesinden çıkarılır.",()=>saveGroup({kicked:[...kicked(),p.id]}));li.append(b)}
     ul.append(li);
@@ -231,12 +234,14 @@ function renderSide(){
   ad.append(el("p",{className:"muted",style:"margin:18px 0 0;font-size:14px",textContent:"Bu grubun organizatörü sensin."}));
   const row=el("div",{className:"row",style:"justify-content:flex-start"});
   if(S.group.status!=="drawn"){
-    const b=el("button",{className:"red",textContent:"Çekilişi başlat",disabled:ms.length<3||S.busy});
+    const wait=ms.filter(p=>!p.wish);
+    const b=el("button",{className:"red",textContent:"Çekilişi başlat",disabled:ms.length<3||wait.length>0||S.busy});
     b.onclick=()=>ask("Çekiliş başlasın mı?",`${ms.length} kişi arasında çekiliş yapılacak. Başladıktan sonra yeni kimse katılamaz.`,draw);
     const del=el("button",{className:"ghost",textContent:"Grubu sil",disabled:S.busy});
     del.onclick=()=>ask("Grup silinsin mi?","Grup ve davet linki tamamen kaldırılır.",delGroup);
     row.append(b,del);
     if(ms.length<3)ad.append(el("p",{className:"muted",style:"font-size:14px;margin:8px 0 0",textContent:"Çekiliş için en az 3 kişi gerekli."}));
+    if(wait.length)ad.append(el("p",{className:"muted",style:"font-size:14px;margin:8px 0 0",textContent:`Herkes hediye anketini doldurunca çekilişi başlatabilirsin. Bekleyenler: ${wait.map(p=>p.name).join(", ")}.`}));
   }else{
     const b=el("button",{className:"ghost",textContent:"Çekilişi sıfırla",disabled:S.busy});
     b.onclick=()=>ask("Çekiliş sıfırlansın mı?","Tüm eşleşmeler silinir, katılımcılar kalır ve kayıtlar yeniden açılır.",reset);
@@ -553,7 +558,7 @@ function renderStage(){
   if(isMember()){
     if(showSurvey()){renderSurvey(st);return}
     st.append(el("h2",{textContent:`Katıldın, ${myName()}!`}),gift());
-    st.append(el("p",{className:"muted",textContent:"Herkes kaydolunca organizatör çekilişi başlatacak. Bu sayfaya sonra tekrar gel."}));
+    st.append(el("p",{className:"muted",textContent:meP()?.wish?"Herkes anketi doldurunca organizatör çekilişi başlatacak. Bu sayfaya sonra tekrar gel.":"Çekilişin başlaması için herkesin hediye anketini doldurması gerekiyor. Seni bekliyoruz!"}));
     const leave=el("button",{className:"ghost",textContent:"Gruptan ayrıl"});
     leave.onclick=()=>ask("Gruptan ayrılmak istiyor musun?","Adın bu grubun listesinden silinir.",()=>saveMe({groups:meP().groups.filter(g=>g!==S.gid)}).catch(fail));
     st.append(el("div",{className:"row"},editBtn(meP()?.wish?"Anketimi düzenle":"Hediye anketini doldur"),leave));
@@ -654,6 +659,7 @@ async function draw(){
     const snap=await S.db.collection("players").get();
     const ps=snap.docs.map(d=>({id:d.id,...d.data()})).filter(p=>Array.isArray(p.groups)&&p.groups.includes(S.gid)&&!kicked().includes(p.id)&&p.pub);
     if(ps.length<3)throw 0;
+    const eksik=ps.filter(p=>!p.wish);if(eksik.length){S.err=`Önce herkes anketi doldurmalı: ${eksik.map(p=>p.name).join(", ")}.`;S.busy=false;render();return}
     for(let i=ps.length-1;i>0;i--){const j=crypto.getRandomValues(new Uint32Array(1))[0]%(i+1);[ps[i],ps[j]]=[ps[j],ps[i]]}
     // tek bir halka: herkes kendinden sonrakine hediye alır, kimse kendine çıkmaz.
     // her sonuç, alıcısının açık anahtarıyla şifrelenir: yalnızca o kişi açabilir
