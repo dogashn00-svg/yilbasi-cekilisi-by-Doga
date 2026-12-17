@@ -512,6 +512,8 @@ svg.px .sp{animation:blink 1.6s steps(1) infinite .8s}
 {
 const ART="https://claude.ai/artifact/CCxaHDjKzGeNE94E7GZFTH";
 const CHAT=false; // site sürümünde sohbetler (grup sohbeti ve gizli Noel Baba sohbeti)
+// telefon bildirimleri yalnızca Web Push anahtarı tanımlıysa (config.js içinde vapidKey) gösterilir
+const PUSH=CHAT&&!!(window.FIREBASE_CONFIG&&window.FIREBASE_CONFIG.vapidKey);
 const $=i=>document.getElementById(i);
 const S={db:null,me:null,players:[],code:null,gid:null,group:null,gLoading:false,myGroups:{},online:new Set(),
   ideas:{key:"",status:"",items:[]},editing:false,skipped:false,target:null,targetId:null,lastC:null,opened:false,busy:false,err:""};
@@ -543,7 +545,7 @@ const GIFT=pxs("gift");
   ["#drawsbtn","Çekilişlerim","Sol üstteki hediye paketi simgesinde, hangi grupta kime hediye alacağın listelenir. Çekiliş ekranından ana sayfaya dönünce kendiliğinden eklenir; silmek için satırı sağa kaydır."],
   ["i_people","Gruplarım","İstediğin kadar grup kurup katılabilirsin. Soldaki “Gruplar” simgesinde bir gruba dokun: grubu aç, gruptan çık ya da (organizatörsen) grubu sil. Biri çekilişten sonra çıkarsa kalanlar arasında çekiliş yenilenir."],
   ...(CHAT?[["#chatico","Sohbetler","Soldaki “Sohbet” simgesinde her grubun sohbeti var. Çekilişten sonra hediye alacağın kişiye tuhaf isimli gizli bir elf olarak adın görünmeden yazabilirsin; sana hediye alan kişi de elf kılığında sana yazabilir. Mesajının altında ✓ gönderildi, ✓✓ karşıya ulaştı, mavi ✓✓ okundu demek; karşındaki yazarken “yazıyor…” görürsün."]]:[]),
-  ...(CHAT?[["#appico","Ana ekrana ekle","Üstteki “📲 Ana ekrana ekle” ile siteyi telefonuna uygulama gibi ekle. Sonra Sohbetler'deki 🔔'ye dokunursan yeni mesajlar ve çekiliş haberleri uygulama kapalıyken bile bildirim olarak gelir."]]:[]),
+  ...(CHAT?[["#appico","Ana ekrana ekle","Üstteki “📲 Ana ekrana ekle” ile siteyi telefonuna uygulama gibi ekle; tek dokunuşla açılır."+(PUSH?" Sonra Sohbetler'deki 🔔'ye dokunursan yeni mesajlar ve çekiliş haberleri uygulama kapalıyken bile bildirim olarak gelir.":"")]]:[]),
   ["#bellbtn","Bildirimler","Sağ üstteki zil simgesinde gruplarındaki değişiklikler görünür: katılan, ayrılan, anketi dolduran, çekiliş. Yeni bildirim varsa kırmızı nokta çıkar."],
   ["#fbbtn","Görüşünü yaz","Sağ kenardaki mesaj simgesine dokun; önerini, deneyimini ya da bir sorunu bize yaz."]];
  // Doğa ile tanış: her özellik bir sayfa. [kareler, kare süresi ms, başlık, açıklama]. Yeni Doğa özelliği eklenince buraya da ekle.
@@ -874,7 +876,7 @@ function fillNotes(){
   $("nl").replaceChildren(ul);
 }
 // bildirimler penceresinin üstünde: telefon bildirimlerini açma
-function fillPushBox(){const b=$("pushbox");b.replaceChildren();if(!CHAT)return;
+function fillPushBox(){const b=$("pushbox");b.replaceChildren();if(!PUSH)return;
   const perm="Notification" in window?Notification.permission:"none";let on=false;try{on=localStorage.getItem("push_"+S.me)==="1"}catch(_){}
   const box=el("div",{className:"pushbox"+(perm==="granted"&&on?" ok":"")});
   if(perm==="granted"&&on){box.append(el("span",{className:"pi",textContent:"📱"}),el("span",{className:"pt"},el("b",{textContent:"Telefon bildirimleri açık ✓"}),el("small",{textContent:"Yeni mesajlar ve çekiliş haberleri telefonuna gelir."})))}
@@ -1690,7 +1692,7 @@ if(CHAT){
   $("chat").addEventListener("touchmove",e=>{if(!e.target.closest(".chmsgs,.chlist,textarea"))e.preventDefault()},{passive:false});
   document.addEventListener("visibilitychange",()=>{if(document.visibilityState!=="visible"){tyEnd();return}const t=CH.threads.find(x=>x.key===CH.cur);if(t)rcSeen(t)});
   addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("chat").hidden){if(CH.cur){CH.cur=null;chDraw()}else chClose()}});
-  $("chNotif").onclick=()=>enablePush(true);
+  $("chNotif").onclick=()=>enablePush(true);if(!PUSH)$("chNotif").hidden=true;
   const ta=$("chTxt");ta.addEventListener("input",()=>{ta.style.height="auto";ta.style.height=Math.min(120,ta.scrollHeight)+"px";tyPing()});
   ta.addEventListener("blur",()=>setTimeout(()=>{if(document.activeElement!==ta)tyEnd()},300));
   // klavyedeki Gönder / Enter tuşu mesajı gönderir (alt satır için Shift+Enter)
@@ -1713,8 +1715,8 @@ addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEvt=e;rende
 addEventListener("appinstalled",()=>{installEvt=null;renderHeader()});
 function canInstall(){return CHAT&&!STANDALONE&&(!!installEvt||IOS)}
 async function installApp(){
-  if(installEvt){installEvt.prompt();const r=await installEvt.userChoice.catch(()=>null);installEvt=null;renderHeader();if(r?.outcome==="accepted")setTimeout(()=>enablePush(false),800);return}
-  ask("📲 Ana ekrana ekle",IOS?"1) Bu sayfayı Safari'de aç.\n2) Alttaki Paylaş düğmesine (□↑) dokun.\n3) “Ana Ekrana Ekle”yi seç, sonra “Ekle”.\nUygulamayı ana ekrandan açınca sohbetlerdeki 🔔 ile bildirimleri açabilirsin.":"Tarayıcının menüsünden (⋮) “Ana ekrana ekle” ya da “Uygulamayı yükle”yi seç.",null);
+  if(installEvt){installEvt.prompt();const r=await installEvt.userChoice.catch(()=>null);installEvt=null;renderHeader();if(r?.outcome==="accepted"&&PUSH)setTimeout(()=>enablePush(false),800);return}
+  ask("📲 Ana ekrana ekle",IOS?"1) Bu sayfayı Safari'de aç.\n2) Alttaki Paylaş düğmesine (□↑) dokun.\n3) “Ana Ekrana Ekle”yi seç, sonra “Ekle”."+(PUSH?"\nUygulamayı ana ekrandan açınca sohbetlerdeki 🔔 ile bildirimleri açabilirsin.":""):"Tarayıcının menüsünden (⋮) “Ana ekrana ekle” ya da “Uygulamayı yükle”yi seç.",null);
 }
 let pushOn=false,pushRegSig="";
 async function pushToken(){
@@ -1738,7 +1740,7 @@ async function enablePush(explicit){
   catch(e){pushOn=Notification.permission==="granted";if(explicit)ask(e.message==="kurulum"?"Bildirimler açık (site açıkken)":"Bildirim açılamadı",e.message==="kurulum"?"Uygulama kapalıyken bildirim gelmesi için son kurulum adımı bekleniyor. Şimdilik site açıkken bildirim gelir.":"Biraz sonra tekrar dene.",null)}
 }
 // gizli sohbetler değişince bildirim kaydını güncelle
-function pushSync(){if(!CHAT||!S.me)return;let on=false;try{on=localStorage.getItem("push_"+S.me)==="1"}catch(_){}if(!on)return;
+function pushSync(){if(!PUSH||!S.me)return;let on=false;try{on=localStorage.getItem("push_"+S.me)==="1"}catch(_){}if(!on)return;
   const sig=JSON.stringify([CH.threads.filter(t=>t.kind==="give").map(t=>t.path.split("/")[1]),CH.threads.filter(t=>t.kind==="get").map(t=>t.path.split("/")[1])]);
   if(sig!==pushRegSig){pushRegSig=sig;pushToken().then(savePushReg).catch(()=>savePushReg(null).catch(()=>{}))}}
 async function start(){
