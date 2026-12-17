@@ -179,6 +179,12 @@ body.closed .bellbtn{display:none}
 .kodbtn svg{width:26px;height:auto}.kodbtn:hover{background:#fff}
 .kodbtn::after{content:"İpucu";position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:3px;font:800 10px/1 Nunito,system-ui,sans-serif;color:#fff;text-shadow:0 1px 0 #0006;white-space:nowrap}
 body.closed .kodbtn{display:none}
+/* sağ üst: Noel müziği aç/kapat */
+.nmbtn{position:absolute;right:10px;top:138px;z-index:20;width:42px;height:42px;min-height:0;padding:0;border-radius:12px;background:#fff8ec;box-shadow:0 3px 0 #0003;display:grid;place-items:center;font-size:21px;line-height:1}
+.nmbtn:hover{background:#fff}
+.nmbtn::after{content:"Müzik";position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:3px;font:800 10px/1 Nunito,system-ui,sans-serif;color:#fff;text-shadow:0 1px 0 #0006;white-space:nowrap}
+.nmbtn.off{opacity:.75}
+body.closed .nmbtn{top:10px}
 .kodin{width:100%;margin-top:14px;font:800 22px/1.2 "Courier New",ui-monospace,monospace;letter-spacing:.12em;text-align:center;text-transform:none;padding:12px;border-radius:14px;border:3px dashed #1d2b53;background:#fff8ec;color:#1d2b53}
 .kodmsg{min-height:20px;margin:8px 0 0;text-align:center;font-weight:800;color:#b3122e}
 .kodin.bad{animation:kshake .4s}
@@ -513,7 +519,7 @@ svg.px .sp{animation:blink 1.6s steps(1) infinite .8s}
 </head>
 <body>
 <div class="snow" id="snow"></div>
-<span id="chatico" hidden></span><span id="appico" hidden><svg viewBox="0 0 8 12" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="0" width="8" height="12" fill="#1d2b53"/><rect x="1" y="1" width="6" height="9" fill="#b3122e"/><rect x="2" y="3" width="4" height="4" fill="#f5c443"/><rect x="3" y="10" width="2" height="1" fill="#fff"/></svg></span><button class="bellbtn" id="bellbtn" aria-label="Bildirimler" title="Bildirimler"></button><button class="kodbtn" id="kodbtn" aria-label="İpucu: gizli kodu yaz" title="İpucu"></button><nav class="rail" aria-label="Kısayollar"><div class="ri"><button class="guidebtn" id="guidebtn" aria-label="Kullanım kılavuzu" title="Kullanım kılavuzu"></button><span aria-hidden="true">Kılavuz</span></div><div class="ri"><button class="drawsbtn" id="drawsbtn" aria-label="Çekilişlerim" title="Çekilişlerim"></button><span aria-hidden="true">Çekilişler</span></div><div class="ri"><button class="drawsbtn" id="grpbtn" aria-label="Gruplarım" title="Gruplarım"></button><span aria-hidden="true">Gruplar</span></div><div class="ri" id="chatri"><button class="drawsbtn" id="chatbtn" aria-label="Sohbetler" title="Sohbetler"></button><span aria-hidden="true">Sohbet</span></div></nav><div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="Nasıl kullanılır"></div>
+<span id="chatico" hidden></span><span id="appico" hidden><svg viewBox="0 0 8 12" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="0" width="8" height="12" fill="#1d2b53"/><rect x="1" y="1" width="6" height="9" fill="#b3122e"/><rect x="2" y="3" width="4" height="4" fill="#f5c443"/><rect x="3" y="10" width="2" height="1" fill="#fff"/></svg></span><button class="bellbtn" id="bellbtn" aria-label="Bildirimler" title="Bildirimler"></button><button class="kodbtn" id="kodbtn" aria-label="İpucu: gizli kodu yaz" title="İpucu"></button><button class="nmbtn" id="nmbtn" aria-label="Noel müziğini kapat" title="Müzik">🎵</button><nav class="rail" aria-label="Kısayollar"><div class="ri"><button class="guidebtn" id="guidebtn" aria-label="Kullanım kılavuzu" title="Kullanım kılavuzu"></button><span aria-hidden="true">Kılavuz</span></div><div class="ri"><button class="drawsbtn" id="drawsbtn" aria-label="Çekilişlerim" title="Çekilişlerim"></button><span aria-hidden="true">Çekilişler</span></div><div class="ri"><button class="drawsbtn" id="grpbtn" aria-label="Gruplarım" title="Gruplarım"></button><span aria-hidden="true">Gruplar</span></div><div class="ri" id="chatri"><button class="drawsbtn" id="chatbtn" aria-label="Sohbetler" title="Sohbetler"></button><span aria-hidden="true">Sohbet</span></div></nav><div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="Nasıl kullanılır"></div>
 <div class="welcome" id="welcome" role="status"><div><div class="em" id="wem"></div><div class="big">Hoş geldin!</div><p>Yılbaşı Çekilişi by Doğa</p></div></div>
 
 <header>
@@ -585,6 +591,7 @@ const GIFT=pxs("gift");
   ["i_people","Gruplarım","İstediğin kadar grup kurup katılabilirsin. Soldaki “Gruplar” simgesinde bir gruba dokun: grubu aç, gruptan çık ya da (organizatörsen) grubu sil. Biri çekilişten sonra çıkarsa kalanlar arasında çekiliş yenilenir."],
   ...(CHAT?[["#chatico","Sohbetler","Soldaki “Sohbet” simgesinde her grubun sohbeti var. Çekilişten sonra hediye alacağın kişiye tuhaf isimli gizli bir elf olarak adın görünmeden yazabilirsin; sana hediye alan kişi de elf kılığında sana yazabilir. Mesajının altında ✓ gönderildi, ✓✓ karşıya ulaştı, mavi ✓✓ okundu demek; karşındaki yazarken “yazıyor…” görürsün."]]:[]),
   ["#kodbtn","İpucu","Sağ üstteki 🔑 “İpucu”ya dokun ve sana verilen gizli kodu yaz. Her kod, sadece o kodu bilenlerin görebildiği ayrı bir sayfa açar."],
+  ["#nmbtn","Müzik","Siteye ilk dokunduğunda arkada kısık sesle Noel şarkıları çalmaya başlar. Sağ üstteki 🎵 “Müzik” düğmesiyle kapatıp açabilirsin; seçimin hatırlanır."],
   ...(CHAT?[["#appico","Ana ekrana ekle","Üstteki “📲 Ana ekrana ekle” ile siteyi telefonuna uygulama gibi ekle; tek dokunuşla açılır."+(PUSH?" Sonra Sohbetler'deki 🔔'ye dokunursan yeni mesajlar ve çekiliş haberleri uygulama kapalıyken bile bildirim olarak gelir.":"")]]:[]),
   ["#bellbtn","Bildirimler","Sağ üstteki zil simgesinde gruplarındaki değişiklikler görünür: katılan, ayrılan, anketi dolduran, çekiliş. Yeni bildirim varsa kırmızı nokta çıkar."],
   ["#fbbtn","Görüşünü yaz","Sağ kenardaki mesaj simgesine dokun; önerini, deneyimini ya da bir sorunu bize yaz."]];
@@ -976,21 +983,50 @@ function kmTick(){const c=KM.ctx,s=KM.spec;if(!KM.on||!c||!s)return;const dt=s.t
 function kmStart(spec){const c=kmCtx();if(!c)return;KM.spec=spec;KM.on=true;KM.step=0;KM.next=c.currentTime+.08;
   if(!KM.out){KM.out=c.createGain();KM.out.connect(c.destination)}KM.out.gain.value=KM.mute?0:.8;clearTimeout(KM.t);kmTick()}
 function kmStop(){KM.on=false;clearTimeout(KM.t)}
-document.addEventListener("visibilitychange",()=>{if(!KM.ctx)return;if(document.hidden)KM.ctx.suspend?.();else if(KM.on)KM.ctx.resume?.()});
+document.addEventListener("visibilitychange",()=>{if(!KM.ctx)return;if(document.hidden)KM.ctx.suspend?.();else if(KM.on||NM.on)KM.ctx.resume?.()});
+// ana sayfa: kısık sesli Noel müziği (müzik kutusu sesi). Şarkılar halk malı: Jingle Bells, We Wish You a Merry Christmas, Deck the Halls
+const NM={on:false,t:null,next:0,i:0,out:null,mute:localStorage.getItem("noelMuzik")==="kapali",hold:false,seq:null};
+function nmSeq(){if(NM.seq)return NM.seq;const N={C4:60,D4:62,E4:64,F4:65,"F#4":66,G4:67,A4:69,Bb4:70,B4:71,C5:72,D5:74,E5:76,F5:77,G5:79,R:0},out=[];
+  const add=(dt,str)=>{for(const w of str.trim().split(/\s+/)){const[n,l]=w.split(":");out.push([N[n]+(N[n]?12:0),dt*(+l||1)])}};
+  add(.26,"E4:2 E4:2 E4:4 E4:2 E4:2 E4:4 E4:2 G4:2 C4:3 D4:1 E4:8 F4:2 F4:2 F4:3 F4:1 F4:2 E4:2 E4:2 E4:1 E4:1 E4:2 D4:2 D4:2 E4:2 D4:4 G4:4 E4:2 E4:2 E4:4 E4:2 E4:2 E4:4 E4:2 G4:2 C4:3 D4:1 E4:8 F4:2 F4:2 F4:2 F4:2 F4:2 E4:2 E4:2 E4:1 E4:1 G4:2 G4:2 F4:2 D4:2 C4:8 R:8");
+  add(.23,"D4:2 G4:2 G4:1 A4:1 G4:1 F#4:1 E4:2 E4:2 E4:2 A4:2 A4:1 B4:1 A4:1 G4:1 F#4:2 D4:2 D4:2 B4:2 B4:1 C5:1 B4:1 A4:1 G4:2 E4:2 D4:1 D4:1 E4:2 A4:2 F#4:2 G4:6 R:6");
+  const fa="C5:3 Bb4:1 A4:2 G4:2 F4:2 G4:2 A4:2 F4:2 G4:1 A4:1 Bb4:1 G4:1 A4:3 G4:1 F4:2 E4:2 F4:4 ";
+  add(.22,fa+fa+"C5:3 Bb4:1 A4:2 G4:2 F4:2 G4:2 A4:2 F4:2 D5:1 D5:1 D5:1 D5:1 C5:3 Bb4:1 A4:2 G4:2 F4:4 R:8");
+  return NM.seq=out}
+function nmNote(c,m,t){const f=kmHz(m),g=c.createGain(),a=c.createOscillator(),b=c.createOscillator(),bg=c.createGain();
+  a.type="sine";a.frequency.value=f;b.type="sine";b.frequency.value=f*4.02;bg.gain.value=.12;
+  a.connect(g);b.connect(bg);bg.connect(g);g.connect(NM.out);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.5,t+.006);g.gain.exponentialRampToValueAtTime(.001,t+1.5);
+  a.start(t);b.start(t);a.stop(t+1.55);b.stop(t+1.55)}
+function nmTick(){const c=KM.ctx;if(!NM.on||!c)return;const q=nmSeq();
+  while(NM.next<c.currentTime+.3){const[m,d]=q[NM.i%q.length];if(m)nmNote(c,m,NM.next);NM.next+=d;NM.i++}
+  NM.t=setTimeout(nmTick,80)}
+function nmStart(){if(NM.on||NM.mute||NM.hold)return;const c=kmCtx();if(!c)return;
+  if(!NM.out){NM.out=c.createGain();const dl=c.createDelay(),fb=c.createGain(),wet=c.createGain();dl.delayTime.value=.3;fb.gain.value=.28;wet.gain.value=.35;
+    NM.out.connect(c.destination);NM.out.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(wet);wet.connect(c.destination)}
+  const v=NM.out.gain;v.cancelScheduledValues(c.currentTime);v.setValueAtTime(0,c.currentTime);v.linearRampToValueAtTime(.09,c.currentTime+3);
+  NM.on=true;NM.next=c.currentTime+.15;clearTimeout(NM.t);nmTick()}
+function nmStop(){NM.on=false;clearTimeout(NM.t);if(NM.out&&KM.ctx){const v=NM.out.gain,n=KM.ctx.currentTime;v.cancelScheduledValues(n);v.setValueAtTime(v.value,n);v.linearRampToValueAtTime(0,n+.3)}}
+function nmBtn(){const b=$("nmbtn");b.textContent=NM.mute?"🔇":"🎵";b.classList.toggle("off",NM.mute);b.setAttribute("aria-label",NM.mute?"Noel müziğini aç":"Noel müziğini kapat")}
+$("nmbtn").onclick=e=>{e.stopPropagation();NM.mute=!NM.mute;localStorage.setItem("noelMuzik",NM.mute?"kapali":"acik");nmBtn();if(NM.mute)nmStop();else nmStart()};
+nmBtn();
+// tarayıcılar sesi ancak bir dokunuştan sonra açar: ilk dokunuşta başlat
+const nmIlk=e=>{if(e.target&&e.target.closest&&e.target.closest("#nmbtn"))return;["pointerdown","keydown"].forEach(k=>removeEventListener(k,nmIlk,true));nmStart()};
+["pointerdown","keydown"].forEach(k=>addEventListener(k,nmIlk,true));
 function kodGoster(d){const b=$("kodBody"),w=$("kodp").querySelector(".kodw");b.replaceChildren();b.removeAttribute("style");$("kodT").textContent=String(d.t||"İpucu");$("kodSub").textContent=String(d.alt||"Sana özel gizli sayfa 🤫");
   // özel tasarım sayfa: içerik (html + css) de şifreli içerikte gelir; Doğa çizimi [data-doga] öğelerine verilir
   w.classList.toggle("full",!!d.html);
   if(d.html){if(d.css)b.append(el("style",{textContent:String(d.css)}));const h=document.createElement("div");h.className="kodfull";h.innerHTML=String(d.html);b.append(h);
     const sp=getComputedStyle($("dspr")).backgroundImage;h.querySelectorAll("[data-doga]").forEach(x=>{x.style.backgroundImage=sp});
     $("kodp").hidden=false;document.body.style.overflow="hidden";$("kodBack").focus();
-    $("kodSes").hidden=!d.muzik;if(d.muzik){$("kodSes").textContent=KM.mute?"🔇":"🔊";kmStart(d.muzik)}
+    $("kodSes").hidden=!d.muzik;if(d.muzik){NM.hold=true;nmStop();$("kodSes").textContent=KM.mute?"🔇":"🔊";kmStart(d.muzik)}
     if(d.fx==="konfeti")setTimeout(()=>{confetti(d.renk||["#f5c443","#d62839","#14774c","#ffffff","#5bc0eb","#ec6fa3"],innerWidth/2,innerHeight*.35);const c=document.querySelector("canvas.confetti:last-of-type");if(c)c.style.zIndex=50},250);
     return}
   if(d.e)b.append(el("div",{className:"ke",textContent:String(d.e)}));if(d.t)b.append(el("h2",{className:"kt",textContent:String(d.t)}));
   for(const x of [].concat(d.b||[]))b.append(el("p",{className:"kb",textContent:String(x)}));
   $("kodSes").hidden=true;
   $("kodp").hidden=false;document.body.style.overflow="hidden";$("kodBack").focus()}
-function kodKapat(){$("kodp").hidden=true;document.body.style.overflow="";kmStop()}
+function kodKapat(){$("kodp").hidden=true;document.body.style.overflow="";const h=KM.on;kmStop();if(h){NM.hold=false;nmStart()}}
 $("kodSes").onclick=()=>{KM.mute=!KM.mute;$("kodSes").textContent=KM.mute?"🔇":"🔊";$("kodSes").setAttribute("aria-label",KM.mute?"Müziği aç":"Müziği kapat");if(KM.out)KM.out.gain.value=KM.mute?0:.8;if(!KM.mute)kmCtx()};
 $("kodbtn").onclick=()=>{$("kodIn").value="";$("kodMsg").textContent="";$("kdlg").classList.add("on");setTimeout(()=>$("kodIn").focus(),50)};
 $("kdNo").onclick=()=>$("kdlg").classList.remove("on");
