@@ -291,6 +291,15 @@ function colorName(h){let best="",bd=1e9;const c=rgb(h);for(const [n,p] of PALET
 const favColors=w=>Array.isArray(w?.colors)?w.colors.filter(isHex):[];
 const fmtTL=n=>Number(n).toLocaleString("tr-TR")+" TL";
 const has=(w,i)=>Array.isArray(w.interests)&&w.interests.includes(i);
+const ICON={"Kitap":"📚","Müzik":"🎵","Oyun":"🎮","Spor":"🏅","Bakım ve kozmetik":"💄","Mutfak":"🍳","Teknoloji":"💻","Ev ve dekorasyon":"🏡","Kırtasiye":"✏️","Moda ve aksesuar":"👜","Çay ve kahve":"☕","Atıştırmalık":"🍿","Bitki":"🪴","Sanat ve el işi":"🎨",
+ "Koşu":"🏃","Fitness":"🏋️","Yoga ve pilates":"🧘","Futbol":"⚽","Basketbol":"🏀","Voleybol":"🏐","Yüzme":"🏊","Bisiklet":"🚴","Tenis":"🎾","Doğa yürüyüşü":"🥾","Kayak ve snowboard":"🎿","Dövüş sporları":"🥊","Dans":"💃","Diğer":"✨",
+ "Roman":"📖","Polisiye":"🕵️","Fantastik":"🐉","Bilimkurgu":"🚀","Kişisel gelişim":"🌱","Tarih":"🏛️","Felsefe":"🤔","Şiir":"🪶","Çizgi roman ve manga":"💥",
+ "PlayStation":"🎮","Xbox":"🕹️","Nintendo":"🍄","Bilgisayar":"🖥️","Telefon":"📱","Kutu oyunları":"🎲","Yapboz":"🧩",
+ "Parfüm":"🌸","Cilt bakımı":"🧴","Makyaj":"💄","Saç bakımı":"💇","Banyo ve vücut":"🛁","Tıraş ürünleri":"🪒","Oje ve tırnak":"💅",
+ "Filtre kahve":"🫘","Türk kahvesi":"🫖","Espresso":"☕","Siyah çay":"🍵","Yeşil çay":"🍃","Bitki çayı":"🌿","Sıcak çikolata":"🍫",
+ "Kulaklık":"🎧","Akıllı saat":"⌚","Oyun aksesuarı":"🕹️","Akıllı ev":"💡","Fotoğraf ve kamera":"📷","Bilgisayar aksesuarı":"⌨️",
+ "Kullanışlı":"🛠️","Eğlenceli":"🎉","Duygusal":"💌","Bir deneyim":"🎟️",
+ "Yok":"🚫","Kedi":"🐱","Köpek":"🐶","Kuş":"🐦","Balık":"🐠"};
 // Sorular tek tek gelir; "if" olanlar yalnızca ilgili cevap verildiyse açılır
 const Q=[
  {k:"interests",t:"Nelerden hoşlanırsın?",h:"Birden fazla seçebilirsin. Seçtiklerine göre birkaç ek soru gelecek.",ty:"multi",o:INTERESTS,tip:"Hoşlandıkları"},
@@ -335,7 +344,7 @@ function renderSurvey(st){
   f.append(head);
   if(q.ty==="multi"||q.ty==="one"){
     const box=el("div",{className:"chips"});
-    q.o.forEach((t,i)=>{const inp=el("input",{type:q.ty==="multi"?"checkbox":"radio",name:"a",value:t,id:"a"+i});inp.checked=q.ty==="multi"?(Array.isArray(v)&&v.includes(t)):v===t;box.append(el("label",{},inp,el("span",{textContent:t})))});
+    q.o.forEach((t,i)=>{const inp=el("input",{type:q.ty==="multi"?"checkbox":"radio",name:"a",value:t,id:"a"+i});inp.checked=q.ty==="multi"?(Array.isArray(v)&&v.includes(t)):v===t;box.append(el("label",{},inp,el("span",{textContent:(ICON[t]?ICON[t]+" ":"")+t})))});
     f.append(box);
   }else if(q.ty==="colors"){
     const sel=(Array.isArray(v)?v.filter(isHex):[]).slice(0,3).map(h=>({base:h,adj:0}));
