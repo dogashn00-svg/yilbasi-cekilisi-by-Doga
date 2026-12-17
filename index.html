@@ -277,7 +277,7 @@ const GIFT=`<svg viewBox="0 0 200 190" aria-hidden="true"><rect x="22" y="80" wi
   ["🎲","Çekilişi başlat","Herkes anketi doldurunca organizatör çekilişi başlatır. Ortak bütçe, herkesin yazdığı bütçenin ortalamasıdır."],
   ["🎁","Paketini aç","Hediye paketine dokun, sana çıkan kişiyi gör. Kimin kime çıktığını yalnızca sen bilirsin; ona uygun hediye fikirleri de kartın altında."]];
  let i=0;
- const close=()=>{box.classList.add("out");setTimeout(()=>box.remove(),450)};
+ const close=()=>{try{localStorage.setItem("tanitim","goruldu")}catch(_){}box.classList.add("out");setTimeout(()=>box.remove(),450)};
  const draw=()=>{const [ic,t,d]=ST[i],last=i===ST.length-1;
   box.innerHTML="";const c=el("div",{className:"box"});
   const dots=el("div",{className:"dots"});ST.forEach((_,k)=>dots.append(el("i",{className:k===i?"on":""})));
@@ -290,7 +290,8 @@ const GIFT=`<svg viewBox="0 0 200 190" aria-hidden="true"><rect x="22" y="80" wi
  let x0=null;box.addEventListener("touchstart",e=>{x0=e.touches[0].clientX},{passive:true});
  box.addEventListener("touchend",e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)<50)return;if(dx<0&&i<ST.length-1){i++;draw()}else if(dx>0&&i>0){i--;draw()}});
  addEventListener("keydown",e=>{if(!box.isConnected||$("welcome"))return;if(e.key==="Escape")close();else if(e.key==="ArrowRight"&&i<ST.length-1){i++;draw()}else if(e.key==="ArrowLeft"&&i>0){i--;draw()}});
- draw()}
+ let seen=false;try{seen=localStorage.getItem("tanitim")==="goruldu"}catch(_){}
+ if(seen)box.remove();else draw()}
 // kardan adam: dokununca yıkılır, öyle kalır
 {const sm=$("snowman");let gone=false;try{gone=localStorage.getItem("kardanadam")==="yikildi"}catch(_){}
   if(gone)sm.classList.add("melt","done");
