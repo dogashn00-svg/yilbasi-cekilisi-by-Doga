@@ -140,6 +140,17 @@ select option{color:#1d2a22}
 .fbcard .chips button.on{background:var(--pine);color:#fff}
 .fbcard .cnt{font-size:12px;text-align:right;opacity:.6}
 .fbcard .fbmsg{min-height:20px;margin:6px 0 0;font-size:14px;font-weight:700}
+/* çekiliş açıklanırken Doğa ve kardan adam gizli; son sahnede Noel şapkası, ışıklar ve kutlama */
+body.closed .ground{visibility:hidden}
+.doga .shat{position:absolute;left:0;top:0;display:none;image-rendering:pixelated;pointer-events:none}
+body.final .doga .shat{display:block}
+.doga .dsay{position:absolute;left:50%;bottom:132px;transform:translate(-50%,6px);opacity:0;transition:opacity .25s,transform .25s;white-space:nowrap;pointer-events:none;font:800 15px/1 Nunito,system-ui,sans-serif;padding:7px 10px;background:#fff;color:#b3122e;box-shadow:0 0 0 2px #1d2b53,3px 3px 0 2px #1d2b5355}
+.doga .dsay::after{content:"";position:absolute;left:50%;top:100%;margin-left:-4px;width:8px;height:5px;background:#fff;box-shadow:2px 0 0 #1d2b53,-2px 0 0 #1d2b53,0 2px 0 #1d2b53}
+.doga.say .dsay{opacity:1;transform:translate(-50%,0)}
+.doga.named .dsay{opacity:0}
+.snowman .xmas{display:none}
+body.final .snowman .xmas{display:inline}
+.snowman.melt .xmas,.snowman.build .xmas{display:none!important}
 @media(prefers-reduced-motion:reduce){.snow{display:none}.lid{transition:none}.gift.wait svg,.gift.shake svg,.pcard.rise{animation:none}}
 .inv{display:flex;gap:8px}
 .inv input{flex:1;width:auto;font-size:14px;padding:8px 10px}
@@ -304,7 +315,7 @@ svg.px .sp{animation:blink 1.6s steps(1) infinite .8s}
   <section class="card" id="side"></section>
 </main>
 <footer>Kimin kime çıktığı hiçbir yerde listelenmez: her sonuç, sahibinin anahtarıyla şifrelenir ve yalnızca o kişi açabilir.<div><button id="out" class="ghost small" style="margin-top:10px;color:#ffe7ea;border-color:#ffffff55" hidden>Çıkış yap</button></div></footer>
-<div class="ground" id="ground"><div class="floor"></div><div class="mound" id="mound"></div><button class="snowman" id="snowman" aria-label="Kardan adam: dokunursan yıkılır"></button><button class="doga" id="doga" aria-label="Doğa: dokununca el sallar"><span class="dtag">Doğa<small>Yaratıcı</small></span><span class="dspr" id="dspr"></span><span class="dpuff"><i></i><i></i><i></i></span></button></div>
+<div class="ground" id="ground"><div class="floor"></div><div class="mound" id="mound"></div><button class="snowman" id="snowman" aria-label="Kardan adam: dokunursan yıkılır"></button><button class="doga" id="doga" aria-label="Doğa: dokununca el sallar"><span class="dtag">Doğa<small>Yaratıcı</small></span><span class="dspr" id="dspr"><svg class="shat" id="shat" viewBox="0 0 16 12" shape-rendering="crispEdges" aria-hidden="true"></svg></span><span class="dsay" id="dsay">Mutlu yıllaarrr!!!</span><span class="dpuff"><i></i><i></i><i></i></span></button></div>
 <button class="fbbtn" id="fbbtn" aria-label="Görüş ve öneri yaz" title="Görüş ve öneri yaz"></button>
 <div class="dialog" id="fbdlg" role="dialog" aria-modal="true" aria-labelledby="fbT"><div class="card fbcard"><h2 id="fbT">Görüşün değerli 💌</h2><p class="muted">Siteyle ilgili deneyimini, bir sorunu ya da önerini yaz. Mesajın doğrudan Doğa'ya iletilir.</p>
 <div class="chips" id="fbkind"><button type="button" class="on" data-k="öneri">💡 Öneri</button><button type="button" data-k="deneyim">💬 Deneyim</button><button type="button" data-k="sorun">🐞 Sorun</button></div>
@@ -363,6 +374,10 @@ const GIFT=pxs("gift");
 {const sm=$("snowman");
   {const L=SPR.snowman.layers,i=L.findIndex(l=>l[0]==="sm");if(i>=0){const rows=L[i][1],cut=(a,b)=>rows.map((r,y)=>y>=a&&y<=b?r:".".repeat(r.length));L.splice(i,1,["sm b1",cut(20,99)],["sm b2",cut(11,19)],["sm b3",cut(0,10)])}}
   sm.innerHTML=pxs("snowman");
+  {let r="";const C=["#ff3b5c","#ffd23f","#3ee07a","#4dabff"];let k=0;
+   const put=(pts)=>{for(const [x,y] of pts)r+=`<rect x="${x}" y="${y}" width="1" height="1" fill="#1f5a2c"/>`;pts.forEach(([x,y],i)=>{if(i%2===0){r+=`<rect class="l${k%3}" x="${x}" y="${y}" width="1" height="1" fill="${C[k%4]}"/>`;k++}})};
+   const a=[],b=[];for(let x=9;x<=15;x++)a.push([x,13+Math.round((x-9)*3/6)]);for(let x=7;x<=17;x++)b.push([x,23+Math.round(2.4*Math.sin(Math.PI*(x-7)/10))]);put(a);put(b);
+   sm.querySelector("svg").insertAdjacentHTML("beforeend",`<g class="xmas">${r}</g>`)}
   {const t=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 16" shape-rendering="crispEdges">${snowEdge(48,16,8,2.2,48,false)}</svg>`;document.querySelector(".ground .floor").style.backgroundImage=`url("data:image/svg+xml,${encodeURIComponent(t)}")`;
    let m="";const H=[2,4,5,7,8,9,10,11,11];for(let x=0;x<115;x++){const h=x<9?H[x]:x>105?H[114-x]:12;m+=`<rect x="${x}" y="${12-h}" width="1" height="${h}" fill="#fff"/>`;if(x%6===2)m+=`<rect x="${x}" y="${12-h}" width="1" height="1" fill="#c9d6e6"/>`}
    $("mound").style.backgroundImage=`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 115 12" preserveAspectRatio="none" shape-rendering="crispEdges">${m}</svg>`)}")`}
@@ -376,7 +391,13 @@ const DOGA_SPR="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAGH4AAACgCAMAAADp/A
  // 31-32 asılı, 33-36 düşme, 37-38 yere çakılma, 39-45 yerde oturma (başı dönmüş), 46-53 ayağa kalkma, 54-56 üzgün (başı bükük)
  const A={idle:{f:[0,0,0,0,0,0,0,0,0,0,1,2,3],ms:260},walk:{f:[11,12,13,14,15,16,17,18],ms:170},wave:{f:[8,9,10,9],ms:170},work:{f:[20,21],ms:260},hang:{f:[31,32],ms:320},fall:{f:[33,34,35,36],ms:110}};
  let mode="wander",tm=0,wt=0,pt=0,waving=false,base=()=>play(A.idle);
- const show=i=>{spr.style.backgroundPosition=`${-i*110}px 0`};
+ const HATP=[[54, 41, 43], [54, 42, 44], [54, 42, 43], [54, 42, 44], [54, 41, 44], [50, 39, 44], [55, 41, 43], [59, 39, 43], [54, 40, 45], [53, 41, 46], [56, 40, 46], [55, 51, 42], [55, 51, 41], [55, 52, 41], [54, 49, 42], [55, 50, 41], [54, 50, 41], [54, 50, 42], [53, 51, 42], [55, 56, 43], [57, 70, 45], [54, 79, 46], [52, 84, 45], [55, 44, 50], [52, 53, 48], [31, 62, 49], [29, 72, 49], [54, 51, 54], [55, 51, 55], [50, 52, 51], [54, 52, 54], [55, 45, 47], [54, 45, 47], [47, 52, 41], [47, 61, 41], [48, 64, 42], [50, 75, 43], [53, 83, 46], [51, 83, 47], [49, 80, 49], [47, 68, 57], [49, 77, 53], [50, 80, 49], [50, 80, 47], [52, 80, 48], [51, 80, 47], [53, 88, 46], [49, 90, 46], [45, 84, 48], [47, 72, 46], [47, 65, 45], [50, 52, 44], [54, 48, 45], [54, 48, 45], [52, 55, 47], [41, 61, 49], [42, 65, 48]],shat=$("shat");
+ {const P={R:"#d8263a",D:"#9c1528",W:"#ffffff",w:"#d9e2ee"},rows=["...........WW...", "..........WWWW..", "........RRWWW...", "........RRR.....", ".......RRRR.....", "......RRRRRD....", ".....RRRRRRD....", "....RRRRRRRRD...", "...RRRRRRRRRRD..", ".WWWWWWWWWWWWWW.", "WWWWWWWWWWWWWWWW", "wwwwwwwwwwwwwwww"];let r="";
+  rows.forEach((row,y)=>{for(let x=0;x<row.length;x++)if(P[row[x]])r+=`<rect x="${x}" y="${y}" width="1" height="1" fill="${P[row[x]]}"/>`});shat.innerHTML=r}
+ const show=i=>{spr.style.backgroundPosition=`${-i*110}px 0`;const h=HATP[i];if(h){const w=Math.round((h[2]+6)/16)*16,ps=w/16;shat.style.width=w+"px";shat.style.height=12*ps+"px";shat.style.transform=`translate(${h[0]-w/2}px,${h[1]+Math.round(9*ps/3)-12*ps+ps*3}px)`}};
+ // son sahnede ara ara "Mutlu yıllaarrr!!!"
+ let sayT=0;const sayNow=()=>{d.classList.add("say");clearTimeout(sayT);sayT=setTimeout(()=>d.classList.remove("say"),4000)};
+ let sayI=0;document.addEventListener("sahne",()=>{const f=document.body.classList.contains("final");if(f&&!sayI){setTimeout(sayNow,900);sayI=setInterval(sayNow,12000)}else if(!f&&sayI){clearInterval(sayI);sayI=0;d.classList.remove("say")}});
  function play(a,loop=true,done){clearTimeout(pt);let k=0;const step=()=>{show(a.f[k]);k++;if(k>=a.f.length){if(!loop){pt=setTimeout(()=>done&&done(),a.ms);return}k=0}pt=setTimeout(step,a.ms)};step()}
  const run=(f,ms,done)=>play({f,ms},false,done);
  const still=i=>{clearTimeout(pt);show(i)};
@@ -840,7 +861,7 @@ function tipsBox(p){
 // ---------- ana alan ----------
 function nightScene(){
   const night=!!(S.db&&S.group&&S.group.status==="drawn"&&isMember()&&S.target&&!S.editing);
-  document.body.classList.toggle("night",night);document.body.classList.toggle("closed",night&&!S.opened);
+  document.body.classList.toggle("night",night);document.body.classList.toggle("closed",night&&!S.opened);document.body.classList.toggle("final",night&&!!S.opened);document.dispatchEvent(new Event("sahne"));
   let d=$("deco");
   if(!(night&&S.opened)){d?.remove();return}
   if(d)return;
