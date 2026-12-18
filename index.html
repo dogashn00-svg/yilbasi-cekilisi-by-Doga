@@ -232,7 +232,7 @@ body.closed .kodbtn{display:none}
 .cdov .rvlist li:first-of-type{border-top:0}
 .cdov .rvlist li .ar{color:#f5c443;flex:none}
 .cdov .rvlist li b{font-weight:800}
-.cdov .rvlist li.me{color:#ffd86b}
+.cdov .rvlist li span:last-child{font-weight:800}
 .cdov .rvok{margin-top:18px;background:#f5c443;color:#1d2b53}
 @media(prefers-reduced-motion:reduce){.cdov .cdsanta,.cdov .cdsanta svg,.cdov .cdlights i,.cdov .cdside i,.cdov .cdn.pop{animation:none}.cdov .cdsanta{display:none}}
 /* sağ üst: Noel müziği aç/kapat */
@@ -1724,6 +1724,8 @@ function gunFmt(at){return new Date(at).toLocaleString("tr-TR",{weekday:"long",d
 function kalanFmt(ms){if(ms<=0)return "Açıklandı 🎉";const t=Math.ceil(ms/1000),g=Math.floor(t/86400),h=Math.floor(t%86400/3600),m=Math.floor(t%3600/60),sn=t%60;
   return (g?g+" gün ":"")+pad2(h)+":"+pad2(m)+":"+pad2(sn)}
 function localVal(at){const d=new Date(at);return d.getFullYear()+"-"+pad2(d.getMonth()+1)+"-"+pad2(d.getDate())+"T"+pad2(d.getHours())+":"+pad2(d.getMinutes())}
+// kişinin ankette seçtiği ilk sevdiği renk; lacivert zeminde okunsun diye koyuysa açılır
+function kisiRenk(id){const c=favColors(S.players.find(p=>p.id===id)?.wish)[0];if(!c)return "#ffffff";let x=c;for(let k=10;k<=90&&lum(x)<.18;k+=10)x=shade(c,k);return x}
 function acikKey(g,d){return "acik_"+g+"_"+(d?.drawnAt||0)}
 function acikYazildi(g,d){try{return localStorage.getItem("acikw_"+g+"_"+(d?.drawnAt||0))==="1"}catch(_){return false}}
 async function acikHepsi(g,r){if(!REVEAL||!r?._pairs)return;
@@ -1800,11 +1802,11 @@ function cdAc(g,d,sayim){
     if(!ps){inn.replaceChildren(el("p",{className:"cdt",textContent:title}),el("p",{className:"rvhint",style:"font-size:16px",textContent:"Sonuçlar şu an açılamadı. Birazdan grubun sayfasından tekrar dene."}),el("button",{className:"rvok",textContent:"Tamam",onclick:kapat}));return}
     try{localStorage.setItem(acikKey(g,d),"1")}catch(_){}
     const ben=ps.find(x=>x.ri===S.me),n=Number(d.n)||Object.keys(d.assign||{}).length;
-    const box=el("div",{className:"rvl"},el("p",{className:"cdt",textContent:title}),el("p",{className:"rvlab",style:"margin-top:14px",textContent:"SANA HEDİYE ALAN"}),el("div",{className:"rvbig",textContent:ben?ben.g:"🤫"}));
+    const box=el("div",{className:"rvl"},el("p",{className:"cdt",textContent:title}),el("p",{className:"rvlab",style:"margin-top:14px",textContent:"SANA HEDİYE ALAN"}),el("div",{className:"rvbig",textContent:ben?ben.g:"🤫",style:ben?"color:"+kisiRenk(ben.gi):""}));
     if(!ben)box.append(el("p",{className:"rvhint",textContent:"Sana hediye alan kişi çekilişten sonra siteye girmediği için adı henüz gelmedi."}));
     const ul=el("ul",{className:"rvlist"},el("h4",{textContent:"Kim kime aldı?"}));
     const rest=ps.filter(x=>x!==ben).sort((a,b)=>(b.gi===S.me)-(a.gi===S.me)||a.g.localeCompare(b.g,"tr"));
-    for(const x of rest){const me=x.gi===S.me;ul.append(el("li",{className:me?"me":""},el("b",{textContent:me?"Sen":x.g}),el("span",{className:"ar",textContent:"🎁 →"}),el("span",{textContent:x.r})))}
+    for(const x of rest){const me=x.gi===S.me;ul.append(el("li",{className:me?"me":""},el("b",{textContent:me?"Sen":x.g,style:"color:"+kisiRenk(x.gi)}),el("span",{className:"ar",textContent:"🎁 →"}),el("span",{textContent:x.r,style:"color:"+kisiRenk(x.ri)})))}
     const eks=n-ps.length;if(eks>0)ul.append(el("li",{style:"opacity:.75;font-weight:600;font-size:13px",textContent:`${eks} kişinin bilgisi henüz gelmedi (çekilişten sonra siteye girmediler).`}));
     if(rest.length||eks>0)box.append(ul);
     box.append(el("button",{className:"rvok",textContent:"Mutlu yıllar! 🎄",onclick:kapat}));
