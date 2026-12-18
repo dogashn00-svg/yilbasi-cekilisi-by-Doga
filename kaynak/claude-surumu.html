@@ -17,6 +17,8 @@ h1{font-size:clamp(34px,7vw,52px);color:#fff}
 h2{font-size:26px}
 header{width:100%;max-width:1000px;margin:0 auto;padding:36px 20px 8px;text-align:center;position:relative;z-index:1}
 h1 .by{display:block;font-size:.42em;font-weight:600;color:var(--gold);margin-top:4px}
+.homebtn{position:absolute;left:50%;top:6px;transform:translateX(-50%);z-index:20;min-height:0;padding:4px 12px;border-radius:999px;background:#fff8ec;color:#1d2b53;font:800 13px/1.2 Nunito,system-ui,sans-serif;box-shadow:0 2px 0 #0003;white-space:nowrap}
+.homebtn:hover{background:#fff}
 header p{color:#ffe7ea;margin:10px auto 0;max-width:34em}
 main{width:100%;max-width:1000px;margin:0 auto;padding:20px 20px 60px;display:grid;gap:20px;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);position:relative;z-index:1}
 @media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}}
@@ -242,6 +244,7 @@ body.closed .kodbtn{display:none}
 .cdov .rvlist li b{font-weight:800}
 .cdov .rvlist li span:last-child{font-weight:800}
 .cdov .rvok{margin-top:18px;background:#f5c443;color:#1d2b53}
+.cdov .cdhome{position:absolute;left:12px;top:max(18px,env(safe-area-inset-top));z-index:5;min-height:0;padding:6px 12px;border-radius:999px;background:#fff8ec;color:#1d2b53;font:800 13px/1.2 Nunito,system-ui,sans-serif;box-shadow:0 2px 0 #0003}
 .cdov .rvbtns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .cdov .rvok.ghost{background:transparent;color:#fff;border:2px solid #ffffff99}
 @media(prefers-reduced-motion:reduce){.cdov .cdsanta,.cdov .cdsanta svg,.cdov .cdlights i,.cdov .cdside i,.cdov .cdn.pop{animation:none}.cdov .cdsanta{display:none}}
@@ -582,6 +585,7 @@ svg.px .sp{animation:blink 1.6s steps(1) infinite .8s}
 <div class="welcome" id="welcome" role="status"><div><div class="em" id="wem"></div><div class="big">Hoş geldin!</div><p>Yılbaşı Çekilişi by Doğa</p></div></div>
 
 <header>
+  <button class="homebtn" id="homebtn" hidden aria-label="Ana sayfaya dön">🏠 Ana sayfa</button>
   <h1>Yılbaşı Çekilişi <span class="by">by Doğa</span></h1>
   <p id="sub">Kendi grubunu kur, arkadaşlarını davet et. Herkes kaydolunca çekiliş başlar ve sana kimin çıktığını yalnızca sen görürsün.</p>
   <div class="gbar" id="gbar"></div>
@@ -1517,8 +1521,7 @@ function renderStage(){
     // Gruplarım'dan açılınca: paket animasyonu yok; önce sana çıkan kişi, altında yalnızca gruptakilerin adları
     if(S.quick){const tp=S.players.find(p=>p.id===S.targetId)||members().find(p=>p.name===S.target);
       const names=el("div",{className:"qnames"});for(const p of members())names.append(el("span",{className:"qn"+(p.id===S.me?" me":""),textContent:p.name+(p.id===S.me?" (sen)":"")}));
-      const home=el("button",{className:"ghost",textContent:"🏠 Ana sayfaya dön"});home.onclick=goHome;
-      st.append(el("small",{className:"qkick",textContent:String(S.group.title||"Grup")}),...(REVEAL?[gunBox()]:[]),personCard(tp),el("h3",{className:"qh",textContent:`Gruptakiler (${members().length})`}),names,el("div",{className:"row",style:"margin:0"},home));
+      st.append(el("small",{className:"qkick",textContent:String(S.group.title||"Grup")}),...(REVEAL?[gunBox()]:[]),personCard(tp),el("h3",{className:"qh",textContent:`Gruptakiler (${members().length})`}),names);
       return}
     if(!S.opened){
       st.append(el("h2",{className:"rtitle",textContent:"Sana çıkan kişi"}));
@@ -1534,7 +1537,7 @@ function renderStage(){
       const card=personCard(tp);
       st.append(el("h2",{className:"rtitle",textContent:"Sana çıkan kişi"}),el("div",{className:"scene"},el("div",{className:"floatwrap"},card),box),el("p",{className:"muted",style:"margin:0",textContent:"Kimseye söyleme! Bu kartı yalnızca sen görüyorsun."}));
       if(S.justOpened){S.justOpened=false;card.classList.add("rise");setTimeout(scrollHint,1400)}
-      st.append(...[ideasBox(tp),tipsBox(tp)].filter(Boolean),el("div",{className:"row"},(()=>{const h=el("button",{textContent:"🏠 Ana sayfaya dön"});h.onclick=goHome;return h})(),editBtn("Kendi anketimi düzenle")))}
+      st.append(...[ideasBox(tp),tipsBox(tp)].filter(Boolean),el("div",{className:"row"},editBtn("Kendi anketimi düzenle")))}
     return;
   }
   if(isMember()){
@@ -1623,6 +1626,7 @@ const ALPH="abcdefghjkmnpqrstuvwxyz23456789";
 function newCode(){return [...crypto.getRandomValues(new Uint8Array(6))].map(b=>ALPH[b%ALPH.length]).join("")}
 
 function renderHeader(){
+  const hb=$("homebtn");if(hb){hb.hidden=!S.code;hb.onclick=goHome}
   const gb=$("gbar");gb.replaceChildren();
   if(!S.db)return;
   if(canInstall()){const a=el("button",{className:"gchat",textContent:"📲 Ana ekrana ekle"});a.onclick=installApp;gb.append(a)}
@@ -1831,10 +1835,11 @@ function cdAc(g,d,sayim){
     setTimeout(()=>{const r=sf.getBoundingClientRect();for(let k=0;k<10;k++){const p=el("i",{className:"poof"});const a=k/10*Math.PI*2;p.style.left=(r.left+r.width/2)+"px";p.style.top=(r.top+r.height/2)+"px";p.style.setProperty("--dx",Math.cos(a)*34+"px");p.style.setProperty("--dy",Math.sin(a)*34+"px");ov.append(p);setTimeout(()=>p.remove(),800)}},880);
     setTimeout(()=>{santa.classList.remove("down");santa.style.animation="none";void santa.offsetWidth;santa.style.animation=""},4500)});
   const x=el("button",{className:"cdx",textContent:"✕",ariaLabel:"Kapat"});
-  const inn=el("div",{className:"cdin"});ov.append(x,inn);
+  const hm=el("button",{className:"cdhome",textContent:"🏠 Ana sayfa",ariaLabel:"Ana sayfaya dön"});
+  const inn=el("div",{className:"cdin"});ov.append(x,hm,inn);
   let nt=null,dead=false;
   const kapat=()=>{dead=true;clearInterval(gt);clearTimeout(nt);ov.remove();CD.g=null;document.body.style.overflow=""};
-  x.onclick=kapat;
+  x.onclick=kapat;hm.onclick=()=>{kapat();goHome()};
   document.body.append(ov);document.body.style.overflow="hidden";
   const title=String(d.title||"Grup");
   const goster=async()=>{
@@ -1852,7 +1857,7 @@ function cdAc(g,d,sayim){
     for(const x of rest){const me=x.gi===S.me;ul.append(el("li",{className:me?"me":""},el("b",{textContent:me?"Sen":x.g,style:"color:"+kisiRenk(x.gi)}),el("span",{className:"ar",textContent:"🎁 →"}),el("span",{textContent:x.r,style:"color:"+kisiRenk(x.ri)})))}
     const eks=n-ps.length;if(eks>0)ul.append(el("li",{style:"opacity:.75;font-weight:600;font-size:13px",textContent:`${eks} kişinin bilgisi henüz gelmedi (çekilişten sonra siteye girmediler).`}));
     if(rest.length||eks>0)box.append(ul);
-    box.append(el("div",{className:"rvbtns"},el("button",{className:"rvok",textContent:"Mutlu yıllar! 🎄",onclick:kapat}),el("button",{className:"rvok ghost",textContent:"🏠 Ana sayfaya dön",onclick:()=>{kapat();goHome()}})));
+    box.append(el("button",{className:"rvok",textContent:"Mutlu yıllar! 🎄",onclick:kapat}));
     inn.replaceChildren(box);
   };
   if(!sayim){goster();return}
