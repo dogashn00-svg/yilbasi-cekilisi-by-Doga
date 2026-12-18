@@ -167,6 +167,10 @@ body.closed .drawsbtn{display:none}
 .dwlist .gic{width:34px;flex:none}
 .dwlist .info{flex:1;display:flex;flex-direction:column;line-height:1.25}
 .dwlist .t{font-size:13px;color:var(--soft)}
+.dwlist .dwcd{align-self:flex-start;margin-bottom:3px;padding:2px 8px;border-radius:8px;background:#1d2b53;color:#fff;font-size:12px;font-weight:800}
+.dwlist .dwcdw{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:3px}.dwlist .dwcdw .dwcd{margin:0}
+.dwlist .dwgo{min-height:0;padding:3px 10px;border-radius:9px;background:#f5c443;color:#1d2b53;font-size:12px}
+.dwlist .dwcd .cdtxt{color:#f5c443;font-variant-numeric:tabular-nums}
 .dwlist .who{font:800 20px/1.2 "Baloo 2",system-ui,sans-serif;color:#b3122e;overflow-wrap:anywhere}
 .dwlist li.gone{animation:dwgone .3s forwards}
 @keyframes dwgone{to{opacity:0;transform:translateX(60px)}}
@@ -191,6 +195,9 @@ body.closed .kodbtn{display:none}
 .gunbox .gset input{background:#fff8ec;color:#1d2b53;flex:1 1 180px;min-width:0;font:700 16px Nunito,system-ui,sans-serif;padding:8px 10px;border-radius:10px;border:0}
 .gunbox .gset button{min-height:0;padding:8px 14px}
 .gunbox .gset button.ghost{background:transparent;color:#fff;border-color:#ffffff99}
+.gunbox .gwait{margin:8px 0 0;font-weight:800;color:#ffd86b}
+.gunbox .gnow{margin-top:8px;color:#fff;border-color:#ffffff99}
+.cdov .cdwait{margin:26px 0 0;font-weight:800;font-size:18px;line-height:1.5;color:#ffd86b;white-space:pre-line}
 .gunbox button.gopen{margin-top:10px;background:#f5c443;color:#1d2b53}
 /* geri sayım ve açıklama ekranı */
 .cdov{position:fixed;inset:0;z-index:60;overflow:hidden;background:radial-gradient(circle at 50% 30%,#22386e,#0c1430 70%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;touch-action:manipulation}
@@ -235,7 +242,13 @@ body.closed .kodbtn{display:none}
 .cdov .rvlist li b{font-weight:800}
 .cdov .rvlist li span:last-child{font-weight:800}
 .cdov .rvok{margin-top:18px;background:#f5c443;color:#1d2b53}
+.cdov .rvbtns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.cdov .rvok.ghost{background:transparent;color:#fff;border:2px solid #ffffff99}
 @media(prefers-reduced-motion:reduce){.cdov .cdsanta,.cdov .cdsanta svg,.cdov .cdlights i,.cdov .cdside i,.cdov .cdn.pop{animation:none}.cdov .cdsanta{display:none}}
+/* sohbet: grup sohbetinin üstünde hediyeleşme geri sayımı */
+.chcd{flex:none;display:flex;justify-content:center;align-items:baseline;gap:4px;padding:7px 12px;background:#1d2b53;color:#fff;font-weight:800;font-size:14px;cursor:default}
+.chcd .chcdb{min-height:0;margin-left:8px;padding:3px 10px;border-radius:9px;background:#f5c443;color:#1d2b53;font-size:13px}
+.chcd .cdtxt{color:#f5c443;font:800 16px "Baloo 2",Nunito,system-ui,sans-serif;font-variant-numeric:tabular-nums}
 /* sağ üst: Noel müziği aç/kapat */
 .nmbtn{position:absolute;right:10px;top:138px;z-index:20;width:42px;height:42px;min-height:0;padding:0;border-radius:12px;background:#fff8ec;box-shadow:0 3px 0 #0003;display:grid;place-items:center;font-size:21px;line-height:1}
 .nmbtn:hover{background:#fff}
@@ -590,7 +603,7 @@ svg.px .sp{animation:blink 1.6s steps(1) infinite .8s}
 <div class="dialog" id="ddlg" role="dialog" aria-modal="true" aria-labelledby="ddT"><div class="card gcard"><h2 id="ddT">🎁 Çekilişlerim</h2><p class="muted" style="margin:4px 0 0">Hangi grupta kime hediye alacağını burada hatırla. Silmek için satırı sağa kaydır.</p><div id="dwl"></div><div class="row"><button class="ghost" id="ddNo">Kapat</button></div></div></div>
 <div class="chat" id="chat" role="dialog" aria-modal="true" aria-labelledby="chTitle" hidden><div class="chwrap">
 <div class="chtop"><button class="chb" id="chBack" aria-label="Geri">←</button><span class="chav" id="chAv" hidden></span><div class="chtt"><b id="chTitle">Sohbetler</b><small id="chSub"></small></div><button class="chb" id="chNotif" title="Bildirimleri aç" aria-label="Bildirimleri aç">🔔</button></div>
-<div class="chlist" id="chList"></div><div class="chmsgs" id="chMsgs" hidden></div>
+<div class="chcd" id="chCd" hidden></div><div class="chlist" id="chList"></div><div class="chmsgs" id="chMsgs" hidden></div>
 <form class="chform" id="chForm" hidden><textarea id="chTxt" rows="1" maxlength="800" placeholder="Mesaj yaz…" aria-label="Mesaj" enterkeyhint="send"></textarea><button id="chSend" aria-label="Gönder">➤</button></form>
 </div></div>
 <div class="dialog" id="kdlg" role="dialog" aria-modal="true" aria-labelledby="kdT"><div class="card gcard"><h2 id="kdT">🔑 İpucu</h2><p class="muted" style="margin:4px 0 0">Sana verilen gizli kodu yaz; sadece sana özel sayfa açılır 🤫</p><form id="kodForm" autocomplete="off"><input class="kodin" id="kodIn" maxlength="40" placeholder="KOD" aria-label="Gizli kod" autocapitalize="characters" spellcheck="false" enterkeyhint="go"><p class="kodmsg" id="kodMsg" aria-live="polite"></p><div class="row"><button type="button" class="ghost" id="kdNo">Kapat</button><button id="kdYes">Aç</button></div></form></div></div>
@@ -637,7 +650,7 @@ const GIFT=pxs("gift");
   ["#drawsbtn","Çekilişlerim","Sol üstteki hediye paketi simgesinde, hangi grupta kime hediye alacağın listelenir. Çekiliş ekranından ana sayfaya dönünce kendiliğinden eklenir; silmek için satırı sağa kaydır."],
   ["i_people","Gruplarım","İstediğin kadar grup kurup katılabilirsin. Soldaki “Gruplar” simgesinde bir gruba dokun: grubu aç, gruptan çık ya da (organizatörsen) grubu sil. Biri çekilişten sonra çıkarsa kalanlar arasında çekiliş yenilenir."],
   ...(CHAT?[["#chatico","Sohbetler","Soldaki “Sohbet” simgesinde her grubun sohbeti var. Çekilişten sonra hediye alacağın kişiye tuhaf isimli gizli bir elf olarak adın görünmeden yazabilirsin; sana hediye alan kişi de elf kılığında sana yazabilir. Mesajının altında ✓ gönderildi, ✓✓ karşıya ulaştı, mavi ✓✓ okundu demek; karşındaki yazarken “yazıyor…” görürsün."]]:[]),
-  ...(REVEAL?[["santa","Hediyeleşme günü","Organizatör grup sayfasında hediyeleşme günü ve saatini seçer; herkes geri sayımı görür. O saat gelince sitede olan herkesin ekranında 10'dan geri sayım başlar, Noel Baba hediye fırlatır (dokunursan düşer!), konfeti patlar ve önce sana kimin hediye aldığı, altında da grupta kimin kime aldığı açıklanır."]]:[]),
+  ...(REVEAL?[["santa","Hediyeleşme günü","Grubu kurarken ya da sonra grup sayfasından organizatör hediyeleşme günü ve saatini seçer (istersen boş bırakabilirsin). Geri sayım grup sayfasının en üstünde ve grup sohbetinin üstünde görünür. O saat gelince gruptaki herkesin sitede olması beklenir (gelmeyenlerin adı ekranda ve 🔔 bildirimlerde yazar). Herkes gelince herkesin ekranında aynı anda 10'dan geri sayım başlar, Noel Baba hediye fırlatır (dokunursan düşer!), konfeti patlar ve önce sana kimin hediye aldığı, altında da grupta kimin kime aldığı açıklanır. Sonra grup sayfasındaki, Çekilişler listesindeki ya da grup sohbetindeki “Sonucu gör” ile istediğin zaman tekrar bakabilirsin."]]:[]),
   ["#kodbtn","İpucu","Sağ üstteki 🔑 “İpucu”ya dokun ve sana verilen gizli kodu yaz. Her kod, sadece o kodu bilenlerin görebildiği ayrı bir sayfa açar."],
   ["#nmbtn","Müzik","Siteye ilk dokunduğunda arkada kısık sesle Noel şarkıları çalmaya başlar. Sağ üstteki 🎵 “Müzik” düğmesiyle kapatıp açabilirsin; seçimin hatırlanır."],
   ...(CHAT?[["#appico","Ana ekrana ekle","Üstteki “📲 Ana ekrana ekle” ile siteyi telefonuna uygulama gibi ekle; tek dokunuşla açılır."+(PUSH?" Sonra Sohbetler'deki 🔔'ye dokunursan yeni mesajlar ve çekiliş haberleri uygulama kapalıyken bile bildirim olarak gelir.":"")]]:[]),
@@ -834,6 +847,7 @@ function renderSide(){
   if(!S.group)return;
   sd.hidden=!!(S.quick&&S.group.status==="drawn"&&isMember());if(sd.hidden)return;
   const ms=members();
+  if(REVEAL&&isMember()){const gb=gunBox();gb.style.marginTop="0";gb.style.marginBottom="18px";sd.append(gb)}
   sd.append(el("h2",{textContent:"Katılımcılar"}),
     el("div",{className:"row",style:"justify-content:flex-start;align-items:baseline;gap:8px"},el("span",{className:"count",textContent:ms.length}),el("span",{className:"muted",textContent:"kişi kayıtlı"})));
   const ul=el("ul");
@@ -856,7 +870,6 @@ function renderSide(){
       el("p",{className:"hint",style:"margin:8px 0 0"},"Ya da grup kodunu söyle: ",el("span",{className:"code",textContent:S.code}))));
   }
   if(S.group.status==="drawn"&&budgetBox())sd.append(el("div",{style:"margin-top:16px"},budgetBox()));
-  if(REVEAL&&isMember())sd.append(gunBox());
   if(!isOrg())return;
   const ad=el("div");
   ad.append(el("p",{className:"muted",style:"margin:18px 0 0;font-size:14px",textContent:"Bu grubun organizatörü sensin."}));
@@ -950,7 +963,7 @@ function scanNotes(){
     const d=g===S.gid&&S.group?S.group:S.myGroups[g];if(!d)continue;
     const kick=Array.isArray(d.kicked)?d.kicked:[];
     const m={};for(const p of S.players)if(p.groups.includes(g)&&!kick.includes(p.id))m[p.id]=[p.name,!!p.wish];
-    const cur={t:String(d.title||"Grup"),st:d.status||"open",dr:d.drawnAt||0,m},old=n.seen[g];
+    const cds=REVEAL?cdDurum(d):"",cur={t:String(d.title||"Grup"),st:d.status||"open",dr:d.drawnAt||0,m,cd:cds==="bekle"?"b":cds==="acik"?"a":""},old=n.seen[g];
     if(old&&cur.st!=="deleted"&&cur.dr<old.dr)continue; // eski (önbellekteki) kayıt: atla
     if(JSON.stringify(cur)===JSON.stringify(old))continue;
     n.seen[g]=cur;ch=true;
@@ -962,6 +975,8 @@ function scanNotes(){
     for(const id in cur.m)if(old.m?.[id]&&cur.m[id][1]&&!old.m[id][1]&&id!==S.me)add(`${cur.m[id][0]} hediye anketini doldurdu.`);
     if(cur.st==="drawn"&&old.st!=="drawn")add("Çekiliş yapıldı! Sana kimin çıktığına bak.");
     else if(cur.st==="drawn"&&cur.dr>old.dr)add(`Çekiliş yeniden yapıldı${d.redraw?.name?` (${d.redraw.name} ayrıldığı için)`:""}. Sana çıkan kişi değişmiş olabilir.`);
+    if(cur.cd==="b"&&old.cd!=="b"&&d.assign?.[S.me]){const bk=cdBekleyen(d);add(bk.length?`Hediyeleşme zamanı geldi! 🎄 Geri sayımın başlaması için ${bk.join(", ")} bekleniyor.`:"Hediyeleşme zamanı geldi! 🎄 Herkes burada, geri sayım başlıyor.")}
+    if(cur.cd==="a"&&old.cd!=="a"&&d.assign?.[S.me])add("Hediyeleşme sonuçları açıklandı! 🎉 Kimin kime aldığına bak.");
     if(old.st==="drawn"&&cur.st==="open")add(d.cancel?.name?`${d.cancel.name} ayrıldı; kişi sayısı 3'ün altına düştüğü için çekiliş iptal edildi.`:"Çekiliş sıfırlandı, kayıtlar yeniden açık.");
   }
   if(ch){n.list=n.list.slice(0,80);nSave();renderBadges()}
@@ -1106,7 +1121,11 @@ function fillDraws(){
   for(const it of myDraws||[]){
     const del=el("button",{className:"del",textContent:"🗑 Sil",tabIndex:-1});
     const ic=el("span",{className:"gic"});ic.innerHTML=GIFT;
-    const dt=new Date(it.at);const row=el("div",{className:"rowx"},ic,el("span",{className:"info"},el("span",{className:"t",textContent:`${it.title}${isNaN(dt)?"":" · "+dt.toLocaleDateString("tr-TR",{day:"numeric",month:"long",year:"numeric"})}`}),el("span",{className:"who",textContent:it.target})),el("span",{className:"swh",textContent:"⇢",ariaHidden:"true"}));
+    const dt=new Date(it.at);const [dg,dd]=String(it.k||"").split(":"),gd=dg===S.gid&&S.group?S.group:S.myGroups[dg],ra=REVEAL&&gd&&String(gd.drawnAt||0)===dd?Number(gd.revealAt)||0:0;
+    const cd=ra?(()=>{const w=el("span",{className:"dwcd"},el("span",{textContent:"🎁 "}),cdSpan(dg,1));
+      if(cdDurum(gd)==="acik"&&gd.assign?.[S.me]){const g=el("button",{className:"dwgo",textContent:"Sonucu gör 🎉"});g.onpointerdown=e=>e.stopPropagation();g.onclick=e=>{e.stopPropagation();$("ddlg").classList.remove("on");cdAc(dg,gd,false)};return el("span",{className:"dwcdw"},w,g)}
+      return w})():"";
+    const row=el("div",{className:"rowx"},ic,el("span",{className:"info"},cd,el("span",{className:"t",textContent:`${it.title}${isNaN(dt)?"":" · "+dt.toLocaleDateString("tr-TR",{day:"numeric",month:"long",year:"numeric"})}`}),el("span",{className:"who",textContent:it.target})),el("span",{className:"swh",textContent:"⇢",ariaHidden:"true"}));
     const li=el("li",{},del,row);
     let x0=null,dx=0,open=false,pid=null;
     const set=v=>{row.style.transform=v?`translateX(${v}px)`:"";};
@@ -1381,8 +1400,12 @@ function ideasBox(p){
   return box;
 }
 const REDUCE=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function paketKey(){return "paket_"+S.gid+"_"+(S.group?.drawnAt||0)}
+function paketAcildi(){try{localStorage.setItem(paketKey(),"1")}catch(_){}}
+function paketAcikMi(){try{if(localStorage.getItem(paketKey())==="1")return true}catch(_){}return !!myDraws?.some(x=>x.k===S.gid+":"+(S.group?.drawnAt||0))}
 function openGift(g){
   if(S.animating)return;
+  paketAcildi();
   if(REDUCE){S.opened=true;S.justOpened=true;renderStage();return}
   S.animating=true;g.classList.remove("wait");g.classList.add("shake");
   setTimeout(()=>{g.classList.remove("shake");g.classList.add("pop");
@@ -1495,7 +1518,7 @@ function renderStage(){
     if(S.quick){const tp=S.players.find(p=>p.id===S.targetId)||members().find(p=>p.name===S.target);
       const names=el("div",{className:"qnames"});for(const p of members())names.append(el("span",{className:"qn"+(p.id===S.me?" me":""),textContent:p.name+(p.id===S.me?" (sen)":"")}));
       const home=el("button",{className:"ghost",textContent:"🏠 Ana sayfaya dön"});home.onclick=goHome;
-      st.append(el("small",{className:"qkick",textContent:String(S.group.title||"Grup")}),personCard(tp),el("h3",{className:"qh",textContent:`Gruptakiler (${members().length})`}),names,el("div",{className:"row",style:"margin:0"},home));
+      st.append(el("small",{className:"qkick",textContent:String(S.group.title||"Grup")}),...(REVEAL?[gunBox()]:[]),personCard(tp),el("h3",{className:"qh",textContent:`Gruptakiler (${members().length})`}),names,el("div",{className:"row",style:"margin:0"},home));
       return}
     if(!S.opened){
       st.append(el("h2",{className:"rtitle",textContent:"Sana çıkan kişi"}));
@@ -1572,16 +1595,19 @@ function renderHome(st){
     st.append(el("h2",{textContent:"Yeni bir grup kur"}),tree());
     if(own)st.append(el("p",{className:"muted",style:"margin:0",textContent:"Eski grupların “Gruplarım” ve hediye paketi simgesinde duruyor."}));
     const f=el("form");
-    f.innerHTML=`<label for="gtitle">Grubun adı</label><input id="gtitle" maxlength="50" placeholder="Örn. Ofis 2027 çekilişi" required><div style="height:12px"></div><label for="oname">Senin adın</label><input id="oname" autocomplete="given-name" maxlength="40" placeholder="Örn. Ayşe" required><div class="row"><button type="submit">Yeni grup kur</button></div><p class="msg" id="gmsg"></p>`;
+    f.innerHTML=`<label for="gtitle">Grubun adı</label><input id="gtitle" maxlength="50" placeholder="Örn. Ofis 2027 çekilişi" required><div style="height:12px"></div><label for="gdate">Hediyeleşme günü <span class="muted" style="font-weight:600">(isteğe bağlı)</span></label><input id="gdate" type="datetime-local"><p class="hint" style="margin:4px 0 0;font-size:13px">Boş bırakabilirsin; sonra grup sayfasından da seçebilirsin. O saatte geri sayım biter ve kimin kime aldığı açıklanır.</p><div style="height:12px"></div><label for="oname">Senin adın</label><input id="oname" autocomplete="given-name" maxlength="40" placeholder="Örn. Ayşe" required><div class="row"><button type="submit">Yeni grup kur</button></div><p class="msg" id="gmsg"></p>`;
     st.append(f);$("oname").value=myName();
+    $("gdate").min=localVal(Date.now());
     f.onsubmit=async e=>{e.preventDefault();const t=$("gtitle").value.trim().slice(0,50),n=cleanName($("oname").value);if(!t||!n)return;
+      const dv=$("gdate").value,ra=dv?new Date(dv).getTime():null;
+      if(dv&&!(ra>Date.now()+30000)){$("gmsg").textContent="Hediyeleşme günü ileri bir tarih ve saat olmalı (ya da boş bırak).";return}
       f.querySelector("button").disabled=true;
       try{
         const code=newCode();
         const first=!(await S.db.doc("groups/"+S.me).get()).exists,gid=first?S.me:S.me+"_"+code;
-        await S.db.doc("groups/"+gid).set({code,title:t,status:"open",kicked:[],assign:{},at:Date.now()});
+        await S.db.doc("groups/"+gid).set({code,title:t,status:"open",kicked:[],assign:{},at:Date.now(),...(ra?{revealAt:ra}:{})});
         await joinGroup(gid,n);
-        S.myGroups[gid]={code,title:t,status:"open"};
+        S.myGroups[gid]={code,title:t,status:"open",...(ra?{revealAt:ra}:{})};
         S.justCreated=true;
         location.hash="g-"+code;
       }catch(err){f.querySelector("button").disabled=false;$("gmsg").textContent=/permission|insufficient/i.test(String(err?.code||err?.message||""))?"Yeni grup kurulamadı: sitenin Firebase güvenlik kurallarının güncellenmesi gerekiyor.":"Grup kurulamadı. Bağlantını kontrol edip tekrar dene."}
@@ -1719,6 +1745,19 @@ function kisiRenk(id){const c=favColors(S.players.find(p=>p.id===id)?.wish)[0];i
 function acikRef(g,u){return S.db.doc(MULTI?"acik/"+g+"/p/"+u:"acik/"+g+"__"+u)}
 async function acikListe(g){if(MULTI){const q=await S.db.collection("acik/"+g+"/p").get();return q.docs.map(x=>({gi:x.id,...x.data()}))}
   const q=await S.db.collection("acik").get();return q.docs.filter(x=>x.id.startsWith(g+"__")).map(x=>({gi:x.id.slice(g.length+2),...x.data()}))}
+// durum: once (saat gelmedi) · bekle (saat geldi, herkesin sitede olması bekleniyor) · sayim (10'dan geri sayım) · acik (açıklandı)
+// herkes çevrimiçi olunca organizatörün sayfası grubun cdAt alanına geri sayımın biteceği anı yazar; herkes aynı ana sayar
+function grp(g){return g===S.gid&&S.group?S.group:S.myGroups[g]}
+function cdDurum(d){const ra=Number(d?.revealAt)||0;if(!ra)return "yok";const now=Date.now();if(now<ra)return "once";if(d.status!=="drawn")return "cekilis";
+  const ce=Number(d.cdAt)||0;if(!ce||ce<ra)return "bekle";return now<ce?"sayim":"acik"}
+function cdBekleyen(d){return Object.keys(d?.assign||{}).filter(id=>id!==S.me&&!S.online.has(id)).map(id=>S.players.find(p=>p.id===id)?.name||"Biri")}
+function cdYazi(d){const s=cdDurum(d);return s==="once"?kalanFmt(d.revealAt-Date.now()):s==="bekle"?"Herkes bekleniyor ⏳":s==="sayim"?"Geri sayım başladı!":s==="acik"?"Açıklandı 🎉":s==="cekilis"?"Çekiliş bekleniyor":""}
+function cdMetin(g,u){const d=grp(g);return (u&&cdDurum(d)==="once"?"Hediyeleşmeye ":"")+cdYazi(d)}
+function cdSpan(g,u){const s=el("span",{className:"cdtxt",textContent:cdMetin(g,u)});s.dataset.g=g;if(u)s.dataset.u="1";return s}
+async function cdBaslat(g){const d=grp(g);if(!d||!ownsG(g))return;const nd={...d,cdAt:Date.now()+11500};
+  try{await S.db.doc("groups/"+g).set(nd);S.myGroups[g]=nd;if(g===S.gid)S.group=nd}catch(_){}}
+// saati yaklaşan ya da gelen grupları canlı izle (geri sayımın başladığını herkes hemen görsün)
+function cdIzle(g,d){if(CD.sub[g]||!d?.code)return;try{CD.sub[g]=S.db.collection("groups").where("code","==",d.code).onSnapshot(s=>{const x=s.docs.find(y=>y.id===g);if(x){S.myGroups[g]=x.data()}},()=>{})}catch(_){CD.sub[g]=1}}
 function acikKey(g,d){return "acik_"+g+"_"+(d?.drawnAt||0)}
 function acikYazildi(g,d){try{return localStorage.getItem("acikw_"+g+"_"+(d?.drawnAt||0))==="1"}catch(_){return false}}
 async function acikHepsi(g,r){if(!REVEAL||!r?._pairs)return;
@@ -1729,8 +1768,12 @@ async function acikBen(g,d,o){if(!REVEAL||!g||!d?.drawnAt||!o?.id||acikYazildi(g
 function gunBox(){
   const at=Number(S.group.revealAt)||0,box=el("div",{className:"gunbox"});
   box.append(el("h3",{textContent:"🎁 Hediyeleşme günü"}));
-  if(at){box.append(el("p",{className:"gdt",textContent:gunFmt(at)}));const c=el("span",{className:"cdtxt",textContent:kalanFmt(at-Date.now())});c.dataset.at=at;box.append(c);
-    if(at<=Date.now()&&S.group.status==="drawn"){const b=el("button",{className:"gopen",textContent:"Kim kime aldı? 🎉"});b.onclick=()=>cdAc(S.gid,S.group,false);box.append(b)}}
+  const st=cdDurum(S.group);
+  if(at){box.append(el("p",{className:"gdt",textContent:gunFmt(at)}),cdSpan(S.gid));
+    if(st==="bekle"){const bk=cdBekleyen(S.group);
+      box.append(el("p",{className:"gwait",textContent:bk.length?"Geri sayımın başlaması için bekleniyor: "+bk.join(", "):"Herkes burada! Geri sayım başlıyor…"}));
+      if(isOrg()&&bk.length){const b=el("button",{className:"small ghost gnow",textContent:"Beklemeden başlat"});b.onclick=()=>ask("Beklemeden başlasın mı?",`${bk.join(", ")} şu an sitede değil. Geri sayım şimdi herkes için başlar.`,()=>cdBaslat(S.gid));box.append(b)}}
+    if(st==="acik"&&S.group.assign?.[S.me]){const b=el("button",{className:"gopen",textContent:"Sonucu gör 🎉"});b.onclick=()=>cdAc(S.gid,S.group,false);box.append(b)}}
   else box.append(el("p",{className:"gdt",textContent:isOrg()?"Henüz seçmedin.":"Organizatör henüz seçmedi."}));
   if(isOrg()){
     const inp=el("input",{type:"datetime-local",ariaLabel:"Hediyeleşme tarihi ve saati",value:at?localVal(at):"",min:localVal(Date.now())});
@@ -1738,25 +1781,32 @@ function gunBox(){
     sv.onclick=async()=>{const v=new Date(inp.value).getTime();
       if(!Number.isFinite(v)){ask("Tarih seç","Önce tarih ve saati seç.",null);return}
       if(v<Date.now()+30000){ask("Bu saat geçmiş","Hediyeleşme günü ileri bir tarih ve saat olmalı.",null);return}
-      sv.disabled=true;try{await saveGroup({revealAt:v})}catch(e){ask("Kaydedilemedi","İnternet bağlantını kontrol edip tekrar dene.",null)}sv.disabled=false};
+      sv.disabled=true;try{await saveGroup({revealAt:v,cdAt:null})}catch(e){ask("Kaydedilemedi","İnternet bağlantını kontrol edip tekrar dene.",null)}sv.disabled=false};
     const row=el("div",{className:"gset"},inp,sv);
-    if(at){const rm=el("button",{className:"small ghost",textContent:"Kaldır"});rm.onclick=()=>ask("Hediyeleşme günü kaldırılsın mı?","Geri sayım ve açıklama iptal olur.",()=>saveGroup({revealAt:null}).catch(()=>{}));row.append(rm)}
+    if(at){const rm=el("button",{className:"small ghost",textContent:"Kaldır"});rm.onclick=()=>ask("Hediyeleşme günü kaldırılsın mı?","Geri sayım ve açıklama iptal olur.",()=>saveGroup({revealAt:null,cdAt:null}).catch(()=>{}));row.append(rm)}
     box.append(row);
   }
-  box.append(el("p",{className:"hint",textContent:"O saatte sitede olan herkesin ekranında 10'dan geri sayım başlar; sonra kimin kime hediye aldığı herkese açıklanır. O ana kadar liste kimseye açılmaz."}));
+  box.append(el("p",{className:"hint",textContent:"Saat gelince gruptaki herkesin sitede olması beklenir; herkes gelince herkesin ekranında aynı anda 10'dan geri sayım başlar ve kimin kime hediye aldığı açıklanır. O ana kadar liste kimseye açılmaz."}));
   return box;
 }
 // sitede açık her grubum: hediyeleşme saati gelince geri sayım, geçtiyse bir kere açıklama
-const CD={g:null,shown:{}};
+const CD={g:null,shown:{},sub:{},sig:"",bas:{}};
 function cdGroups(){const o={...S.myGroups};if(S.gid&&S.group)o[S.gid]=S.group;
   return Object.entries(o).filter(([g,d])=>d&&d.status==="drawn"&&Number(d.revealAt)>0&&d.assign&&d.assign[S.me])}
 function cdTick(){
-  document.querySelectorAll(".cdtxt[data-at]").forEach(e=>{const t=kalanFmt(+e.dataset.at-Date.now());if(e.textContent!==t){e.textContent=t;if(t.startsWith("Açıklandı"))setTimeout(()=>render(),400)}});
-  if(!REVEAL||!S.db||!S.me||CD.g||document.hidden)return;
-  for(const [g,d] of cdGroups()){const k=acikKey(g,d),rem=d.revealAt-Date.now();
-    if(rem>0&&rem<=10500&&!CD.shown[k]){CD.shown[k]=1;cdAc(g,d,true);return}
+  document.querySelectorAll(".cdtxt[data-g]").forEach(e=>{const t=cdMetin(e.dataset.g,e.dataset.u);if(e.textContent!==t)e.textContent=t});
+  if(!REVEAL||!S.db||!S.me)return;
+  const gs=cdGroups(),sig=gs.map(([g,d])=>g+cdDurum(d)).join();
+  if(sig!==CD.sig){const ilk=!CD.sig;CD.sig=sig;if(!ilk)setTimeout(()=>{render();if($("ddlg").classList.contains("on"))fillDraws()},200)}
+  for(const [g,d] of gs){const st=cdDurum(d);
+    if(st==="bekle"||st==="sayim"||(st==="once"&&d.revealAt-Date.now()<15*60000))cdIzle(g,d);
+    // organizatör: herkes sitedeyse geri sayımı herkes için başlat
+    if(st==="bekle"&&ownsG(g)&&!cdBekleyen(d).length&&!(CD.bas[g]>Date.now()-8000)){CD.bas[g]=Date.now();cdBaslat(g)}}
+  if(CD.g||document.hidden||document.querySelector(".welcome,.intro:not(.out)"))return;
+  for(const [g,d] of gs){const st=cdDurum(d),k=acikKey(g,d);
+    if((st==="bekle"||st==="sayim")&&!CD.shown[k+st]){CD.shown[k+st]=1;cdAc(g,d,true);return}
     let seen=false;try{seen=localStorage.getItem(k)==="1"}catch(_){}
-    if(rem<=0&&!seen&&!CD.shown[k]&&!document.querySelector(".welcome,.intro:not(.out)")){CD.shown[k]=1;cdAc(g,d,false);return}}
+    if(st==="acik"&&!seen&&!CD.shown[k]){CD.shown[k]=1;cdAc(g,d,false);return}}
 }
 // gruplar arka planda: tarihi yakın olanları dakikada bir tazele, sonucunu henüz yazmayanlar kendi satırını yazsın
 async function cdYenile(){if(!REVEAL||!S.db||!S.me)return;
@@ -1796,22 +1846,27 @@ function cdAc(g,d,sayim){
     try{localStorage.setItem(acikKey(g,d),"1")}catch(_){}
     const ben=ps.find(x=>x.ri===S.me),n=Number(d.n)||Object.keys(d.assign||{}).length;
     const box=el("div",{className:"rvl"},el("p",{className:"cdt",textContent:title}),el("p",{className:"rvlab",style:"margin-top:14px",textContent:"SANA HEDİYE ALAN"}),el("div",{className:"rvbig",textContent:ben?ben.g:"🤫",style:ben?"color:"+kisiRenk(ben.gi):""}));
-    if(!ben)box.append(el("p",{className:"rvhint",textContent:"Sana hediye alan kişi çekilişten sonra siteye girmediği için adı henüz gelmedi."}));
+    if(!ben)box.append(el("p",{className:"rvhint",textContent:"Bu çekiliş hediyeleşme günü özelliğinden önce yapıldığı ve sana hediye alan kişi o zamandan beri siteye girmediği için adı gelmedi."}));
     const ul=el("ul",{className:"rvlist"},el("h4",{textContent:"Kim kime aldı?"}));
     const rest=ps.filter(x=>x!==ben).sort((a,b)=>(b.gi===S.me)-(a.gi===S.me)||a.g.localeCompare(b.g,"tr"));
     for(const x of rest){const me=x.gi===S.me;ul.append(el("li",{className:me?"me":""},el("b",{textContent:me?"Sen":x.g,style:"color:"+kisiRenk(x.gi)}),el("span",{className:"ar",textContent:"🎁 →"}),el("span",{textContent:x.r,style:"color:"+kisiRenk(x.ri)})))}
     const eks=n-ps.length;if(eks>0)ul.append(el("li",{style:"opacity:.75;font-weight:600;font-size:13px",textContent:`${eks} kişinin bilgisi henüz gelmedi (çekilişten sonra siteye girmediler).`}));
     if(rest.length||eks>0)box.append(ul);
-    box.append(el("button",{className:"rvok",textContent:"Mutlu yıllar! 🎄",onclick:kapat}));
+    box.append(el("div",{className:"rvbtns"},el("button",{className:"rvok",textContent:"Mutlu yıllar! 🎄",onclick:kapat}),el("button",{className:"rvok ghost",textContent:"🏠 Ana sayfaya dön",onclick:()=>{kapat();goHome()}})));
     inn.replaceChildren(box);
   };
   if(!sayim){goster();return}
-  const num=el("div",{className:"cdn"});inn.append(el("p",{className:"cdt",textContent:"Hediyeleşme zamanı yaklaşıyor!"}),el("p",{className:"cdg",textContent:title}),num);
+  const head=el("p",{className:"cdt"}),num=el("div",{className:"cdn"}),wait=el("p",{className:"cdwait"});
+  inn.append(head,el("p",{className:"cdg",textContent:title}),num,wait);
   let last=null;
-  const adim=()=>{if(dead)return;const rem=d.revealAt-Date.now();
-    if(rem<=0){goster();return}
-    const v=Math.min(10,Math.ceil(rem/1000));if(v!==last){last=v;num.textContent=v;num.classList.remove("pop");void num.offsetWidth;num.classList.add("pop")}
-    nt=setTimeout(adim,100)};
+  const adim=()=>{if(dead)return;const dd=grp(g)||d,st=cdDurum(dd);
+    if(st==="acik"){d=dd;goster();return}
+    if(st==="sayim"){head.textContent="Hediyeleşme zamanı! 🎄";wait.hidden=true;num.hidden=false;
+      const v=Math.min(10,Math.max(1,Math.ceil((dd.cdAt-Date.now())/1000)));if(v!==last){last=v;num.textContent=v;num.classList.remove("pop");void num.offsetWidth;num.classList.add("pop")}}
+    else if(st==="bekle"){head.textContent="Hediyeleşme zamanı geldi! 🎄";num.hidden=true;wait.hidden=false;const bk=cdBekleyen(dd);
+      const t=bk.length?`Herkes gelince geri sayım herkeste aynı anda başlayacak.\nBekleniyor: ${bk.join(", ")}`:"Herkes burada! Geri sayım başlıyor…";if(wait.textContent!==t)wait.textContent=t}
+    else{kapat();return}
+    nt=setTimeout(adim,150)};
   adim();
 }
 // ---------- grup seçimi (#g-kod) ----------
@@ -1820,7 +1875,7 @@ async function decryptMine(){
   const c=S.group?.assign?.[S.me];
   if(!c){S.target=null;S.targetId=null;S.lastC=null;S.opened=false;return}
   if(c===S.lastC)return;S.lastC=c;
-  try{const k=await myKey(true);const t=new TextDecoder().decode(await crypto.subtle.decrypt({name:"RSA-OAEP"},k.priv,unb64(c)));const o=JSON.parse(t);S.target=String(o.name);S.targetId=String(o.id);acikBen(S.gid,S.group,o)}
+  try{const k=await myKey(true);const t=new TextDecoder().decode(await crypto.subtle.decrypt({name:"RSA-OAEP"},k.priv,unb64(c)));const o=JSON.parse(t);S.target=String(o.name);S.targetId=String(o.id);acikBen(S.gid,S.group,o);await loadDraws();if(paketAcikMi())S.opened=true}
   catch(e){S.target="(sonuç açılamadı)";S.targetId=null}
   render();
 }
@@ -1952,10 +2007,18 @@ function chBadge(){const b=$("chatbtn");if(!b)return;b.querySelector(".bcnt")?.r
 const hm=t=>new Date(t).toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"});
 const dayOf=t=>new Date(t).toLocaleDateString("tr-TR",{day:"numeric",month:"long"});
 function lastTime(t){const n=Date.now()-t;return n<864e5&&new Date(t).getDate()===new Date().getDate()?hm(t):dayOf(t)}
+// grup sohbetinin üstünde: hediyeleşme gününe geri sayım
+function chCdBar(t){const b=$("chCd");if(!b)return;const d=t&&t.kind==="g"?(t.gid===S.gid&&S.group?S.group:S.myGroups[t.gid]):null,at=Number(d?.revealAt)||0;
+  if(!REVEAL||!at){b.hidden=true;b.replaceChildren();return}
+  const bitti=cdDurum(d)==="acik",k=t.gid+":"+at+":"+bitti;
+  if(b.dataset.k===k&&!b.hidden)return;b.dataset.k=k;b.hidden=false;
+  b.replaceChildren(el("span",{textContent:"🎁"}),cdSpan(t.gid,1));
+  if(bitti&&d.status==="drawn"&&d.assign?.[S.me]){const g=el("button",{className:"chcdb",textContent:"Sonucu gör 🎉"});g.onclick=()=>cdAc(t.gid,d,false);b.append(g)}}
 function chDraw(){
   if($("chat").hidden)return;
   const t=CH.threads.find(x=>x.key===CH.cur);
   const list=$("chList"),box=$("chMsgs"),form=$("chForm");
+  chCdBar(t);
   if(!t){CH.cur=null;$("chTitle").textContent="Sohbetler";$("chSub").textContent="Gruplarındaki sohbetler";$("chAv").hidden=true;list.hidden=false;box.hidden=true;form.hidden=true;
     list.replaceChildren();
     if(!CH.threads.length){list.append(el("div",{className:"chempty",textContent:"Henüz bir grubun yok. Bir gruba katılınca grup sohbeti burada çıkar; çekiliş yapılınca da gizli Noel Baba sohbetlerin eklenir."}));return}
