@@ -602,8 +602,8 @@ svg.px .sp{animation:blink 1.6s steps(1) infinite .8s}
 <script>
 {
 const ART="https://claude.ai/artifact/CCxaHDjKzGeNE94E7GZFTH";
-const CHAT=false;
-const REVEAL=CHAT; // site sürümünde hediyeleşme günü ve herkese açıklama (zaman kilidi Firestore kurallarında) // site sürümünde sohbetler (grup sohbeti ve gizli Noel Baba sohbeti)
+const CHAT=false; // site sürümünde sohbetler (grup sohbeti ve gizli Noel Baba sohbeti)
+const REVEAL=true; // hediyeleşme günü ve herkese açıklama (sitede zaman kilidi Firestore kurallarında)
 // telefon bildirimleri yalnızca Web Push anahtarı tanımlıysa (config.js içinde vapidKey) gösterilir
 const PUSH=CHAT&&!!(window.FIREBASE_CONFIG&&window.FIREBASE_CONFIG.vapidKey);
 const $=i=>document.getElementById(i);
@@ -1715,13 +1715,17 @@ function kalanFmt(ms){if(ms<=0)return "Açıklandı 🎉";const t=Math.ceil(ms/1
 function localVal(at){const d=new Date(at);return d.getFullYear()+"-"+pad2(d.getMonth()+1)+"-"+pad2(d.getDate())+"T"+pad2(d.getHours())+":"+pad2(d.getMinutes())}
 // kişinin ankette seçtiği ilk sevdiği renk; lacivert zeminde okunsun diye koyuysa açılır
 function kisiRenk(id){const c=favColors(S.players.find(p=>p.id===id)?.wish)[0];if(!c)return "#ffffff";let x=c;for(let k=10;k<=90&&lum(x)<.18;k+=10)x=shade(c,k);return x}
+// sitede acik/{grup}/p/{kişi}; artifact veritabanında düz acik/{grup}__{kişi}
+function acikRef(g,u){return S.db.doc(MULTI?"acik/"+g+"/p/"+u:"acik/"+g+"__"+u)}
+async function acikListe(g){if(MULTI){const q=await S.db.collection("acik/"+g+"/p").get();return q.docs.map(x=>({gi:x.id,...x.data()}))}
+  const q=await S.db.collection("acik").get();return q.docs.filter(x=>x.id.startsWith(g+"__")).map(x=>({gi:x.id.slice(g.length+2),...x.data()}))}
 function acikKey(g,d){return "acik_"+g+"_"+(d?.drawnAt||0)}
 function acikYazildi(g,d){try{return localStorage.getItem("acikw_"+g+"_"+(d?.drawnAt||0))==="1"}catch(_){return false}}
 async function acikHepsi(g,r){if(!REVEAL||!r?._pairs)return;
-  for(const x of r._pairs){try{await S.db.doc("acik/"+g+"/p/"+x.gi).set({g:x.g.slice(0,60),r:x.r.slice(0,60),ri:x.ri,d:r.drawnAt})}catch(_){}}
+  for(const x of r._pairs){try{await acikRef(g,x.gi).set({g:x.g.slice(0,60),r:x.r.slice(0,60),ri:x.ri,d:r.drawnAt})}catch(_){}}
   try{localStorage.setItem("acikw_"+g+"_"+r.drawnAt,"1")}catch(_){}}
 async function acikBen(g,d,o){if(!REVEAL||!g||!d?.drawnAt||!o?.id||acikYazildi(g,d))return;
-  try{await S.db.doc("acik/"+g+"/p/"+S.me).set({g:String(myName()).slice(0,60),r:String(o.name||"").slice(0,60),ri:String(o.id),d:d.drawnAt});localStorage.setItem("acikw_"+g+"_"+d.drawnAt,"1")}catch(_){}}
+  try{await acikRef(g,S.me).set({g:String(myName()).slice(0,60),r:String(o.name||"").slice(0,60),ri:String(o.id),d:d.drawnAt});localStorage.setItem("acikw_"+g+"_"+d.drawnAt,"1")}catch(_){}}
 function gunBox(){
   const at=Number(S.group.revealAt)||0,box=el("div",{className:"gunbox"});
   box.append(el("h3",{textContent:"🎁 Hediyeleşme günü"}));
@@ -1786,7 +1790,7 @@ function cdAc(g,d,sayim){
   const goster=async()=>{
     inn.replaceChildren(el("p",{className:"cdt",textContent:"Hediyeleşme zamanı! 🎄"}),el("p",{className:"cdg",textContent:title}),el("p",{className:"rvlab",style:"margin-top:24px",textContent:"Açılıyor…"}));
     confetti(["#f5c443","#d62839","#14774c","#ffffff","#5bc0eb","#ec6fa3"],innerWidth/2,innerHeight*.4);
-    let ps=null;for(let k=0;k<30&&!dead;k++){try{const q=await S.db.collection("acik/"+g+"/p").get();ps=q.docs.map(x=>({gi:x.id,...x.data()})).filter(x=>x.d===d.drawnAt);break}catch(e){await new Promise(r=>setTimeout(r,2000))}}
+    let ps=null;for(let k=0;k<30&&!dead;k++){try{ps=(await acikListe(g)).filter(x=>x.d===d.drawnAt);break}catch(e){await new Promise(r=>setTimeout(r,2000))}}
     if(dead)return;
     if(!ps){inn.replaceChildren(el("p",{className:"cdt",textContent:title}),el("p",{className:"rvhint",style:"font-size:16px",textContent:"Sonuçlar şu an açılamadı. Birazdan grubun sayfasından tekrar dene."}),el("button",{className:"rvok",textContent:"Tamam",onclick:kapat}));return}
     try{localStorage.setItem(acikKey(g,d),"1")}catch(_){}
