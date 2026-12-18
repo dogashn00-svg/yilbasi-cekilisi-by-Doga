@@ -248,6 +248,20 @@ body.closed .kodbtn{display:none}
 .cdov .rvbtns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .cdov .rvok.ghost{background:transparent;color:#fff;border:2px solid #ffffff99}
 @media(prefers-reduced-motion:reduce){.cdov .cdsanta,.cdov .cdsanta svg,.cdov .cdlights i,.cdov .cdside i,.cdov .cdn.pop{animation:none}.cdov .cdsanta{display:none}}
+
+/* bekleme oyunu: hediye yakala */
+.cdov .cdgame{position:absolute;inset:0;z-index:2;width:100%;height:100%;touch-action:none}
+.cdov.oyun{touch-action:none}
+.cdov.oyun .cdin{position:absolute;top:150px;left:0;right:0;padding:0 18px;pointer-events:none;max-height:none;overflow:visible}
+.cdov.oyun .cdt{font-size:18px}
+.cdov.oyun .cdg{display:none}
+.cdov.oyun .cdwait{margin:6px 0 0;font-size:14px;line-height:1.35}
+.cdov .cdlb{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:10px}
+.cdov .cdlb span{padding:3px 10px;border-radius:999px;background:#ffffff1f;font-weight:800;font-size:13px;color:#fff}
+.cdov .cdlb span.me{background:#f5c443;color:#1d2b53}
+.cdov .cdpuan{margin-top:8px;font:800 34px/1 "Baloo 2",Nunito,system-ui,sans-serif;color:#fff;text-shadow:0 3px 0 #b3122e}
+.cdov .cdipucu{margin-top:6px;font-size:13px;font-weight:700;color:#cfe0ff;transition:opacity .6s}
+.cdov .cdchamp{margin-top:4px;font-weight:800;font-size:16px;color:#ffd86b}
 /* sohbet: grup sohbetinin üstünde hediyeleşme geri sayımı */
 .chcd{flex:none;display:flex;justify-content:center;align-items:baseline;gap:4px;padding:7px 12px;background:#1d2b53;color:#fff;font-weight:800;font-size:14px;cursor:default}
 .chcd .chcdb{min-height:0;margin-left:8px;padding:3px 10px;border-radius:9px;background:#f5c443;color:#1d2b53;font-size:13px}
@@ -624,7 +638,7 @@ const REVEAL=true; // hediyeleşme günü ve herkese açıklama (sitede zaman ki
 // telefon bildirimleri yalnızca Web Push anahtarı tanımlıysa (config.js içinde vapidKey) gösterilir
 const PUSH=CHAT&&!!(window.FIREBASE_CONFIG&&window.FIREBASE_CONFIG.vapidKey);
 const $=i=>document.getElementById(i);
-const S={db:null,me:null,players:[],code:null,gid:null,group:null,gLoading:false,myGroups:{},online:new Set(),
+const S={db:null,me:null,players:[],code:null,gid:null,group:null,gLoading:false,myGroups:{},online:new Set(),skor:{},skorYaz:null,
   ideas:{key:"",status:"",items:[]},editing:false,skipped:false,target:null,targetId:null,lastC:null,opened:false,busy:false,err:""};
 // ---------- piksel sanat çizimleri ----------
 const PAL={G:"#0f5b3a",g:"#1a8a4f",l:"#2fb36b",B:"#6b3f22",b:"#8a5a2b",N:"#9a6532",Y:"#f5c443",y:"#c99a1e",R:"#d62839",r:"#9e1b2c",W:"#ffffff",w:"#c9d6e6",K:"#1d2a22",k:"#5b6a60",O:"#f07b2c",P:"#ec6fa3",p:"#ffffff",U:"#2f80ed",u:"#1f5fb3",S:"#f6c9a6",M:"#fff3c4",m:"#f0dc9a",C:"currentColor"};
@@ -654,7 +668,7 @@ const GIFT=pxs("gift");
   ["#drawsbtn","Çekilişlerim","Sol üstteki hediye paketi simgesinde, hangi grupta kime hediye alacağın listelenir. Çekiliş ekranından ana sayfaya dönünce kendiliğinden eklenir; silmek için satırı sağa kaydır."],
   ["i_people","Gruplarım","İstediğin kadar grup kurup katılabilirsin. Soldaki “Gruplar” simgesinde bir gruba dokun: grubu aç, gruptan çık ya da (organizatörsen) grubu sil. Biri çekilişten sonra çıkarsa kalanlar arasında çekiliş yenilenir."],
   ...(CHAT?[["#chatico","Sohbetler","Soldaki “Sohbet” simgesinde her grubun sohbeti var. Çekilişten sonra hediye alacağın kişiye tuhaf isimli gizli bir elf olarak adın görünmeden yazabilirsin; sana hediye alan kişi de elf kılığında sana yazabilir. Mesajının altında ✓ gönderildi, ✓✓ karşıya ulaştı, mavi ✓✓ okundu demek; karşındaki yazarken “yazıyor…” görürsün."]]:[]),
-  ...(REVEAL?[["santa","Hediyeleşme günü","Grubu kurarken ya da sonra grup sayfasından organizatör hediyeleşme günü ve saatini seçer (istersen boş bırakabilirsin). Geri sayım grup sayfasının en üstünde ve grup sohbetinin üstünde görünür. O saat gelince gruptaki herkesin sitede olması beklenir (gelmeyenlerin adı ekranda ve 🔔 bildirimlerde yazar). Herkes gelince herkesin ekranında aynı anda 10'dan geri sayım başlar, Noel Baba hediye fırlatır (dokunursan düşer!), konfeti patlar ve önce sana kimin hediye aldığı, altında da grupta kimin kime aldığı açıklanır. Sonra grup sayfasındaki, Çekilişler listesindeki ya da grup sohbetindeki “Sonucu gör” ile istediğin zaman tekrar bakabilirsin."]]:[]),
+  ...(REVEAL?[["santa","Hediyeleşme günü","Grubu kurarken ya da sonra grup sayfasından organizatör hediyeleşme günü ve saatini seçer (istersen boş bırakabilirsin). Geri sayım grup sayfasının en üstünde ve grup sohbetinin üstünde görünür. O saat gelince gruptaki herkesin sitede olması beklenir (gelmeyenlerin adı ekranda ve 🔔 bildirimlerde yazar). Beklerken Noel Baba'nın fırlattığı hediyeleri kızakla yakalayabilirsin (altın +3, kömür −1); gruptakilerin skoru canlı görünür. Herkes gelince herkesin ekranında aynı anda 10'dan geri sayım başlar, Noel Baba hediye fırlatır (dokunursan düşer!), konfeti patlar ve önce sana kimin hediye aldığı, altında da grupta kimin kime aldığı açıklanır. Sonra grup sayfasındaki, Çekilişler listesindeki ya da grup sohbetindeki “Sonucu gör” ile istediğin zaman tekrar bakabilirsin."]]:[]),
   ["#kodbtn","İpucu","Sağ üstteki 🔑 “İpucu”ya dokun ve sana verilen gizli kodu yaz. Her kod, sadece o kodu bilenlerin görebildiği ayrı bir sayfa açar."],
   ["#nmbtn","Müzik","Siteye ilk dokunduğunda arkada kısık sesle Noel şarkıları çalmaya başlar. Sağ üstteki 🎵 “Müzik” düğmesiyle kapatıp açabilirsin; seçimin hatırlanır."],
   ...(CHAT?[["#appico","Ana ekrana ekle","Üstteki “📲 Ana ekrana ekle” ile siteyi telefonuna uygulama gibi ekle; tek dokunuşla açılır."+(PUSH?" Sonra Sohbetler'deki 🔔'ye dokunursan yeni mesajlar ve çekiliş haberleri uygulama kapalıyken bile bildirim olarak gelir.":"")]]:[]),
@@ -1820,6 +1834,57 @@ async function cdYenile(){if(!REVEAL||!S.db||!S.me)return;
     try{const k=await myKey(true);const o=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"RSA-OAEP"},k.priv,unb64(d.assign[S.me]))));await acikBen(g,d,o)}catch(_){}}
 }
 if(REVEAL){setInterval(cdTick,250);setInterval(cdYenile,60000);setTimeout(cdYenile,8000)}
+// bekleme ekranında oyun: Noel Baba'nın fırlattığı hediyeleri kızakla yakala (normal +1, altın +3, kömür −1)
+// skor gruptakilere çevrimiçi kaydı üzerinden gider (sitede presence, artifact'ta oda)
+CD.puan=CD.puan||{};
+function oyunKur(ov,g,sf,santa){
+  const cv=el("canvas",{className:"cdgame"}),ctx=cv.getContext("2d");cv.setAttribute("aria-hidden","true");ov.prepend(cv);
+  let W=0,H=0;const fit=()=>{const r=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*r;cv.height=H*r;ctx.setTransform(r,0,0,r,0,0)};fit();addEventListener("resize",fit);
+  const PX=3,REN=[["#d62839","#f5c443"],["#2f80ed","#ffffff"],["#14774c","#f5c443"],["#ec6fa3","#ffffff"],["#8e44ad","#f5c443"]];
+  const sk={x:W/2,tx:W/2};let items=[],pops=[],on=false,raf=0,t0=0,next=0,pub=0,sent=-1,drag=false,shake=0,last=0;
+  const sy=()=>H-92;
+  const hed=(x,y,c1,c2,parla)=>{const p=(i,j,c)=>{ctx.fillStyle=c;ctx.fillRect(x+i*PX,y+j*PX,PX,PX)};
+    ctx.fillStyle=c1;ctx.fillRect(x,y+3*PX,9*PX,6*PX);ctx.fillStyle=shade(c1,25);ctx.fillRect(x-PX,y+2*PX,11*PX,2*PX);
+    ctx.fillStyle=c2;ctx.fillRect(x+4*PX,y+2*PX,PX,7*PX);p(2,0,c2);p(3,1,c2);p(5,1,c2);p(6,0,c2);p(4,1,c2);
+    if(parla&&(performance.now()/180|0)%2){p(-2,0,"#fff");p(10,3,"#fff");p(1,9,"#fff8b0")}};
+  const komur=(x,y)=>{ctx.fillStyle="#1e1e24";ctx.fillRect(x+PX,y+2*PX,7*PX,5*PX);ctx.fillRect(x+2*PX,y+PX,5*PX,7*PX);ctx.fillStyle="#4a4a55";ctx.fillRect(x+3*PX,y+2*PX,2*PX,PX);ctx.fillRect(x+2*PX,y+3*PX,PX,PX)};
+  const kizak=(cx,y)=>{ctx.fillStyle="#b3122e";ctx.fillRect(cx-33,y,66,26);ctx.fillStyle="#8a0d22";ctx.fillRect(cx-33,y+20,66,6);
+    ctx.fillStyle="#ffffff";ctx.fillRect(cx-37,y-7,74,9);ctx.fillStyle="#f5c443";ctx.fillRect(cx-31,y+31,62,4);ctx.fillRect(cx-35,y+26,4,7);ctx.fillRect(cx+31,y+26,4,7);ctx.fillRect(cx+35,y+27,4,4)};
+  const ding=k=>{if(NM.mute)return;const c=kmCtx();if(!c)return;const t=c.currentTime,o=c.createOscillator(),gn=c.createGain();o.type=k<0?"square":"sine";
+    o.frequency.setValueAtTime(k<0?180:k>1?1320:880,t);if(k>0)o.frequency.exponentialRampToValueAtTime(k>1?1760:1175,t+.09);gn.gain.setValueAtTime(.05,t);gn.gain.exponentialRampToValueAtTime(.001,t+.22);o.connect(gn);gn.connect(c.destination);o.start(t);o.stop(t+.24)};
+  const at=()=>{const el=performance.now()-t0;const r=sf.getBoundingClientRect();
+    const ok=!santa.classList.contains("down")&&r.left>-10&&r.right<W+10;const x=ok?r.left+r.width*.6:30+Math.random()*(W-60),y=ok?r.top+r.height*.4:-30;
+    const u=Math.random(),tip=el>5000&&u<.18?-1:u>.88?3:1;
+    items.push({x,y,vx:(Math.random()-.5)*1.6,vy:ok?-1.5:1,tip,c:REN[Math.random()*REN.length|0]});
+    next=performance.now()+Math.max(420,950-el/120)*(.7+Math.random()*.6)};
+  const kare=t=>{if(!on)return;const dt=Math.min(2.5,(t-(last||t))/16.7);last=t;ctx.clearRect(0,0,W,H);
+    if(t>=next)at();
+    sk.x+=(sk.tx-sk.x)*Math.min(1,.35*dt);sk.x=Math.max(40,Math.min(W-40,sk.x));
+    const Y=sy(),g2=.11+Math.min(.08,(t-t0)/600000);
+    for(const it of items){it.vy=Math.min(7.5,it.vy+g2*dt);it.x+=it.vx*dt;it.y+=it.vy*dt;if(it.x<10||it.x>W-37)it.vx*=-1;
+      if(!it.done&&it.y+27>=Y-6&&it.y<Y+16&&Math.abs(it.x+13-sk.x)<44){it.done=true;CD.puan[g]=Math.max(0,(CD.puan[g]||0)+it.tip);ding(it.tip);if(it.tip<0)shake=10;
+        pops.push({x:it.x+13,y:Y-20,t,txt:it.tip>0?"+"+it.tip:"−1",c:it.tip<0?"#9aa3b5":it.tip>1?"#ffd86b":"#ffffff"})}}
+    items=items.filter(it=>!it.done&&it.y<H+30);
+    for(const it of items){if(it.tip<0)komur(it.x,it.y);else if(it.tip>1)hed(it.x,it.y,"#f5c443","#d62839",true);else hed(it.x,it.y,it.c[0],it.c[1])}
+    const sx=sk.x+(shake?Math.sin(t/25)*shake:0);if(shake)shake=Math.max(0,shake-.6*dt);kizak(sx,Y);
+    pops=pops.filter(p=>t-p.t<700);ctx.textAlign="center";ctx.font='800 20px "Baloo 2",Nunito,sans-serif';for(const p of pops){const k=(t-p.t)/700;ctx.globalAlpha=1-k;ctx.fillStyle=p.c;ctx.fillText(p.txt,p.x,p.y-k*30)}ctx.globalAlpha=1;
+    const pu=CD.puan[g]||0;if(S.skorYaz&&pu!==sent&&t-pub>1200){pub=t;sent=pu;S.skorYaz({g,p:pu,at:Date.now()})}
+    raf=requestAnimationFrame(kare)};
+  const hedef=e=>{sk.tx=e.clientX};
+  const dn=e=>{if(!on||e.target.closest("button,.cdsanta"))return;drag=true;hedef(e)};
+  const mv=e=>{if(on&&(drag||e.pointerType==="mouse"))hedef(e)};
+  const up=()=>{drag=false};
+  const key=e=>{if(!on)return;if(e.key==="ArrowLeft")sk.tx-=60;else if(e.key==="ArrowRight")sk.tx+=60};
+  ov.addEventListener("pointerdown",dn);ov.addEventListener("pointermove",mv);addEventListener("pointerup",up);addEventListener("keydown",key);
+  return{get on(){return on},
+    start(){if(on)return;on=true;t0=performance.now();next=t0+600;last=0;sk.x=sk.tx=W/2;raf=requestAnimationFrame(kare)},
+    stop(){on=false;cancelAnimationFrame(raf);items=[];pops=[];ctx.clearRect(0,0,W,H)},
+    yok(){this.stop();removeEventListener("resize",fit);removeEventListener("pointerup",up);removeEventListener("keydown",key);cv.remove()}};
+}
+// gruptaki çevrimiçi oyuncuların skorları (en yüksekten)
+function oyunSkorlar(g,d){const out=[{id:S.me,n:"Sen",p:CD.puan[g]||0}];
+  for(const id of Object.keys(d?.assign||{})){if(id===S.me)continue;const o=S.skor?.[id];if(o&&o.g===g&&Number.isFinite(+o.p))out.push({id,n:S.players.find(p=>p.id===id)?.name||"Biri",p:+o.p})}
+  return out.sort((a,b)=>b.p-a.p)}
 function cdAc(g,d,sayim){
   if(CD.g)return;CD.g=g;
   const ov=el("div",{className:"cdov",role:"dialog"});ov.setAttribute("aria-modal","true");ov.setAttribute("aria-label","Hediyeleşme zamanı");
@@ -1829,7 +1894,8 @@ function cdAc(g,d,sayim){
   const sn=el("div",{className:"cdsnow"});for(let k=0;k<40;k++){const i=el("i");i.style.left=Math.random()*100+"%";i.style.animationDuration=5+Math.random()*6+"s";i.style.animationDelay=-Math.random()*10+"s";const z=3+Math.random()*4;i.style.width=i.style.height=z+"px";sn.append(i)}ov.append(sn);
   // Noel Baba geyikleriyle uçar, hediye fırlatır; dokununca düşer, biraz sonra yeniden gelir
   const santa=el("div",{className:"cdsanta"}),sf=el("div",{className:"sf"});sf.innerHTML=pxs("santa");santa.append(sf);ov.append(santa);
-  const gt=setInterval(()=>{if(santa.classList.contains("down")||REDUCE)return;const r=sf.getBoundingClientRect();if(r.right<0||r.left>innerWidth)return;
+  let oy=null;
+  const gt=setInterval(()=>{if(santa.classList.contains("down")||REDUCE||oy?.on)return;const r=sf.getBoundingClientRect();if(r.right<0||r.left>innerWidth)return;
     const gf=el("div",{className:"cdgift"});gf.innerHTML=pxs("gift");gf.style.left=(r.left+r.width*.62)+"px";gf.style.top=(r.top+r.height*.4)+"px";gf.style.setProperty("--gx",(Math.random()*120-60)+"px");gf.style.setProperty("--gr",(Math.random()*540-270)+"deg");ov.append(gf);setTimeout(()=>gf.remove(),2500)},700);
   santa.addEventListener("pointerdown",()=>{if(santa.classList.contains("down"))return;santa.classList.add("down");
     setTimeout(()=>{const r=sf.getBoundingClientRect();for(let k=0;k<10;k++){const p=el("i",{className:"poof"});const a=k/10*Math.PI*2;p.style.left=(r.left+r.width/2)+"px";p.style.top=(r.top+r.height/2)+"px";p.style.setProperty("--dx",Math.cos(a)*34+"px");p.style.setProperty("--dy",Math.sin(a)*34+"px");ov.append(p);setTimeout(()=>p.remove(),800)}},880);
@@ -1838,7 +1904,7 @@ function cdAc(g,d,sayim){
   const hm=el("button",{className:"cdhome",textContent:"🏠 Ana sayfa",ariaLabel:"Ana sayfaya dön"});
   const inn=el("div",{className:"cdin"});ov.append(x,hm,inn);
   let nt=null,dead=false;
-  const kapat=()=>{dead=true;clearInterval(gt);clearTimeout(nt);ov.remove();CD.g=null;document.body.style.overflow=""};
+  const kapat=()=>{dead=true;clearInterval(gt);clearTimeout(nt);oy?.yok();ov.remove();CD.g=null;document.body.style.overflow=""};
   x.onclick=kapat;hm.onclick=()=>{kapat();goHome()};
   document.body.append(ov);document.body.style.overflow="hidden";
   const title=String(d.title||"Grup");
@@ -1861,15 +1927,22 @@ function cdAc(g,d,sayim){
     inn.replaceChildren(box);
   };
   if(!sayim){goster();return}
-  const head=el("p",{className:"cdt"}),num=el("div",{className:"cdn"}),wait=el("p",{className:"cdwait"});
-  inn.append(head,el("p",{className:"cdg",textContent:title}),num,wait);
-  let last=null;
+  const head=el("p",{className:"cdt"}),num=el("div",{className:"cdn"}),wait=el("p",{className:"cdwait"}),champ=el("p",{className:"cdchamp",hidden:true});
+  const puanEl=el("div",{className:"cdpuan"}),lb=el("div",{className:"cdlb"}),ipucu=el("p",{className:"cdipucu",textContent:"Kızağı parmağınla kaydır, hediyeleri yakala! 🎁 +1 · altın +3 · kömür −1"});
+  const oyunKutu=el("div",{hidden:true},puanEl,lb,ipucu);
+  inn.append(head,el("p",{className:"cdg",textContent:title}),num,champ,wait,oyunKutu);
+  let last=null,lbT=0;
   const adim=()=>{if(dead)return;const dd=grp(g)||d,st=cdDurum(dd);
+    if(st!=="bekle"&&oy?.on){oy.stop();ov.classList.remove("oyun");oyunKutu.hidden=true;
+      const sk=oyunSkorlar(g,dd);if(sk[0]&&sk[0].p>0){champ.hidden=false;champ.textContent=`🏆 Bekleme şampiyonu: ${sk[0].id===S.me?"Sen":sk[0].n} · ${sk[0].p} puan`}}
     if(st==="acik"){d=dd;goster();return}
     if(st==="sayim"){head.textContent="Hediyeleşme zamanı! 🎄";wait.hidden=true;num.hidden=false;
       const v=Math.min(10,Math.max(1,Math.ceil((dd.cdAt-Date.now())/1000)));if(v!==last){last=v;num.textContent=v;num.classList.remove("pop");void num.offsetWidth;num.classList.add("pop")}}
     else if(st==="bekle"){head.textContent="Hediyeleşme zamanı geldi! 🎄";num.hidden=true;wait.hidden=false;const bk=cdBekleyen(dd);
-      const t=bk.length?`Herkes gelince geri sayım herkeste aynı anda başlayacak.\nBekleniyor: ${bk.join(", ")}`:"Herkes burada! Geri sayım başlıyor…";if(wait.textContent!==t)wait.textContent=t}
+      const t=bk.length?`Herkes gelince geri sayım herkeste aynı anda başlayacak.\nBekleniyor: ${bk.join(", ")}`:"Herkes burada! Geri sayım başlıyor…";if(wait.textContent!==t)wait.textContent=t;
+      if(!oy)oy=oyunKur(ov,g,sf,santa);if(!oy.on){oy.start();ov.classList.add("oyun");oyunKutu.hidden=false;setTimeout(()=>{ipucu.style.opacity="0"},7000)}
+      const pu=String(CD.puan[g]||0)+" 🎁";if(puanEl.textContent!==pu)puanEl.textContent=pu;
+      if(Date.now()-lbT>500){lbT=Date.now();const sk=oyunSkorlar(g,dd);if(sk.length>1)lb.replaceChildren(...sk.slice(0,5).map((x,i)=>el("span",{className:x.id===S.me?"me":"",textContent:`${i+1}. ${x.n} ${x.p}`})));else lb.replaceChildren()}}
     else{kapat();return}
     nt=setTimeout(adim,150)};
   adim();
@@ -2129,7 +2202,9 @@ async function start(){
   window.claude.use("room").then(room=>{
     if(!room)return;
     room.presence({uid:S.me}).catch(()=>{});
-    room.onPeers(ch=>{S.online=new Set(ch.peers.filter(x=>x.kind==="viewer").map(x=>x.by||x.presence?.uid).filter(v=>typeof v==="string"));renderSide()},()=>{S.online=new Set();renderSide()});
+    S.skorYaz=o=>room.presence({uid:S.me,oyun:o}).catch(()=>{});
+    room.onPeers(ch=>{const vs=ch.peers.filter(x=>x.kind==="viewer");S.online=new Set(vs.map(x=>x.by||x.presence?.uid).filter(v=>typeof v==="string"));
+      S.skor={};for(const x of vs){const u=x.by||x.presence?.uid,o=x.presence?.oyun;if(typeof u==="string"&&o&&typeof o==="object")S.skor[u]=o}renderSide()},()=>{S.online=new Set();renderSide()});
   }).catch(()=>{});
   let lastGs="";
   db.collection("players").onSnapshot(s=>{

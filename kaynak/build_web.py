@@ -44,11 +44,14 @@ out = out[:a] + r'''async function start(){
 function boot(fs){
   // çevrimiçi göstergesi: sayfayı açık tutanlar 30 sn'de bir "buradayım" der
   const ref=fs.doc("presence/"+S.me);
-  const beat=()=>{if(document.visibilityState==="visible")ref.set({t:firebase.firestore.FieldValue.serverTimestamp()}).catch(()=>{})};
+  const beat=()=>{if(document.visibilityState==="visible")ref.set({t:firebase.firestore.FieldValue.serverTimestamp()},{merge:true}).catch(()=>{})};
   beat();setInterval(beat,30000);document.addEventListener("visibilitychange",beat);
-  addEventListener("pagehide",()=>{ref.set({t:new Date(0)}).catch(()=>{})});
+  addEventListener("pagehide",()=>{ref.set({t:new Date(0)},{merge:true}).catch(()=>{})});
+  // bekleme oyunu skoru da aynı kayda yazılır (yalnızca kişinin kendisi yazabilir)
+  S.skorYaz=o=>ref.set({oyun:o},{merge:true}).catch(()=>{});
   let pres=[];
-  const calc=()=>{const now=Date.now();S.online=new Set(pres.filter(d=>{const t=d.data({serverTimestamps:"estimate"}).t;return t&&t.toMillis&&now-t.toMillis()<75000}).map(d=>d.id));renderSide()};
+  const calc=()=>{const now=Date.now();S.online=new Set(pres.filter(d=>{const t=d.data({serverTimestamps:"estimate"}).t;return t&&t.toMillis&&now-t.toMillis()<75000}).map(d=>d.id));
+    S.skor={};for(const d of pres){const o=d.data().oyun;if(o&&typeof o==="object")S.skor[d.id]=o}renderSide()};
   fs.collection("presence").onSnapshot(s=>{pres=s.docs;calc()},()=>{});setInterval(calc,30000);
   let lastGs="";
   fs.collection("players").onSnapshot(s=>{
