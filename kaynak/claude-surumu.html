@@ -3,13 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- renkler her telefonda aynı: tarayıcının kendi karanlık modu sayfayı yeniden boyamasın -->
+<meta name="color-scheme" content="dark">
+<meta name="darkreader-lock">
+<meta name="supported-color-schemes" content="dark">
 <title>Yılbaşı çekilişi</title>
 <meta name="claude:search" content="Gizli Noel Baba tarzı bir yılbaşı isim çekilişi. Herkes kendi grubunu kurup davet linkiyle arkadaşlarını çağırabilir. Katılımcılar adını yazıp gruba katılır, katıldıktan sonra kısa bir hediye anketi doldurur; organizatör çekilişi başlatınca her kişi yalnızca kendisine çıkan ismi ve o kişinin hediye ipuçlarıyla, cevaplarına göre önerilen hediye fikirlerini görür. Kırmızı ve çam yeşili zeminde, kar yağan bir hediye kutusu tasarımı.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#b3122e,#5c0a19);--card:light-dark(#fffaf2,#16261d);--ink:light-dark(#1d2a22,#f4efe6);--soft:light-dark(#5b6a60,#b7c2ba);--pine:light-dark(#0f5b3a,#3fae7a);--gold:#f5c443;--line:light-dark(#eadfce,#2a3d31)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:#5c0a19;--card:#16261d;--ink:#f4efe6;--soft:#b7c2ba;--pine:#3fae7a;--gold:#f5c443;--line:#2a3d31}
+:root,:root[data-theme]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;position:relative}
 h1,h2{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.05;margin:0}
@@ -27,7 +31,8 @@ main{width:100%;max-width:1000px;margin:0 auto;padding:20px 20px 60px;display:gr
 .muted{color:var(--soft)}
 label{font-weight:700;display:block;margin-bottom:6px;text-align:start}
 form{width:100%;max-width:380px}
-input{width:100%;font:inherit;font-size:17px;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:transparent;color:var(--ink)}
+input{width:100%;box-sizing:border-box;font:inherit;font-size:17px;line-height:1.3;padding:12px 14px;border-radius:12px;border:2px solid #ffffff33;background:#ffffff12;color:var(--ink);text-align:start;-webkit-appearance:none;appearance:none}
+input::placeholder{color:#b7c2ba;opacity:.8}
 input:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 button{font:700 16px Nunito,system-ui,sans-serif;min-height:46px;padding:10px 20px;border-radius:999px;border:0;cursor:pointer;background:var(--pine);color:#fff}
 button:disabled{opacity:.45;cursor:not-allowed}
@@ -36,7 +41,7 @@ button.red{background:#b3122e}
 button.small{min-height:36px;padding:4px 12px;font-size:14px}
 .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:12px}
 ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
-li{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:light-dark(#f6efe3,#1d3226)}
+li{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:#1d3226}
 li .av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:var(--pine);flex:none}
 li .nm{flex:1;overflow-wrap:anywhere}
 li .me{font-size:13px;color:var(--pine);font-weight:700}
@@ -77,7 +82,7 @@ select option{color:#1d2a22}
 .budget strong{font-family:"Baloo 2";font-size:30px;line-height:1.1}
 .budget .hint{color:#5a4510}
 .hint{font-size:14px;color:var(--soft);font-weight:400}
-.tips{width:100%;text-align:start;background:light-dark(#f6efe3,#1d3226);border-radius:16px;padding:16px 18px;display:grid;gap:10px}
+.tips{width:100%;text-align:start;background:#1d3226;border-radius:16px;padding:16px 18px;display:grid;gap:10px}
 .tips h3{margin:0;font-family:"Baloo 2";font-size:20px}
 .tips dl{margin:0;display:grid;gap:8px}
 .tips dt{font-size:13px;color:var(--soft);font-weight:700}
@@ -100,7 +105,7 @@ select option{color:#1d2a22}
 .sw{width:44px;min-height:44px;height:44px;flex:none;padding:0;border-radius:50%;border:3px solid #0002;position:relative}
 .sw.on{outline:3px solid var(--ink);outline-offset:3px}
 .picked{display:grid;gap:10px}
-.pk{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:10px;padding:8px 10px;border-radius:14px;background:light-dark(#f6efe3,#1d3226)}
+.pk{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:10px;padding:8px 10px;border-radius:14px;background:#1d3226}
 .pk .dot{width:40px;height:40px;border-radius:50%;border:2px solid #0002}
 .pk input[type=range]{padding:0;border:0;accent-color:var(--pine)}
 .pk small{display:block;font-size:13px;color:var(--soft)}
@@ -164,7 +169,7 @@ body.closed .drawsbtn{display:none}
 .dwlist{margin-top:12px}
 .dwlist li{position:relative;display:block;padding:0;overflow:hidden;background:#b3122e}
 .dwlist .del{position:absolute;left:0;top:0;bottom:0;width:92px;border-radius:0;min-height:0;background:#b3122e;color:#fff;font-size:15px}
-.dwlist .rowx{position:relative;display:flex;align-items:center;gap:10px;padding:10px 12px;background:light-dark(#f6efe3,#1d3226);touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;transition:transform .22s}
+.dwlist .rowx{position:relative;display:flex;align-items:center;gap:10px;padding:10px 12px;background:#1d3226;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;transition:transform .22s}
 .dwlist .rowx.drag{transition:none}
 .dwlist .gic{width:34px;flex:none}
 .dwlist .info{flex:1;display:flex;flex-direction:column;line-height:1.25}
@@ -204,7 +209,7 @@ body.closed .kodbtn{display:none}
 .ttp{margin:6px 0 0;font-size:13px;font-weight:700;text-align:center}
 #gdate .ttp{color:var(--soft)}
 .gunbox .ttp{color:#cfe0ff}
-.yenikat{margin-top:16px;padding:12px;border-radius:14px;background:light-dark(#fff1d6,#24402f);text-align:center}
+.yenikat{margin-top:16px;padding:12px;border-radius:14px;background:#24402f;text-align:center}
 .gunbox .gset{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;justify-content:center}
 .gunbox .gset input{background:#fff8ec;color:#1d2b53;flex:1 1 180px;min-width:0;font:700 16px Nunito,system-ui,sans-serif;padding:8px 10px;border-radius:10px;border:0}
 .gunbox .gset button{min-height:0;padding:8px 14px}
@@ -422,16 +427,16 @@ body.closed .nmbtn{top:10px}
 .kodw.full .chb{background:#fff8ec;color:#1d2b53;box-shadow:0 3px 0 #0004;width:46px;min-height:46px;font-size:24px}
 .kodw.full .kodbody{padding:0;gap:0}
 .kodfull{flex:1;min-height:100%;position:relative}
-.kodbody{flex:1;overflow:auto;overscroll-behavior:contain;padding:22px 18px 40px;display:flex;flex-direction:column;gap:14px;background:light-dark(#fbf5ea,#122019)}
+.kodbody{flex:1;overflow:auto;overscroll-behavior:contain;padding:22px 18px 40px;display:flex;flex-direction:column;gap:14px;background:#122019}
 .kodbody .ke{font-size:64px;text-align:center;line-height:1}
 .kodbody .kt{font:800 26px/1.15 "Baloo 2",system-ui,sans-serif;text-align:center;color:var(--ink);margin:0}
-.kodbody .kb{white-space:pre-wrap;font-size:17px;line-height:1.5;color:var(--ink);background:light-dark(#fff,#1d3226);border:3px solid #1d2b53;box-shadow:4px 4px 0 #1d2b5333;padding:16px 18px;margin:0}
+.kodbody .kb{white-space:pre-wrap;font-size:17px;line-height:1.5;color:var(--ink);background:#1d3226;border:3px solid #1d2b53;box-shadow:4px 4px 0 #1d2b5333;padding:16px 18px;margin:0}
 .bcnt{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#e0314f;color:#fff;font:800 12px/20px Nunito,system-ui,sans-serif;box-shadow:0 0 0 2px #fff}
 .rdot{position:absolute;top:-3px;right:-3px;width:11px;height:11px;border-radius:50%;background:#e0314f;box-shadow:0 0 0 2px #fff}
 .gbar .gmy{position:relative}
 .glist .gic{position:relative}
 .glist li.gi{flex-wrap:wrap;cursor:pointer}
-.glist li.gi:hover{background:light-dark(#fff1d6,#24402f)}
+.glist li.gi:hover{background:#24402f}
 .glist .gchev{flex:none;color:var(--soft);transition:transform .2s}
 .glist li.open .gchev{transform:rotate(180deg)}
 .glist .gopts{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px;padding:6px 0 2px 44px}
@@ -439,13 +444,13 @@ body.closed .nmbtn{top:10px}
 .glist .gopts button{min-height:38px;padding:6px 14px;font-size:14px}
 .nlist{margin-top:12px}
 .nlist li{align-items:flex-start;border-inline-start:4px solid transparent}
-.nlist li.new{border-inline-start-color:#e0314f;background:light-dark(#fff1e8,#2a2620)}
+.nlist li.new{border-inline-start-color:#e0314f;background:#2a2620}
 .nlist li.go{cursor:pointer}
 .nlist .info{gap:2px}.nlist .info b{font-size:14px}.nlist .info small{font-size:12px;color:var(--soft)}
 .qkick{font-weight:800;color:var(--soft);letter-spacing:.04em;text-transform:uppercase}
 .qh{margin:6px 0 0;font:800 20px "Baloo 2",system-ui,sans-serif}
 .qnames{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:460px}
-.qn{padding:6px 14px;border-radius:999px;background:light-dark(#f6efe3,#1d3226);font-weight:700}
+.qn{padding:6px 14px;border-radius:999px;background:#1d3226;font-weight:700}
 .qn.me{background:var(--pine);color:#fff}
 /* sohbetler */
 .gbar .gchat{position:relative;background:#fff8ec;color:#7a0f22}
@@ -473,8 +478,8 @@ body.closed .nmbtn{top:10px}
 .chlist{flex:1;overflow:auto;padding:6px 0 20px}
 .chsec{padding:14px 16px 6px;font-size:13px;font-weight:800;color:var(--soft);letter-spacing:.05em;text-transform:uppercase}
 .chrow{display:flex;align-items:center;gap:12px;width:100%;padding:10px 16px;background:none;color:var(--ink);border-radius:0;min-height:0;text-align:left;font-weight:400}
-.chrow:hover,.chrow:focus-visible{background:light-dark(#f6efe3,#1d3226)}
-.chrow .ci{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:26px;flex:none;background:light-dark(#f6efe3,#1d3226)}
+.chrow:hover,.chrow:focus-visible{background:#1d3226}
+.chrow .ci{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:26px;flex:none;background:#1d3226}
 .chrow .ci.give{background:#e8f6ee}.chrow .ci.get{background:#fde7ea}
 .chrow .ci svg.elf{width:32px;height:auto}.chav svg.elf{width:26px;height:auto}
 .chrow .cm{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}
@@ -483,16 +488,16 @@ body.closed .nmbtn{top:10px}
 .chrow .cr{display:flex;flex-direction:column;align-items:flex-end;gap:6px;font-size:12px;color:var(--soft);flex:none}
 .chrow .cdot{width:10px;height:10px;border-radius:50%;background:#2f80ed}
 .chempty{padding:40px 24px;text-align:center;color:var(--soft)}
-.chmsgs{flex:1;overflow:auto;padding:14px 12px;display:flex;flex-direction:column;gap:6px;background:light-dark(#fbf5ea,#122019)}
-.chnote{align-self:center;text-align:center;font-size:13px;color:var(--soft);background:light-dark(#fff,#1d3226);padding:8px 12px;border-radius:12px;max-width:90%;margin-bottom:6px}
+.chmsgs{flex:1;overflow:auto;padding:14px 12px;display:flex;flex-direction:column;gap:6px;background:#122019}
+.chnote{align-self:center;text-align:center;font-size:13px;color:var(--soft);background:#1d3226;padding:8px 12px;border-radius:12px;max-width:90%;margin-bottom:6px}
 .bub{max-width:78%;padding:8px 12px;border-radius:18px;font-size:15px;line-height:1.35;overflow-wrap:anywhere;white-space:pre-wrap}
 .bub small{display:block;font-size:11px;opacity:.65;margin-top:2px;text-align:right}
 .bub.me{align-self:flex-end;background:#b3122e;color:#fff;border-bottom-right-radius:6px}
-.bub.them{align-self:flex-start;background:light-dark(#efe6d6,#24402f);color:var(--ink);border-bottom-left-radius:6px}
+.bub.them{align-self:flex-start;background:#24402f;color:var(--ink);border-bottom-left-radius:6px}
 .bub .who{display:block;font-size:12px;font-weight:800;color:var(--pine);margin-bottom:1px}
 .chday{align-self:center;font-size:12px;color:var(--soft);margin:6px 0}
 .chform{flex:none;display:flex;gap:8px;align-items:flex-end;padding:10px 12px calc(10px + env(safe-area-inset-bottom));border-top:2px solid var(--line);background:var(--card)}
-.chform textarea{flex:1;min-height:44px;max-height:120px;resize:none;border-radius:22px;padding:10px 16px;font:16px/1.35 Nunito,system-ui,sans-serif;color:var(--ink);background:light-dark(#fff,#1d3226);border:2px solid var(--line)}
+.chform textarea{flex:1;min-height:44px;max-height:120px;resize:none;border-radius:22px;padding:10px 16px;font:16px/1.35 Nunito,system-ui,sans-serif;color:var(--ink);background:#1d3226;border:2px solid var(--line)}
 .chform button{width:46px;min-height:44px;padding:0;font-size:20px;flex:none}
 .pushbox{display:flex;gap:12px;align-items:flex-start;margin-top:12px;padding:12px 14px;border-radius:16px;background:#fff1d6;color:#3a2a00;border:2px dashed #f5c443}
 .pushbox.ok{background:#e8f6ee;border-color:#2fb36b;color:#0f3b26}
@@ -513,7 +518,7 @@ body.closed .rail{display:none}
 .joined .jg{width:46px;flex:none}.joined .jg svg{width:100%;height:auto;display:block}
 .joined h2{font-size:24px}
 .joined small{display:block;color:var(--soft);font-size:14px}
-.svbox{width:100%;max-width:460px;text-align:left;background:light-dark(#f6efe3,#1d3226);border-radius:18px;padding:14px 14px 10px;display:grid;gap:10px}
+.svbox{width:100%;max-width:460px;text-align:left;background:#1d3226;border-radius:18px;padding:14px 14px 10px;display:grid;gap:10px}
 .svbox .svhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
 .svbox .svhead b{font-family:"Baloo 2";font-size:20px}
 .svbox .svhead span{font-weight:800;color:var(--pine)}
@@ -571,8 +576,8 @@ body.closed .guidebtn{display:none}
 .intro .ic:has(.dic){height:118px}
 .intro .dic{width:110px;height:160px;margin-top:-40px;background-repeat:no-repeat;background-size:7370px 160px;background-position:-880px 0;image-rendering:pixelated}
 .intro .ic .fbi{width:84px;height:84px;border-radius:18px;background:#1d2b53;display:grid;place-items:center}.intro .ic .fbi svg{width:50px;height:auto}.intro .ic .fbi.lt{background:#fff1d6;box-shadow:0 3px 0 #0002}.intro .ic .fbi.lt svg.px{width:56px;height:auto}
-.intro .gopt{display:flex;align-items:center;gap:14px;text-align:left;width:100%;min-height:84px;padding:10px 14px;border-radius:18px;background:light-dark(#f6efe3,#1d3226);color:var(--ink);box-shadow:0 3px 0 #0002;overflow:hidden}
-.intro .gopt:hover,.intro .gopt:focus-visible{background:light-dark(#fff1d6,#24402f)}
+.intro .gopt{display:flex;align-items:center;gap:14px;text-align:left;width:100%;min-height:84px;padding:10px 14px;border-radius:18px;background:#1d3226;color:var(--ink);box-shadow:0 3px 0 #0002;overflow:hidden}
+.intro .gopt:hover,.intro .gopt:focus-visible{background:#24402f}
 .intro .goi{flex:none;position:relative;width:64px;height:72px;display:grid;place-items:center;overflow:hidden}
 .intro .goi svg{width:52px;height:auto}
 .intro .goi .dic{position:absolute;left:50%;top:50%;width:110px;height:160px;margin:0;transform:translate(-50%,-50%) scale(.5)}
@@ -622,7 +627,7 @@ svg.px{display:block;width:100%;height:auto;overflow:visible}
 .intro .skip{background:none;color:var(--soft);text-decoration:underline;min-height:40px;font-size:15px;padding:4px}
 /* grup kuruldu */
 .made{width:100%;max-width:400px;display:grid;gap:14px;text-align:center}
-.bigcode{font:800 44px/1 "Baloo 2";letter-spacing:.14em;color:var(--pine);background:light-dark(#f6efe3,#1d3226);border:3px dashed var(--gold);border-radius:18px;padding:16px 10px}
+.bigcode{font:800 44px/1 "Baloo 2";letter-spacing:.14em;color:var(--pine);background:#1d3226;border:3px dashed var(--gold);border-radius:18px;padding:16px 10px}
 .made .inv input{font-size:16px}
 .stepno{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--gold);color:#3a2a00;font-weight:800;margin-inline-end:6px}
 /* gece sahnesi: çekiliş sonucu */
@@ -1796,7 +1801,7 @@ function renderHome(st){
     st.append(el("h2",{textContent:"Yeni bir grup kur"}),tree());
     if(own)st.append(el("p",{className:"muted",style:"margin:0",textContent:"Eski grupların “Gruplarım” ve hediye paketi simgesinde duruyor."}));
     const f=el("form");
-    f.innerHTML=`<label for="gtitle">Grubun adı</label><input id="gtitle" maxlength="50" placeholder="Örn. Ofis 2027 çekilişi" required><div style="height:12px"></div><label for="gdate">Hediyeleşme günü <span class="muted" style="font-weight:600">(isteğe bağlı)</span></label><div id="gdate"><button type="button" class="small ghost" id="gdateAc">📅 Tarih ve saat seç</button></div><p class="hint" style="margin:4px 0 0;font-size:13px">Boş bırakabilirsin; sonra grup sayfasından da seçebilirsin.</p><div style="height:12px"></div><label for="oname">Senin adın</label><input id="oname" autocomplete="given-name" maxlength="40" placeholder="Örn. Ayşe" required><div class="row"><button type="submit">Yeni grup kur</button></div><p class="msg" id="gmsg"></p>`;
+    f.innerHTML=`<label for="gtitle">Grubun adı</label><input id="gtitle" maxlength="50" placeholder="Örn. Ofis 2027 çekilişi" required><div style="height:12px"></div><label for="gdate">Hediyeleşme günü <span class="muted" style="font-weight:600;font-size:13px;white-space:nowrap">(isteğe bağlı)</span></label><div id="gdate"><button type="button" class="small ghost" id="gdateAc">📅 Tarih ve saat seç</button></div><p class="hint" style="margin:4px 0 0;font-size:13px">Boş bırakabilirsin; sonra grup sayfasından da seçebilirsin.</p><div style="height:12px"></div><label for="oname">Senin adın</label><input id="oname" autocomplete="given-name" maxlength="40" placeholder="Örn. Ayşe" required><div class="row"><button type="submit">Yeni grup kur</button></div><p class="msg" id="gmsg"></p>`;
     st.append(f);$("oname").value=myName();
     let gTek=null;$("gdateAc").onclick=()=>{gTek=tarihTeker(null);const kd=el("button",{type:"button",className:"small ghost",textContent:"Tarihi kaldır",style:"margin-top:6px"});kd.onclick=()=>{gTek=null;$("gdate").replaceChildren(ac)};const ac=$("gdateAc");$("gdate").replaceChildren(gTek,kd)};
     f.onsubmit=async e=>{e.preventDefault();const t=$("gtitle").value.trim().slice(0,50),n=cleanName($("oname").value);if(!t||!n)return;
