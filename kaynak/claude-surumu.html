@@ -180,6 +180,62 @@ body.closed .bellbtn{display:none}
 .kodbtn svg{width:26px;height:auto}.kodbtn:hover{background:#fff}
 .kodbtn::after{content:"İpucu";position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:3px;font:800 10px/1 Nunito,system-ui,sans-serif;color:#fff;text-shadow:0 1px 0 #0006;white-space:nowrap}
 body.closed .kodbtn{display:none}
+
+/* hediyeleşme günü: grup sayfasındaki kutu */
+.gunbox{margin-top:16px;padding:14px;border-radius:14px;background:#1d2b53;color:#fff;text-align:center}
+.gunbox h3{margin:0;font:800 17px/1.2 "Baloo 2",Nunito,system-ui,sans-serif}
+.gunbox .gdt{margin:4px 0 0;font-weight:700;color:#cfe0ff}
+.gunbox .cdtxt{display:block;margin-top:6px;font:800 26px/1.1 "Baloo 2",Nunito,system-ui,sans-serif;color:#f5c443;font-variant-numeric:tabular-nums}
+.gunbox .hint{color:#cfe0ff;font-size:13px;margin:8px 0 0}
+.gunbox .gset{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;justify-content:center}
+.gunbox .gset input{background:#fff8ec;color:#1d2b53;flex:1 1 180px;min-width:0;font:700 16px Nunito,system-ui,sans-serif;padding:8px 10px;border-radius:10px;border:0}
+.gunbox .gset button{min-height:0;padding:8px 14px}
+.gunbox .gset button.ghost{background:transparent;color:#fff;border-color:#ffffff99}
+.gunbox button.gopen{margin-top:10px;background:#f5c443;color:#1d2b53}
+/* geri sayım ve açıklama ekranı */
+.cdov{position:fixed;inset:0;z-index:60;overflow:hidden;background:radial-gradient(circle at 50% 30%,#22386e,#0c1430 70%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;touch-action:manipulation}
+.cdov .cdx{position:absolute;right:12px;top:max(12px,env(safe-area-inset-top));z-index:5;width:42px;height:42px;min-height:0;padding:0;border-radius:12px;background:#fff8ec;color:#1d2b53;font-size:20px;box-shadow:0 3px 0 #0003}
+.cdov .cdlights{position:absolute;top:0;left:0;right:0;height:44px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='30'%3E%3Cpath d='M0 2h10v6h10v6h20v-6h10v-6h10' fill='none' stroke='%23173b2a' stroke-width='2.5'/%3E%3C/svg%3E") repeat-x;background-size:60px 30px;pointer-events:none}
+.cdov .cdlights.bot{top:auto;bottom:0;transform:scaleY(-1)}
+.cdov .cdlights i{position:absolute;top:12px;width:13px;margin-left:-6px;animation:tw 1.2s steps(2) infinite}
+.cdov .cdlights i svg{width:100%;height:auto;display:block;filter:drop-shadow(0 0 6px currentColor) drop-shadow(0 0 12px currentColor)}
+.cdov .cdside{position:absolute;top:44px;bottom:44px;width:20px;pointer-events:none}
+.cdov .cdside.l{left:4px}.cdov .cdside.r{right:4px}
+.cdov .cdside i{position:absolute;left:4px;width:12px;animation:tw 1.2s steps(2) infinite}
+.cdov .cdside i svg{width:100%;height:auto;display:block;transform:rotate(90deg);filter:drop-shadow(0 0 6px currentColor)}
+.cdov .cdsnow i{position:absolute;top:-10px;width:6px;height:6px;background:#fff;opacity:.8;animation:f linear infinite;pointer-events:none}
+.cdov .cdsanta{position:absolute;top:70px;left:0;width:230px;z-index:3;animation:cdfly 9s linear infinite;cursor:pointer}
+.cdov .cdsanta .sf{transform-origin:50% 50%}
+.cdov .cdsanta svg{width:100%;height:auto;display:block;animation:bob 1.4s ease-in-out infinite}
+.cdov .cdsanta .rn{animation:tw .9s steps(2) infinite}
+.cdov .cdsanta.down{animation-play-state:paused}
+.cdov .cdsanta.down .sf{animation:sfall 1.6s cubic-bezier(.5,0,.9,.6) forwards}
+.cdov .cdsanta.down svg{animation:none}
+@keyframes cdfly{0%{transform:translateX(-250px) translateY(20px)}100%{transform:translateX(calc(100vw + 30px)) translateY(-20px)}}
+.cdov .cdgift{position:absolute;width:30px;z-index:2;pointer-events:none;animation:cdgift 2.4s cubic-bezier(.4,0,.9,.7) forwards}
+.cdov .cdgift svg{width:100%;height:auto;display:block}
+@keyframes cdgift{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(var(--gx),105vh) rotate(var(--gr))}}
+.cdov .poof{position:absolute;width:6px;height:6px;background:#fff;box-shadow:0 0 6px #fff;pointer-events:none;animation:poof .7s ease-out forwards}
+.cdov .cdin{position:relative;z-index:4;padding:24px 20px;max-width:520px;width:100%;max-height:100%;overflow:auto}
+.cdov .cdt{margin:0;font:800 22px/1.2 "Baloo 2",Nunito,system-ui,sans-serif;color:#f5c443}
+.cdov .cdg{margin:4px 0 0;font-weight:700;color:#cfe0ff}
+.cdov .cdn{margin:10px 0;font:800 min(42vw,210px)/1 "Baloo 2",Nunito,system-ui,sans-serif;color:#fff;text-shadow:0 0 24px #ffd86b,0 6px 0 #b3122e;font-variant-numeric:tabular-nums}
+.cdov .cdn.pop{animation:cdpop .9s ease-out}
+@keyframes cdpop{0%{transform:scale(1.6);opacity:0}25%{transform:scale(1);opacity:1}100%{transform:scale(.92);opacity:.85}}
+.cdov .rvl{animation:rvin .6s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes rvin{from{transform:scale(.6);opacity:0}}
+.cdov .rvlab{margin:0;font-weight:800;color:#cfe0ff;letter-spacing:.04em}
+.cdov .rvbig{margin:6px 0 4px;font:800 clamp(40px,13vw,72px)/1.05 "Baloo 2",Nunito,system-ui,sans-serif;color:#fff;text-shadow:0 0 20px #ffd86b,0 4px 0 #b3122e;word-break:break-word}
+.cdov .rvhint{margin:4px 0 0;font-size:13px;color:#cfe0ff}
+.cdov .rvlist{margin:20px auto 0;padding:12px 14px;list-style:none;background:#ffffff14;border-radius:14px;text-align:left;max-width:380px}
+.cdov .rvlist h4{margin:0 0 6px;font:800 15px "Baloo 2",Nunito,system-ui,sans-serif;color:#f5c443;text-align:center}
+.cdov .rvlist li{background:transparent;box-shadow:none;border-radius:0;margin:0;color:#fff;display:flex;align-items:center;gap:6px;padding:5px 0;border-top:1px solid #ffffff1c;font-size:15px;font-weight:700}
+.cdov .rvlist li:first-of-type{border-top:0}
+.cdov .rvlist li .ar{color:#f5c443;flex:none}
+.cdov .rvlist li b{font-weight:800}
+.cdov .rvlist li.me{color:#ffd86b}
+.cdov .rvok{margin-top:18px;background:#f5c443;color:#1d2b53}
+@media(prefers-reduced-motion:reduce){.cdov .cdsanta,.cdov .cdsanta svg,.cdov .cdlights i,.cdov .cdside i,.cdov .cdn.pop{animation:none}.cdov .cdsanta{display:none}}
 /* sağ üst: Noel müziği aç/kapat */
 .nmbtn{position:absolute;right:10px;top:138px;z-index:20;width:42px;height:42px;min-height:0;padding:0;border-radius:12px;background:#fff8ec;box-shadow:0 3px 0 #0003;display:grid;place-items:center;font-size:21px;line-height:1}
 .nmbtn:hover{background:#fff}
@@ -546,7 +602,8 @@ svg.px .sp{animation:blink 1.6s steps(1) infinite .8s}
 <script>
 {
 const ART="https://claude.ai/artifact/CCxaHDjKzGeNE94E7GZFTH";
-const CHAT=false; // site sürümünde sohbetler (grup sohbeti ve gizli Noel Baba sohbeti)
+const CHAT=false;
+const REVEAL=CHAT; // site sürümünde hediyeleşme günü ve herkese açıklama (zaman kilidi Firestore kurallarında) // site sürümünde sohbetler (grup sohbeti ve gizli Noel Baba sohbeti)
 // telefon bildirimleri yalnızca Web Push anahtarı tanımlıysa (config.js içinde vapidKey) gösterilir
 const PUSH=CHAT&&!!(window.FIREBASE_CONFIG&&window.FIREBASE_CONFIG.vapidKey);
 const $=i=>document.getElementById(i);
@@ -580,6 +637,7 @@ const GIFT=pxs("gift");
   ["#drawsbtn","Çekilişlerim","Sol üstteki hediye paketi simgesinde, hangi grupta kime hediye alacağın listelenir. Çekiliş ekranından ana sayfaya dönünce kendiliğinden eklenir; silmek için satırı sağa kaydır."],
   ["i_people","Gruplarım","İstediğin kadar grup kurup katılabilirsin. Soldaki “Gruplar” simgesinde bir gruba dokun: grubu aç, gruptan çık ya da (organizatörsen) grubu sil. Biri çekilişten sonra çıkarsa kalanlar arasında çekiliş yenilenir."],
   ...(CHAT?[["#chatico","Sohbetler","Soldaki “Sohbet” simgesinde her grubun sohbeti var. Çekilişten sonra hediye alacağın kişiye tuhaf isimli gizli bir elf olarak adın görünmeden yazabilirsin; sana hediye alan kişi de elf kılığında sana yazabilir. Mesajının altında ✓ gönderildi, ✓✓ karşıya ulaştı, mavi ✓✓ okundu demek; karşındaki yazarken “yazıyor…” görürsün."]]:[]),
+  ...(REVEAL?[["santa","Hediyeleşme günü","Organizatör grup sayfasında hediyeleşme günü ve saatini seçer; herkes geri sayımı görür. O saat gelince sitede olan herkesin ekranında 10'dan geri sayım başlar, Noel Baba hediye fırlatır (dokunursan düşer!), konfeti patlar ve önce sana kimin hediye aldığı, altında da grupta kimin kime aldığı açıklanır."]]:[]),
   ["#kodbtn","İpucu","Sağ üstteki 🔑 “İpucu”ya dokun ve sana verilen gizli kodu yaz. Her kod, sadece o kodu bilenlerin görebildiği ayrı bir sayfa açar."],
   ["#nmbtn","Müzik","Siteye ilk dokunduğunda arkada kısık sesle Noel şarkıları çalmaya başlar. Sağ üstteki 🎵 “Müzik” düğmesiyle kapatıp açabilirsin; seçimin hatırlanır."],
   ...(CHAT?[["#appico","Ana ekrana ekle","Üstteki “📲 Ana ekrana ekle” ile siteyi telefonuna uygulama gibi ekle; tek dokunuşla açılır."+(PUSH?" Sonra Sohbetler'deki 🔔'ye dokunursan yeni mesajlar ve çekiliş haberleri uygulama kapalıyken bile bildirim olarak gelir.":"")]]:[]),
@@ -798,6 +856,7 @@ function renderSide(){
       el("p",{className:"hint",style:"margin:8px 0 0"},"Ya da grup kodunu söyle: ",el("span",{className:"code",textContent:S.code}))));
   }
   if(S.group.status==="drawn"&&budgetBox())sd.append(el("div",{style:"margin-top:16px"},budgetBox()));
+  if(REVEAL&&isMember())sd.append(gunBox());
   if(!isOrg())return;
   const ad=el("div");
   ad.append(el("p",{className:"muted",style:"margin:18px 0 0;font-size:14px",textContent:"Bu grubun organizatörü sensin."}));
@@ -1587,20 +1646,21 @@ async function makeDraw(ps){
     for(let i=ps.length-1;i>0;i--){const j=crypto.getRandomValues(new Uint32Array(1))[0]%(i+1);[ps[i],ps[j]]=[ps[j],ps[i]]}
     // tek bir halka: herkes kendinden sonrakine hediye alır, kimse kendine çıkmaz.
     // her sonuç, alıcısının açık anahtarıyla şifrelenir: yalnızca o kişi açabilir
-    const assign={},tok={},n=ps.length;
+    const assign={},tok={},n=ps.length,pairs=[];
     // her hediye çifti için gizli sohbet anahtarı: yalnızca hediye alan ve alınan kişi bilir
     const T=ps.map(()=>[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,"0")).join(""));
     for(let i=0;i<n;i++){
       const t=ps[(i+1)%n];
       const pk=await crypto.subtle.importKey("jwk",ps[i].pub,{name:"RSA-OAEP",hash:"SHA-256"},false,["encrypt"]);
       const enc=o=>crypto.subtle.encrypt({name:"RSA-OAEP"},pk,new TextEncoder().encode(JSON.stringify(o))).then(b64);
-      assign[ps[i].id]=await enc({id:t.id,name:t.name});
+      assign[ps[i].id]=await enc({id:t.id,name:t.name});pairs.push({gi:ps[i].id,g:String(ps[i].name||""),ri:t.id,r:String(t.name||"")});
       tok[ps[i].id]=await enc({v:T[i],a:T[(i-1+n)%n]});
     }
     // ortak bütçe: bütçe yazanların ortalaması, 50 TL'ye yuvarlanır
     const bs=ps.map(p=>Number(p.wish?.budget)).filter(n=>Number.isFinite(n)&&n>0);
     const budget=bs.length?{amount:Math.max(50,Math.round(bs.reduce((a,b)=>a+b,0)/bs.length/50)*50),n:bs.length}:null;
-    return {status:"drawn",assign,tok,n:ps.length,budget,drawnAt:Date.now()};
+    const out={status:"drawn",assign,tok,n:ps.length,budget,drawnAt:Date.now()};
+    Object.defineProperty(out,"_pairs",{value:pairs,enumerable:false});return out;
 }
 async function groupPlayers(gid,g){const kick=Array.isArray(g?.kicked)?g.kicked:[];const snap=await S.db.collection("players").get();
   return snap.docs.map(d=>({id:d.id,...d.data()})).filter(p=>Array.isArray(p.groups)&&p.groups.includes(gid)&&!kick.includes(p.id)&&p.pub)}
@@ -1610,7 +1670,7 @@ async function draw(){
     const ps=await groupPlayers(S.gid,S.group);
     if(ps.length<3)throw 0;
     const eksik=ps.filter(p=>!p.wish);if(eksik.length){S.err=`Önce herkes anketi doldurmalı: ${eksik.map(p=>p.name).join(", ")}.`;S.busy=false;render();return}
-    await saveGroup({...(await makeDraw(ps)),redraw:null,cancel:null});
+    const r=await makeDraw(ps);await saveGroup({...r,redraw:null,cancel:null});acikHepsi(S.gid,r);
   }catch(e){S.err="Çekiliş yapılamadı."}
   S.busy=false;render();
 }
@@ -1632,8 +1692,9 @@ async function autoRedraw(){
       const name=gone.map(id=>S.players.find(p=>p.id===id)?.name).filter(Boolean).join(", ")||"Bir kişi";
       const ps=await groupPlayers(g,d);let patch;
       if(ps.length<3)patch={status:"open",assign:{},tok:{},n:0,budget:null,redraw:null,cancel:{at:Date.now(),name}};
-      else patch={...(await makeDraw(ps)),redraw:{at:Date.now(),name},cancel:null};
-      const nd={...d,...patch};await S.db.doc("groups/"+g).set(nd);S.myGroups[g]=nd;if(g===S.gid)S.group=nd;
+      let rr=null;
+      if(ps.length>=3){rr=await makeDraw(ps);patch={...rr,redraw:{at:Date.now(),name},cancel:null}}
+      const nd={...d,...patch};await S.db.doc("groups/"+g).set(nd);if(rr)acikHepsi(g,rr);S.myGroups[g]=nd;if(g===S.gid)S.group=nd;
     }catch(e){}
     redrawing=false;
   }
@@ -1644,13 +1705,116 @@ async function reset(){
   S.busy=false;render();
 }
 
+// ---------- hediyeleşme günü: geri sayım ve herkese açıklama ----------
+// acik/{grup}/p/{hediye alan}: {g: alan adı, r: alınan adı, ri: alınan kimliği, d: çekiliş zamanı}
+// Firestore kuralı bu kayıtları grubun revealAt zamanı gelene kadar kimseye okutmaz.
+const pad2=n=>String(n).padStart(2,"0");
+function gunFmt(at){return new Date(at).toLocaleString("tr-TR",{weekday:"long",day:"numeric",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit"})}
+function kalanFmt(ms){if(ms<=0)return "Açıklandı 🎉";const t=Math.ceil(ms/1000),g=Math.floor(t/86400),h=Math.floor(t%86400/3600),m=Math.floor(t%3600/60),sn=t%60;
+  return (g?g+" gün ":"")+pad2(h)+":"+pad2(m)+":"+pad2(sn)}
+function localVal(at){const d=new Date(at);return d.getFullYear()+"-"+pad2(d.getMonth()+1)+"-"+pad2(d.getDate())+"T"+pad2(d.getHours())+":"+pad2(d.getMinutes())}
+function acikKey(g,d){return "acik_"+g+"_"+(d?.drawnAt||0)}
+function acikYazildi(g,d){try{return localStorage.getItem("acikw_"+g+"_"+(d?.drawnAt||0))==="1"}catch(_){return false}}
+async function acikHepsi(g,r){if(!REVEAL||!r?._pairs)return;
+  for(const x of r._pairs){try{await S.db.doc("acik/"+g+"/p/"+x.gi).set({g:x.g.slice(0,60),r:x.r.slice(0,60),ri:x.ri,d:r.drawnAt})}catch(_){}}
+  try{localStorage.setItem("acikw_"+g+"_"+r.drawnAt,"1")}catch(_){}}
+async function acikBen(g,d,o){if(!REVEAL||!g||!d?.drawnAt||!o?.id||acikYazildi(g,d))return;
+  try{await S.db.doc("acik/"+g+"/p/"+S.me).set({g:String(myName()).slice(0,60),r:String(o.name||"").slice(0,60),ri:String(o.id),d:d.drawnAt});localStorage.setItem("acikw_"+g+"_"+d.drawnAt,"1")}catch(_){}}
+function gunBox(){
+  const at=Number(S.group.revealAt)||0,box=el("div",{className:"gunbox"});
+  box.append(el("h3",{textContent:"🎁 Hediyeleşme günü"}));
+  if(at){box.append(el("p",{className:"gdt",textContent:gunFmt(at)}));const c=el("span",{className:"cdtxt",textContent:kalanFmt(at-Date.now())});c.dataset.at=at;box.append(c);
+    if(at<=Date.now()&&S.group.status==="drawn"){const b=el("button",{className:"gopen",textContent:"Kim kime aldı? 🎉"});b.onclick=()=>cdAc(S.gid,S.group,false);box.append(b)}}
+  else box.append(el("p",{className:"gdt",textContent:isOrg()?"Henüz seçmedin.":"Organizatör henüz seçmedi."}));
+  if(isOrg()){
+    const inp=el("input",{type:"datetime-local",ariaLabel:"Hediyeleşme tarihi ve saati",value:at?localVal(at):"",min:localVal(Date.now())});
+    const sv=el("button",{className:"small",textContent:at?"Değiştir":"Kaydet"});
+    sv.onclick=async()=>{const v=new Date(inp.value).getTime();
+      if(!Number.isFinite(v)){ask("Tarih seç","Önce tarih ve saati seç.",null);return}
+      if(v<Date.now()+30000){ask("Bu saat geçmiş","Hediyeleşme günü ileri bir tarih ve saat olmalı.",null);return}
+      sv.disabled=true;try{await saveGroup({revealAt:v})}catch(e){ask("Kaydedilemedi","İnternet bağlantını kontrol edip tekrar dene.",null)}sv.disabled=false};
+    const row=el("div",{className:"gset"},inp,sv);
+    if(at){const rm=el("button",{className:"small ghost",textContent:"Kaldır"});rm.onclick=()=>ask("Hediyeleşme günü kaldırılsın mı?","Geri sayım ve açıklama iptal olur.",()=>saveGroup({revealAt:null}).catch(()=>{}));row.append(rm)}
+    box.append(row);
+  }
+  box.append(el("p",{className:"hint",textContent:"O saatte sitede olan herkesin ekranında 10'dan geri sayım başlar; sonra kimin kime hediye aldığı herkese açıklanır. O ana kadar liste kimseye açılmaz."}));
+  return box;
+}
+// sitede açık her grubum: hediyeleşme saati gelince geri sayım, geçtiyse bir kere açıklama
+const CD={g:null,shown:{}};
+function cdGroups(){const o={...S.myGroups};if(S.gid&&S.group)o[S.gid]=S.group;
+  return Object.entries(o).filter(([g,d])=>d&&d.status==="drawn"&&Number(d.revealAt)>0&&d.assign&&d.assign[S.me])}
+function cdTick(){
+  document.querySelectorAll(".cdtxt[data-at]").forEach(e=>{const t=kalanFmt(+e.dataset.at-Date.now());if(e.textContent!==t){e.textContent=t;if(t.startsWith("Açıklandı"))setTimeout(()=>render(),400)}});
+  if(!REVEAL||!S.db||!S.me||CD.g||document.hidden)return;
+  for(const [g,d] of cdGroups()){const k=acikKey(g,d),rem=d.revealAt-Date.now();
+    if(rem>0&&rem<=10500&&!CD.shown[k]){CD.shown[k]=1;cdAc(g,d,true);return}
+    let seen=false;try{seen=localStorage.getItem(k)==="1"}catch(_){}
+    if(rem<=0&&!seen&&!CD.shown[k]&&!document.querySelector(".welcome,.intro:not(.out)")){CD.shown[k]=1;cdAc(g,d,false);return}}
+}
+// gruplar arka planda: tarihi yakın olanları dakikada bir tazele, sonucunu henüz yazmayanlar kendi satırını yazsın
+async function cdYenile(){if(!REVEAL||!S.db||!S.me)return;
+  for(const [g,d] of Object.entries(S.myGroups)){if(!d||d.status==="deleted"||g===S.gid)continue;
+    try{const s=await S.db.doc("groups/"+g).get();if(s.exists)S.myGroups[g]=s.data()}catch(_){}}
+  for(const [g,d] of cdGroups()){if(acikYazildi(g,d))continue;
+    try{const k=await myKey(true);const o=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"RSA-OAEP"},k.priv,unb64(d.assign[S.me]))));await acikBen(g,d,o)}catch(_){}}
+}
+if(REVEAL){setInterval(cdTick,250);setInterval(cdYenile,60000);setTimeout(cdYenile,8000)}
+function cdAc(g,d,sayim){
+  if(CD.g)return;CD.g=g;
+  const ov=el("div",{className:"cdov",role:"dialog"});ov.setAttribute("aria-modal","true");ov.setAttribute("aria-label","Hediyeleşme zamanı");
+  const cols=["#ff4d6d","#f5c443","#3ee07a","#4dabff","#ff9f1c"];
+  for(const cls of ["cdlights","cdlights bot"]){const l=el("div",{className:cls});for(let k=0,n=Math.ceil(innerWidth/44)+1;k<n;k++){const i=el("i");i.innerHTML=pxs("bulb");i.style.left=(k*44+22)+"px";i.style.color=cols[k%cols.length];i.style.animationDelay=(k%2)*.6+"s";l.append(i)}ov.append(l)}
+  for(const side of ["l","r"]){const l=el("div",{className:"cdside "+side});for(let k=0,n=Math.ceil((innerHeight-88)/48);k<n;k++){const i=el("i");i.innerHTML=pxs("bulb");i.style.top=(k*48+10)+"px";i.style.color=cols[(k+(side==="r"?2:0))%cols.length];i.style.animationDelay=(k%2)*.6+"s";l.append(i)}ov.append(l)}
+  const sn=el("div",{className:"cdsnow"});for(let k=0;k<40;k++){const i=el("i");i.style.left=Math.random()*100+"%";i.style.animationDuration=5+Math.random()*6+"s";i.style.animationDelay=-Math.random()*10+"s";const z=3+Math.random()*4;i.style.width=i.style.height=z+"px";sn.append(i)}ov.append(sn);
+  // Noel Baba geyikleriyle uçar, hediye fırlatır; dokununca düşer, biraz sonra yeniden gelir
+  const santa=el("div",{className:"cdsanta"}),sf=el("div",{className:"sf"});sf.innerHTML=pxs("santa");santa.append(sf);ov.append(santa);
+  const gt=setInterval(()=>{if(santa.classList.contains("down")||REDUCE)return;const r=sf.getBoundingClientRect();if(r.right<0||r.left>innerWidth)return;
+    const gf=el("div",{className:"cdgift"});gf.innerHTML=pxs("gift");gf.style.left=(r.left+r.width*.62)+"px";gf.style.top=(r.top+r.height*.4)+"px";gf.style.setProperty("--gx",(Math.random()*120-60)+"px");gf.style.setProperty("--gr",(Math.random()*540-270)+"deg");ov.append(gf);setTimeout(()=>gf.remove(),2500)},700);
+  santa.addEventListener("pointerdown",()=>{if(santa.classList.contains("down"))return;santa.classList.add("down");
+    setTimeout(()=>{const r=sf.getBoundingClientRect();for(let k=0;k<10;k++){const p=el("i",{className:"poof"});const a=k/10*Math.PI*2;p.style.left=(r.left+r.width/2)+"px";p.style.top=(r.top+r.height/2)+"px";p.style.setProperty("--dx",Math.cos(a)*34+"px");p.style.setProperty("--dy",Math.sin(a)*34+"px");ov.append(p);setTimeout(()=>p.remove(),800)}},880);
+    setTimeout(()=>{santa.classList.remove("down");santa.style.animation="none";void santa.offsetWidth;santa.style.animation=""},4500)});
+  const x=el("button",{className:"cdx",textContent:"✕",ariaLabel:"Kapat"});
+  const inn=el("div",{className:"cdin"});ov.append(x,inn);
+  let nt=null,dead=false;
+  const kapat=()=>{dead=true;clearInterval(gt);clearTimeout(nt);ov.remove();CD.g=null;document.body.style.overflow=""};
+  x.onclick=kapat;
+  document.body.append(ov);document.body.style.overflow="hidden";
+  const title=String(d.title||"Grup");
+  const goster=async()=>{
+    inn.replaceChildren(el("p",{className:"cdt",textContent:"Hediyeleşme zamanı! 🎄"}),el("p",{className:"cdg",textContent:title}),el("p",{className:"rvlab",style:"margin-top:24px",textContent:"Açılıyor…"}));
+    confetti(["#f5c443","#d62839","#14774c","#ffffff","#5bc0eb","#ec6fa3"],innerWidth/2,innerHeight*.4);
+    let ps=null;for(let k=0;k<30&&!dead;k++){try{const q=await S.db.collection("acik/"+g+"/p").get();ps=q.docs.map(x=>({gi:x.id,...x.data()})).filter(x=>x.d===d.drawnAt);break}catch(e){await new Promise(r=>setTimeout(r,2000))}}
+    if(dead)return;
+    if(!ps){inn.replaceChildren(el("p",{className:"cdt",textContent:title}),el("p",{className:"rvhint",style:"font-size:16px",textContent:"Sonuçlar şu an açılamadı. Birazdan grubun sayfasından tekrar dene."}),el("button",{className:"rvok",textContent:"Tamam",onclick:kapat}));return}
+    try{localStorage.setItem(acikKey(g,d),"1")}catch(_){}
+    const ben=ps.find(x=>x.ri===S.me),n=Number(d.n)||Object.keys(d.assign||{}).length;
+    const box=el("div",{className:"rvl"},el("p",{className:"cdt",textContent:title}),el("p",{className:"rvlab",style:"margin-top:14px",textContent:"SANA HEDİYE ALAN"}),el("div",{className:"rvbig",textContent:ben?ben.g:"🤫"}));
+    if(!ben)box.append(el("p",{className:"rvhint",textContent:"Sana hediye alan kişi çekilişten sonra siteye girmediği için adı henüz gelmedi."}));
+    const ul=el("ul",{className:"rvlist"},el("h4",{textContent:"Kim kime aldı?"}));
+    const rest=ps.filter(x=>x!==ben).sort((a,b)=>(b.gi===S.me)-(a.gi===S.me)||a.g.localeCompare(b.g,"tr"));
+    for(const x of rest){const me=x.gi===S.me;ul.append(el("li",{className:me?"me":""},el("b",{textContent:me?"Sen":x.g}),el("span",{className:"ar",textContent:"🎁 →"}),el("span",{textContent:x.r})))}
+    const eks=n-ps.length;if(eks>0)ul.append(el("li",{style:"opacity:.75;font-weight:600;font-size:13px",textContent:`${eks} kişinin bilgisi henüz gelmedi (çekilişten sonra siteye girmediler).`}));
+    if(rest.length||eks>0)box.append(ul);
+    box.append(el("button",{className:"rvok",textContent:"Mutlu yıllar! 🎄",onclick:kapat}));
+    inn.replaceChildren(box);
+  };
+  if(!sayim){goster();return}
+  const num=el("div",{className:"cdn"});inn.append(el("p",{className:"cdt",textContent:"Hediyeleşme zamanı yaklaşıyor!"}),el("p",{className:"cdg",textContent:title}),num);
+  let last=null;
+  const adim=()=>{if(dead)return;const rem=d.revealAt-Date.now();
+    if(rem<=0){goster();return}
+    const v=Math.min(10,Math.ceil(rem/1000));if(v!==last){last=v;num.textContent=v;num.classList.remove("pop");void num.offsetWidth;num.classList.add("pop")}
+    nt=setTimeout(adim,100)};
+  adim();
+}
 // ---------- grup seçimi (#g-kod) ----------
 let unsubG=null;
 async function decryptMine(){
   const c=S.group?.assign?.[S.me];
   if(!c){S.target=null;S.targetId=null;S.lastC=null;S.opened=false;return}
   if(c===S.lastC)return;S.lastC=c;
-  try{const k=await myKey(true);const t=new TextDecoder().decode(await crypto.subtle.decrypt({name:"RSA-OAEP"},k.priv,unb64(c)));const o=JSON.parse(t);S.target=String(o.name);S.targetId=String(o.id)}
+  try{const k=await myKey(true);const t=new TextDecoder().decode(await crypto.subtle.decrypt({name:"RSA-OAEP"},k.priv,unb64(c)));const o=JSON.parse(t);S.target=String(o.name);S.targetId=String(o.id);acikBen(S.gid,S.group,o)}
   catch(e){S.target="(sonuç açılamadı)";S.targetId=null}
   render();
 }

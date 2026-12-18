@@ -17,6 +17,18 @@ service cloud.firestore {
     // Okundu bilgisi ve "yazıyor…": her kişi yalnızca kendi kaydını yazar (gizli sohbette taraf adı s/r, kimlik tutulmaz).
     match /gchat/{gid}/r/{uid} { allow read: if inGroup(gid); allow write: if inGroup(gid) && uid == request.auth.uid && request.resource.data.keys().hasOnly(['d','s','ty','n']); }
     match /gizli/{tid}/r/{side} { allow read: if signedIn() && tid.size() >= 32; allow write: if signedIn() && tid.size() >= 32 && side in ['s','r'] && request.resource.data.keys().hasOnly(['d','s','ty','n']); }
+    // Hediyeleşme günü açıklaması: kimin kime aldığı; grubun revealAt saati gelene kadar kimse okuyamaz (organizatör dahil).
+    // Her kişi kendi satırını, organizatör çekilişte tüm satırları yazar.
+    function ownsG(gid) { return gid == request.auth.uid || gid.matches(request.auth.uid + '_[a-z0-9]{4,12}'); }
+    function revealed(gid) { let r = get(/databases/$(database)/documents/groups/$(gid)).data.get('revealAt', 0); return r is number && r > 0 && request.time.toMillis() >= r; }
+    match /acik/{gid}/p/{uid} {
+      allow read: if inGroup(gid) && revealed(gid);
+      allow write: if signedIn() && (ownsG(gid) || (inGroup(gid) && uid == request.auth.uid))
+        && request.resource.data.keys().hasOnly(['g','r','ri','d'])
+        && request.resource.data.g is string && request.resource.data.g.size() <= 60
+        && request.resource.data.r is string && request.resource.data.r.size() <= 60
+        && request.resource.data.ri is string && request.resource.data.d is number;
+    }
     // Telefon bildirim anahtarları: yalnızca kişinin kendisi (ve bildirim gönderen sunucu kodu).
     match /pushreg/{uid} { allow read, write: if signedIn() && request.auth.uid == uid; }
     // Kişinin şifre çözme anahtarı: yalnızca kendisi okuyabilir.
