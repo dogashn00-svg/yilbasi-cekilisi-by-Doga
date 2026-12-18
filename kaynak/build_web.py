@@ -46,12 +46,13 @@ function boot(fs){
   const ref=fs.doc("presence/"+S.me);
   const beat=()=>{if(document.visibilityState==="visible")ref.set({t:firebase.firestore.FieldValue.serverTimestamp()},{merge:true}).catch(()=>{})};
   beat();setInterval(beat,30000);document.addEventListener("visibilitychange",beat);
-  addEventListener("pagehide",()=>{ref.set({t:new Date(0)},{merge:true}).catch(()=>{})});
-  // bekleme oyunu skoru da aynı kayda yazılır (yalnızca kişinin kendisi yazabilir)
-  S.skorYaz=o=>ref.set({oyun:o},{merge:true}).catch(()=>{});
+  addEventListener("pagehide",()=>{ref.set({t:new Date(0),mac:null,davet:null},{merge:true}).catch(()=>{})});
+  // oyun puanı, oyun davetleri ve karşılıklı maç hamleleri de aynı kayda yazılır (yalnızca kişinin kendisi yazabilir)
+  S.benYaz=o=>ref.set(o,{merge:true}).catch(()=>{});
+  S.skorYaz=o=>S.benYaz({oyun:o});
   let pres=[];
   const calc=()=>{const now=Date.now();S.online=new Set(pres.filter(d=>{const t=d.data({serverTimestamps:"estimate"}).t;return t&&t.toMillis&&now-t.toMillis()<75000}).map(d=>d.id));
-    S.skor={};for(const d of pres){const o=d.data().oyun;if(o&&typeof o==="object")S.skor[d.id]=o}renderSide()};
+    S.pres={};for(const d of pres)S.pres[d.id]=d.data();renderSide();oyunNet()};
   fs.collection("presence").onSnapshot(s=>{pres=s.docs;calc()},()=>{});setInterval(calc,30000);
   let lastGs="";
   fs.collection("players").onSnapshot(s=>{
