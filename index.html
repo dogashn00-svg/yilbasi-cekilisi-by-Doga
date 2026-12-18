@@ -815,7 +815,7 @@ const GIFT=pxs("gift");
   ["i_people","Grubunu kur","Gruba bir ad ver ve adını yaz. Sana bir grup kodu ve davet linki verilir. Grubu kuran kişi organizatör olur."],
   ["i_link","Arkadaşlarını davet et","Davet linkini WhatsApp'tan gönder ya da kodu söyle. Herkes linke girip sadece adını yazarak katılır. Çekilişten sonra katılan olursa organizatör “Çekilişe ekle” deyince çekiliş yenilenir. Grupta kalıp çekilişe katılmak istemeyen “Çekilişe katılmıyorum” diyebilir."],
   ["i_note","Hediye anketini doldur","Herkese 10 soru sorulur: ilgi alanların, sevdiğin renkler, mesleğin, istediğin hediyeler, bütçen ve birkaç soru daha. İstemediğin soruyu atlayabilirsin."],
-  ["i_dice","Çekilişi başlat","Herkes anketi doldurunca organizatör çekilişi başlatır. Ortak bütçe, herkesin yazdığı bütçenin ortalamasıdır."],
+  ["i_dice","Çekilişi başlat","Herkes anketi doldurunca organizatör çekilişi başlatır. Ortak bütçe, herkesin yazdığı bütçenin ortalamasıdır. Gerekirse organizatör grup sayfasındaki “🔁 Çekilişi baştan yap” ile çekilişi aynı kişilerle yeniden yapabilir."],
   ["gift","Paketini aç","Hediye paketine dokun, sana çıkan kişiyi gör. Kimin kime çıktığını yalnızca sen bilirsin; ona uygun hediye fikirleri de kartın altında."],
   ["#drawsbtn","Çekilişlerim","Sol üstteki ☰ menüde “Çekilişler”de hangi grupta kime hediye alacağın listelenir. Çekiliş ekranından ana sayfaya dönünce kendiliğinden eklenir; silmek için satırı sağa kaydır."],
   ["i_people","Gruplarım","İstediğin kadar grup kurup katılabilirsin. ☰ menüdeki “Gruplar”da bir gruba dokun: grubu aç, gruptan çık ya da (organizatörsen) grubu sil. Biri çekilişten sonra çıkarsa kalanlar arasında çekiliş yenilenir."],
@@ -1069,9 +1069,11 @@ function renderSide(){
     if(ms.filter(p=>!disi(p,S.gid)).length<3)ad.append(el("p",{className:"muted",style:"font-size:14px;margin:8px 0 0",textContent:"Çekiliş için en az 3 katılan gerekli."}));
     if(wait.length)ad.append(el("p",{className:"muted",style:"font-size:14px;margin:8px 0 0",textContent:`Herkes hediye anketini doldurunca çekilişi başlatabilirsin. Bekleyenler: ${wait.map(p=>p.name).join(", ")}.`}));
   }else{
+    const bb=el("button",{className:"red",textContent:"🔁 Çekilişi baştan yap",disabled:S.busy});
+    bb.onclick=()=>ask("Çekiliş baştan yapılsın mı?","Aynı katılımcılarla çekiliş hemen yeniden yapılır. Herkese çıkan kişi değişir; herkes bildirim alır ve paketini yeniden açar.",bastanYap);
     const b=el("button",{className:"ghost",textContent:"Çekilişi sıfırla",disabled:S.busy});
-    b.onclick=()=>ask("Çekiliş sıfırlansın mı?","Tüm eşleşmeler silinir, katılımcılar kalır ve kayıtlar yeniden açılır.",reset);
-    row.append(b);
+    b.onclick=()=>ask("Çekiliş sıfırlansın mı?","Tüm eşleşmeler silinir, katılımcılar kalır ve kayıtlar yeniden açılır. Sonra çekilişi yeniden başlatabilirsin.",reset);
+    row.append(bb,b);
   }
   ad.append(row);sd.append(ad);
 }
@@ -1159,7 +1161,7 @@ function scanNotes(){
     for(const id in old.m||{})if(!cur.m[id]&&id!==S.me)add(`${old.m[id][0]} gruptan ayrıldı.`);
     for(const id in cur.m)if(old.m?.[id]&&cur.m[id][1]&&!old.m[id][1]&&id!==S.me)add(`${cur.m[id][0]} hediye anketini doldurdu.`);
     if(cur.st==="drawn"&&old.st!=="drawn")add("Çekiliş yapıldı! Sana kimin çıktığına bak.");
-    else if(cur.st==="drawn"&&cur.dr>old.dr)add(`Çekiliş yeniden yapıldı${d.redraw?.name?` (${d.redraw.name} ${d.redraw.yeni?"katıldığı":"ayrıldığı"} için)`:""}. Sana çıkan kişi değişmiş olabilir.`);
+    else if(cur.st==="drawn"&&cur.dr>old.dr)add(d.redraw?.bastan?"Organizatör çekilişi baştan yaptı 🔁 Sana çıkan kişi değişti, paketini yeniden aç!":`Çekiliş yeniden yapıldı${d.redraw?.name?` (${d.redraw.name} ${d.redraw.yeni?"katıldığı":"ayrıldığı"} için)`:""}. Sana çıkan kişi değişmiş olabilir.`);
     if(cur.cd==="b"&&old.cd!=="b"&&d.assign?.[S.me]){const bk=cdBekleyen(d);add(bk.length?`Hediyeleşme zamanı geldi! 🎄 Geri sayımın başlaması için ${bk.join(", ")} bekleniyor.`:"Hediyeleşme zamanı geldi! 🎄 Herkes burada, geri sayım başlıyor.")}
     if(cur.cd==="a"&&old.cd!=="a"&&d.assign?.[S.me])add("Hediyeleşme sonuçları açıklandı! 🎉 Kimin kime aldığına bak.");
     if(old.st==="drawn"&&cur.st==="open")add(d.cancel?.name?`${d.cancel.name} ayrıldı; kişi sayısı 3'ün altına düştüğü için çekiliş iptal edildi.`:"Çekiliş sıfırlandı, kayıtlar yeniden açık.");
@@ -1949,9 +1951,15 @@ async function yeniEkle(yeni){S.busy=true;render();
     await saveGroup({...r,redraw:{at:Date.now(),name:yeni.map(p=>p.name).join(", "),yeni:true},cancel:null});acikHepsi(S.gid,r)}
   catch(e){S.err="Çekiliş yenilenemedi."}
   S.busy=false;render()}
+// organizatör: aynı katılımcılarla çekilişi hemen baştan yap
+async function bastanYap(){S.busy=true;render();
+  try{const ps=await groupPlayers(S.gid,S.group);if(ps.length<3)throw 0;const r=await makeDraw(ps);
+    await saveGroup({...r,cdAt:null,redraw:{at:Date.now(),name:"",bastan:true},cancel:null});acikHepsi(S.gid,r)}
+  catch(e){S.err="Çekiliş baştan yapılamadı. En az 3 katılan gerekli."}
+  S.busy=false;render()}
 async function reset(){
   S.busy=true;render();
-  try{await saveGroup({status:"open",assign:{},tok:{},n:0,budget:null})}catch(e){S.err="Sıfırlanamadı."}
+  try{await saveGroup({status:"open",assign:{},tok:{},n:0,budget:null,cdAt:null,redraw:null})}catch(e){S.err="Sıfırlanamadı."}
   S.busy=false;render();
 }
 
@@ -2423,11 +2431,15 @@ let unsubG=null;
 async function decryptMine(){
   const c=S.group?.assign?.[S.me];
   if(!c){S.target=null;S.targetId=null;S.lastC=null;S.opened=false;return}
-  if(c===S.lastC)return;S.lastC=c;
+  if(c===S.lastC)return;S.lastC=c;S.opened=false;
   try{const k=await myKey(true);const t=new TextDecoder().decode(await crypto.subtle.decrypt({name:"RSA-OAEP"},k.priv,unb64(c)));const o=JSON.parse(t);S.target=String(o.name);S.targetId=String(o.id);acikBen(S.gid,S.group,o);await loadDraws();if(paketAcikMi())S.opened=true}
   catch(e){S.target="(sonuç açılamadı)";S.targetId=null}
   render();
 }
+addEventListener("pageshow",e=>{if(e.persisted)location.reload()});
+document.addEventListener("visibilitychange",async()=>{if(document.visibilityState!=="visible"||!S.db||!S.gid)return;
+  try{const g=S.gid,x=await S.db.doc("groups/"+g).get();if(!x.exists||g!==S.gid)return;const d=x.data();
+    if(d.drawnAt!==S.group?.drawnAt||d.status!==S.group?.status||JSON.stringify(d.assign||{})!==JSON.stringify(S.group?.assign||{})){S.group=d;S.myGroups[g]=d;await decryptMine();render()}}catch(_){}});
 function route(){
   if(CHAT&&location.hash==="#sohbetler"){history.replaceState(null,"",location.pathname+location.search);setTimeout(()=>chOpen(null),300)}
   const m=location.hash.match(/^#g-([a-z0-9]{4,12})$/);
