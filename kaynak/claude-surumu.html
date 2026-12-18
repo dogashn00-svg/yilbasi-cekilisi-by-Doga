@@ -202,10 +202,10 @@ body.closed .kodbtn{display:none}
 .tth{display:flex;gap:4px}.tth span{flex:1;font-size:11px;font-weight:800;opacity:.75;text-align:center}
 .tt{position:relative;display:flex;gap:4px;margin-top:3px}
 .tt::after{content:"";position:absolute;left:0;right:0;top:36px;height:36px;border-radius:8px;border:2px solid #f5c443;pointer-events:none}
-.tk{flex:1;min-width:0;height:108px;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;padding:36px 0;box-sizing:border-box;border-radius:10px;background:#fff8ec;color:#1d2b53;-webkit-mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent);mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent);overscroll-behavior:contain;touch-action:pan-y}
-.tk::-webkit-scrollbar{display:none}
-.tk div{height:36px;line-height:36px;text-align:center;scroll-snap-align:center;font:700 16px Nunito,system-ui,sans-serif;opacity:.45;cursor:pointer;white-space:nowrap}
-.tk div.on{opacity:1;font-weight:800}
+.tkr{flex:1;min-width:0;height:108px;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;padding:36px 0;box-sizing:border-box;border-radius:10px;background:#fff8ec;color:#1d2b53;-webkit-mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent);mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent);overscroll-behavior:contain;touch-action:pan-y}
+.tkr::-webkit-scrollbar{display:none}
+.tkr div{height:36px;line-height:36px;text-align:center;scroll-snap-align:center;font:700 16px Nunito,system-ui,sans-serif;opacity:.45;cursor:pointer;white-space:nowrap}
+.tkr div.on{opacity:1;font-weight:800}
 .ttp{margin:6px 0 0;font-size:13px;font-weight:700;text-align:center}
 #gdate .ttp{color:var(--soft)}
 .gunbox .ttp{color:#cfe0ff}
@@ -1963,7 +1963,7 @@ function tarihTeker(at){const H=36,d0=new Date(at||varsayilanGun()),y0=new Date(
   const K=[["Gün",Array.from({length:31},(_,i)=>i+1),d0.getDate()-1,String],["Ay",AYLAR.map((_,i)=>i),d0.getMonth(),i=>AYLAR[i].slice(0,3)],
     ["Yıl",[y0,y0+1,y0+2],Math.max(0,Math.min(2,d0.getFullYear()-y0)),String],["Saat",Array.from({length:24},(_,i)=>i),d0.getHours(),pad2],["Dk",Array.from({length:12},(_,i)=>i*5),Math.round(d0.getMinutes()/5)%12,pad2]];
   const wrap=el("div",{className:"ttw"}),bas=el("div",{className:"tth"}),tt=el("div",{className:"tt"}),on=el("p",{className:"ttp"});
-  const cols=K.map(([ad,vals,ix,f])=>{bas.append(el("span",{textContent:ad}));const c=el("div",{className:"tk",tabIndex:0,role:"listbox",ariaLabel:ad});
+  const cols=K.map(([ad,vals,ix,f])=>{bas.append(el("span",{textContent:ad}));const c=el("div",{className:"tkr",tabIndex:0,role:"listbox",ariaLabel:ad});
     vals.forEach((v,i)=>{const it=el("div",{textContent:f(v)});it.onclick=()=>c.scrollTo({top:i*H,behavior:"smooth"});c.append(it)});
     c._i=ix;c._v=vals;tt.append(c);
     c.addEventListener("keydown",e=>{if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();c.scrollTo({top:(c._i+(e.key==="ArrowDown"?1:-1))*H,behavior:"smooth"})}});
